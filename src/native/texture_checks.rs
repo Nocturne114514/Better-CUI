@@ -209,9 +209,19 @@ fn texture_span_parallel_threshold_and_return() {
     }
 }
 
-fn texture_batch(updates: impl IntoIterator<Item = ImageDelta>) -> TexturesDelta {
+// 两个光栅器会多次借用同一批更新。最后一次使用后清空，避免在断言
+// 失败时由 egui 的未处理增量检查引发第二次 panic。
+struct TextureBatch(TexturesDelta);
+
+impl Drop for TextureBatch {
+    fn drop(&mut self) {
+        self.0.clear();
+    }
+}
+
+fn texture_batch(updates: impl IntoIterator<Item = ImageDelta>) -> TextureBatch {
     let mut delta = TexturesDelta::default();
-    delta
+    TextureBatch(delta)
         .set
         .entry(TextureId::Managed(1))
         .or_default()
@@ -258,7 +268,7 @@ fn compare_texture_batches([w, h]: [usize; 2], options: TextureOptions) {
         let mut before = old::EguiSoftwareRender::new(reference).with_caching(false);
         let mut after = EguiSoftwareRender::new(order).with_caching(false);
         let mut last = vec![];
-        for (frame, delta) in batches.iter().enumerate() {
+        for (frame, TextureBatch(delta)) in batches.iter().enumerate() {
             let mut lhs = vec![[0; 4]; w * h];
             let mut rhs = lhs.clone();
             before.render(
@@ -295,7 +305,7 @@ fn texture_copy_trace() {
         let mut times = [vec![], vec![]];
         let mut target = [[0; 4]];
         for i in 0..49 {
-            let delta = if i == 0 { &init } else { &updates[i % 2] };
+            let TextureBatch(delta) = if i == 0 { &init } else { &updates[i % 2] };
             for j in [i / 2 % 2, 1 - i / 2 % 2] {
                 let start = Instant::now();
                 if j == 0 {
