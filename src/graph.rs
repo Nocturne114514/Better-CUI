@@ -11,6 +11,7 @@ mod legacy_prompt;
 pub(crate) mod loop_ports;
 pub(crate) mod match_switch;
 pub(crate) mod presentation;
+pub(crate) mod rg_route;
 mod video;
 mod webp;
 
