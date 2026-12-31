@@ -1,5 +1,7 @@
 # Better-CUI
 
+[Windows 集成版交接手册](docs/integration-handoff.md)提供运行方法、15 个 PR 的变更索引、构建复测步骤与已知限制。
+
 > [!WARNING]
 > **开发中，尚未完成（Work in Progress）**
 >
