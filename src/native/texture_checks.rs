@@ -221,12 +221,12 @@ impl Drop for TextureBatch {
 
 fn texture_batch(updates: impl IntoIterator<Item = ImageDelta>) -> TextureBatch {
     let mut delta = TexturesDelta::default();
-    TextureBatch(delta)
+    delta
         .set
         .entry(TextureId::Managed(1))
         .or_default()
         .extend(updates);
-    delta
+    TextureBatch(delta)
 }
 
 /// 对照独立发布的光栅器。检查替换整层、中间整行、触及右下角的局部写入，
