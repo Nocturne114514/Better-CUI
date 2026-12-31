@@ -1,7 +1,7 @@
 //! rgthree 的 Power Lora Loader 把 LoRA 存在自绘控件中。后端只声明 model 和 clip，
 //! 其余参数由前端按控件顺序传入。不能按静态目录推导，也不能套用 LoraManager 的标签。
 use crate::{
-    graph::{list, text},
+    graph::{key, list, port, slot, text},
     prompt,
 };
 use anyhow::{Context, Result, ensure};
@@ -35,7 +35,7 @@ pub fn initialize(n: &mut V, meta: &V) {
 
 fn row_key(name: &str) -> bool {
     name.strip_prefix("lora_").is_some_and(|s| {
-        !s.is_empty() && !s.starts_with('0') && s.bytes().all(|c| c.is_ascii_digit())
+        s == "0" || !s.is_empty() && !s.starts_with('0') && s.bytes().all(|c| c.is_ascii_digit())
     })
 }
 
@@ -59,6 +59,8 @@ pub struct Layout {
     pub dual: bool,
     header: Option<usize>,
     button: bool,
+    // 含 lora_0 的手写 API 可能使用稀疏编号。只有这类节点保留显式键名。
+    keys: Vec<String>,
 }
 
 impl Layout {
@@ -114,27 +116,34 @@ impl Layout {
             }
         }
         // 具名副本可有插件自带的其他信息，不允许丢掉只存在于具名表中的 LoRA。
+        let mut keys = vec![];
         if !n["widgets_values_named"].is_null() {
             let named = n["widgets_values_named"]
                 .as_object()
                 .context("具名控件表格式不兼容")?;
-            let mut counts = std::collections::HashMap::new();
+            let mut names = std::collections::HashMap::new();
             for (name, item) in named.iter().filter(|(k, _)| k.starts_with("lora_")) {
                 ensure!(row_key(name), "无法识别具名 LoRA 条目");
-                *counts.entry(item).or_insert(0_usize) += 1;
+                names
+                    .entry(item)
+                    .or_insert_with(std::collections::VecDeque::new)
+                    .push_back(name);
             }
-            if !counts.is_empty() {
+            if !names.is_empty() {
                 // 两次保存可能按不同键序写入对象。比较条目及其重复次数，避免覆盖具名表中的扩展字段。
                 for &i in &rows {
-                    let count = counts
+                    let name = names
                         .get_mut(&values[i])
+                        .and_then(|group| group.pop_front())
                         .context("LoRA 数组与具名条目不一致")?;
-                    *count -= 1;
-                    if *count == 0 {
-                        counts.remove(&values[i]);
+                    if named.contains_key("lora_0") {
+                        keys.push(name.clone());
                     }
                 }
-                ensure!(counts.is_empty(), "具名表中存在额外 LoRA 条目");
+                ensure!(
+                    names.values().all(|group| group.is_empty()),
+                    "具名表中存在额外 LoRA 条目"
+                );
             }
         }
         Ok(Self {
@@ -142,13 +151,38 @@ impl Layout {
             dual,
             header,
             button,
+            keys,
         })
     }
 }
 
+/// model 和 clip 都是可选输入。节点漏存端口时，通用必填项检查无法区分
+/// 用户主动断开和画布仍有入边。只核对当前实例所在图里指向本节点的边。
+fn check_links(n: &V, links: &V) -> Result<()> {
+    const ERROR: &str = "Power Lora Loader 的 model/clip 输入与画布连线不一致，请检查接线";
+    let mut incoming = [None, None];
+    let id = &n["id"];
+    for edge in list(links) {
+        let dest = slot(edge, 3);
+        // 同类型 ID 直接比较。仅在混用数字和字符串的旧图里转换编号。
+        if dest != id && (dest.is_string() == id.is_string() || key(dest) != key(id)) {
+            continue;
+        }
+        let target = incoming.get_mut(port(edge, 4)?).context(ERROR)?;
+        ensure!(target.replace(slot(edge, 0)).is_none(), ERROR);
+    }
+    ensure!(incoming[0].is_none() || incoming[0] != incoming[1], ERROR);
+    for (i, edge) in incoming.into_iter().enumerate() {
+        let link = n["inputs"][i].get("link").filter(|v| !v.is_null());
+        ensure!(edge == link, ERROR);
+    }
+    Ok(())
+}
+
 /// 在提交副本中调整第二权重。文件可能保留单权重模式之前的旧值，不能把它送给 CLIP。
-pub fn serialize(n: &V, meta: &V) -> Result<V> {
+pub fn serialize(n: &V, meta: &V, links: &V) -> Result<V> {
     let layout = Layout::read(n, meta)?;
+    check_links(n, links)?;
     let values = &n["widgets_values"];
     let mut input = json!({});
     if let Some(i) = layout.header {
@@ -168,7 +202,12 @@ pub fn serialize(n: &V, meta: &V) -> Result<V> {
         } else {
             row.as_object_mut().unwrap().remove("strengthTwo");
         }
-        input[format!("lora_{}", pos + 1)] = row;
+        let name = layout
+            .keys
+            .get(pos)
+            .cloned()
+            .unwrap_or_else(|| format!("lora_{}", pos + 1));
+        input[name] = row;
     }
     if layout.button {
         input[BUTTON] = json!("");
@@ -182,7 +221,8 @@ pub fn restore(n: &mut V, meta: &V, input: &V) -> Result<()> {
     ensure!(schema(meta), "请核对 Power Lora Loader 的后端目录");
     let mut rows = vec![];
     let mut dual = false;
-    for (k, v) in input.as_object().context("LoRA 输入不是对象")? {
+    let inputs = input.as_object().context("LoRA 输入不是对象")?;
+    for (k, v) in inputs {
         match k.as_str() {
             "model" | "clip" if v.is_array() => (),
             HEADER if v["type"] == HEADER => (),
@@ -207,6 +247,10 @@ pub fn restore(n: &mut V, meta: &V, input: &V) -> Result<()> {
         }
         n["properties"][MODE] = json!(DUAL);
     }
+    if inputs.contains_key("lora_0") {
+        let names = inputs.keys().filter(|k| row_key(k));
+        n["widgets_values_named"] = V::Object(names.cloned().zip(rows.iter().cloned()).collect());
+    }
     values.extend(rows);
     if let Some(button) = input.get(BUTTON) {
         values.extend([json!({}), button.clone()]);
@@ -223,14 +267,22 @@ pub fn changed(before: &V, n: &mut V, meta: &V) -> Result<()> {
     {
         return Ok(());
     }
-    Layout::read(before, meta)?;
+    let old = Layout::read(before, meta)?;
     if let Some(named) = n.get_mut("widgets_values_named").and_then(V::as_object_mut) {
         named.retain(|k, _| !row_key(k));
     }
     let layout = Layout::read(n, meta)?;
     if n["widgets_values_named"].is_object() {
+        // 调序只改对应位置的条目。增删后重新编号，防止新行覆盖旧稀疏键。
+        let base = usize::from(old.keys.is_empty());
+        let keep = old.keys.len() == layout.rows.len();
         for (pos, i) in layout.rows.into_iter().enumerate() {
-            n["widgets_values_named"][format!("lora_{}", pos + 1)] = n["widgets_values"][i].clone();
+            let name = if keep {
+                old.keys[pos].clone()
+            } else {
+                format!("lora_{}", pos + base)
+            };
+            n["widgets_values_named"][name] = n["widgets_values"][i].clone();
         }
     }
     Ok(())

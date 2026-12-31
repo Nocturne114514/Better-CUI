@@ -934,7 +934,8 @@ impl<'a> Compiler<'a> {
             bail!("#{id} {class} {reason}");
         }
         let mut input = if class == extensions::power_lora::CLASS {
-            extensions::power_lora::serialize(n, m).with_context(|| format!("#{id} {class}"))?
+            extensions::power_lora::serialize(n, m, &self.scope(path)["links"])
+                .with_context(|| format!("#{id} {class}"))?
         } else {
             json!({})
         };

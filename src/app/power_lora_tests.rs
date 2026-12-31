@@ -119,6 +119,120 @@ fn power_lora_api_sparse_keys_mixed_weights() -> Result<()> {
 }
 
 #[test]
+fn power_lora_rejects_orphaned_input_edges() -> Result<()> {
+    let c = catalog();
+    let doc = workflow()?;
+    for damage in [
+        "missing",
+        "cleared",
+        "wrong",
+        "duplicate",
+        "shared_id",
+        "foreign",
+    ] {
+        let mut next = doc.clone();
+        let clip = next["nodes"][1]["inputs"][1]["link"].clone();
+        let edge = list(&next["links"])
+            .iter()
+            .position(|l| slot(l, 0) == &clip)
+            .unwrap();
+        match damage {
+            "missing" => {
+                next["nodes"][1]["inputs"].as_array_mut().unwrap().pop();
+            }
+            "cleared" => next["nodes"][1]["inputs"][1]["link"] = V::Null,
+            "wrong" => next["links"][edge][4] = json!(3),
+            "duplicate" => {
+                let extra = next["links"][edge].clone();
+                next["links"].as_array_mut().unwrap().push(extra);
+            }
+            "shared_id" => {
+                let model = next["nodes"][1]["inputs"][0]["link"].clone();
+                next["links"][edge][0] = model.clone();
+                next["nodes"][1]["inputs"][1]["link"] = model;
+            }
+            "foreign" => next["links"][edge][3] = json!(8),
+            _ => unreachable!(),
+        }
+        let error = format!("{:#}", prompt::compile(&next, &c).unwrap_err());
+        assert!(
+            error.contains("#2") && error.contains("model/clip"),
+            "{damage}: {error}"
+        );
+        assert!(prompt::compile_outputs(&next, &c, &["3".into()]).is_err());
+    }
+    let mut object = doc.clone();
+    for l in object["links"].as_array_mut().unwrap() {
+        *l = json!({"id":l[0],"origin_id":l[1],"origin_slot":l[2],"target_id":l[3],"target_slot":l[4],"type":l[5]});
+    }
+    assert_eq!(prompt::compile(&doc, &c)?, prompt::compile(&object, &c)?);
+    Ok(())
+}
+
+#[test]
+fn power_lora_zero_keys_survive_import_save_and_edit() -> Result<()> {
+    let c = catalog();
+    let api = json!({
+        "1":{"class_type":"Source","inputs":{}},
+        "2":{"class_type":CLASS,"inputs":{
+            "lora_9":{"on":true,"lora":"a.safetensors","strength":0.3,"strengthTwo":0},
+            "clip":["1",1],
+            "lora_0":{"on":false,"lora":"b.safetensors","strength":0,"strengthTwo":-0.5},
+            "model":["1",0],
+            "lora_4":{"on":true,"lora":"a.safetensors","strength":0.3,"strengthTwo":0}
+        }}
+    });
+    let doc = crate::api_import::restore(&api, &c)?;
+    let dir = tempfile::tempdir()?;
+    let file = dir.path().join("power.json");
+    crate::graph::save(&doc, &file)?;
+    let reopened = crate::graph::load(&file)?;
+    verify_links(&reopened)?;
+    let out = prompt::export_graph(&reopened, &c)?;
+    let input = &out["2"]["inputs"];
+    assert_eq!(input, &api["2"]["inputs"]);
+    let keys: Vec<_> = input
+        .as_object()
+        .unwrap()
+        .keys()
+        .filter(|k| k.starts_with("lora_"))
+        .map(String::as_str)
+        .collect();
+    assert_eq!(keys, ["lora_9", "lora_0", "lora_4"]);
+    let mut app = App::new(reopened, None, String::new());
+    app.catalog = c;
+    let mut n = app.doc["nodes"][1].clone();
+    n["widgets_values"][1]["strength"] = json!(-0.25);
+    app.apply_widgets(1, n, &[])?;
+    let out = prompt::export_graph(&app.doc, &app.catalog)?;
+    assert_eq!(out["2"]["inputs"]["lora_0"]["strength"], -0.25);
+    assert_eq!(out["2"]["inputs"]["lora_0"]["strengthTwo"], -0.5);
+    assert_eq!(out["2"]["inputs"]["lora_4"], api["2"]["inputs"]["lora_4"]);
+    assert_eq!(app.doc["links"], doc["links"]);
+    app.history(false);
+    assert_eq!(app.doc, doc);
+    let mut n = app.doc["nodes"][1].clone();
+    n["widgets_values"].as_array_mut().unwrap().swap(0, 1);
+    app.apply_widgets(1, n, &[])?;
+    let out = prompt::export_graph(&app.doc, &app.catalog)?;
+    assert_eq!(out["2"]["inputs"]["lora_9"], api["2"]["inputs"]["lora_0"]);
+    assert_eq!(out["2"]["inputs"]["lora_0"], api["2"]["inputs"]["lora_9"]);
+    let mut n = app.doc["nodes"][1].clone();
+    n["widgets_values"].as_array_mut().unwrap().truncate(1);
+    app.apply_widgets(1, n, &[])?;
+    let out = prompt::export_graph(&app.doc, &app.catalog)?;
+    assert_eq!(out["2"]["inputs"]["lora_0"], api["2"]["inputs"]["lora_0"]);
+    assert_eq!(out["2"]["inputs"].as_object().unwrap().len(), 3);
+    let single = crate::api_import::restore(&out, &app.catalog)?;
+    assert_eq!(prompt::export_graph(&single, &app.catalog)?, out);
+    assert_eq!(app.doc["links"], doc["links"]);
+    let mut bad = api;
+    bad["2"]["inputs"]["lora_00"] = bad["2"]["inputs"]["lora_0"].clone();
+    assert!(crate::api_import::restore(&bad, &app.catalog).is_err());
+    Ok(())
+}
+
+#[test]
 fn power_lora_new_node_cached_directory() -> Result<()> {
     let mut c = catalog();
     c["LoraLoader"] =
