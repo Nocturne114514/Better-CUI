@@ -50,6 +50,8 @@ mod camera;
 mod clone;
 #[path = "ui_tests/mux.rs"]
 mod mux;
+#[path = "ui_tests/vhs_batch.rs"]
+mod vhs_batch;
 
 #[test]
 fn pointer_select_drag_undo_and_redo() {
