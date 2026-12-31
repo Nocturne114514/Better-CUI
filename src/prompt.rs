@@ -744,6 +744,9 @@ impl<'a> Compiler<'a> {
     fn definition(&self, n: &V) -> Option<&'a V> {
         self.index.definition(n)
     }
+    fn scope(&self, path: &[&V]) -> &'a V {
+        self.index.scope(path).graph
+    }
     fn id(path: &[&V], n: &V) -> String {
         path.iter()
             .copied()
@@ -838,7 +841,7 @@ impl<'a> Compiler<'a> {
     }
     fn walk(&mut self, path: &[&V]) -> Result<()> {
         ensure!(path.len() <= 24, "子图嵌套过深或循环引用");
-        let g = self.index.scope(path).graph;
+        let g = self.scope(path);
         for n in list(&g["nodes"]) {
             let class = text(&n["type"]);
             if !included(
