@@ -1,0 +1,73 @@
+Better-CUI 节点内批量图片网格  Windows x64  2026-12-31
+
+scripts/compat/batch_grid.py
+原版 ComfyUI 0.45.0 和前端 1.58.5，127.0.0.1:18199 临时多用户服务，禁用自定义节点。
+Edge 无头，禁用 GPU。用原版 PreviewImage 的 Canvas 控件读出每格范围与 drawImage 实际目标位置。
+浏览器按给定坐标模拟按下和松开，并调用原版键盘处理。原版 90 个格子和 49 次动作，
+Rust 使用三个缩放比例复核 270 个格子，坐标误差阈值 0.001 个逻辑像素。
+Rust 另向临时 CPU 后端提交四图样例和 12 图变体各一次。没有使用模型或提交用户工作流。
+browser_batch [(12, [20, 0, 80, 80], [11, 0, 11, 0, None, 11, None]), (7, [0, 0, 150, 100], [6, 0, 6, 0, None, 6, None]), (10, [12.75, 0, 52.5, 105], [9, 0, 9, 0, None, 9, None]), (3, [109, 0, 32, 32], [2, 0, 2, 0, None, 2, None]), (5, [18.999999999999986, 0, 135, 135], [4, 0, 4, 0, None, 4, None]), (37, [0, 0, 37.5, 37.5], [36, 0, 36, 0, None, 36, None]), (16, [0, 0, 127.5, 63.75], [15, 0, 15, 0, None, 15, None])]
+test app::relink_probe::batch_grid::batch_grid_original_backend ... batch_grid_backend outputs=12 size=768x512 thumb=[591, 394] append=match canvas=12 viewer=12 exported=match history=unchanged model=none
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test gallery::batch_grid::tests::batch_grid_original ... batch_grid_reference cases=7 zooms=3 cells=270 image_rects=exact actions=49
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 789 filtered out; finished in 2.44s
+
+cargo fmt --all -- --check PASS
+cargo clippy --release --offline --locked --all-targets --all-features -- -D warnings PASS
+cargo test --offline --release --locked --features metrics -- batch_grid exposed_two_instances --nocapture --test-threads=1
+test app::exposure_tests::exposed_two_instances_and_batch_click ... ok
+test app::relink_probe::batch_grid::batch_grid_original_backend ... ignored, 由 scripts/compat/batch_grid.py 启动隔离 CPU 后端
+test gallery::batch_grid::tests::batch_grid_lifetime ... ok
+test gallery::batch_grid::tests::batch_grid_original ... ignored, 由 scripts/compat/batch_grid.py 生成原版测量数据
+test native::checks::batch_grid_frames ... batch_grid_cycles=2 count=12 last=match next=wrap keys=match back=match history=unchanged submitted=0
+batch_grid_exact=68 partial=65
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 787 filtered out; finished in 0.35s
+同一套 release + metrics 测试程序 --test-threads=1
+test result: ok. 686 passed; 0 failed; 106 ignored; 0 measured; 0 filtered out; finished in 33.40s
+17 份本机工作流及 79 份示例分别审计。改动前后的离线目录审计输出逐字节相同。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+examples PASS files=79 graphs=90 nodes=465 links=412
+release_sha256=B6E8FD4870CE621C3BCBDDE3C9EBCE5AAED5D745992AF41283C716AF3D4110E5
+metrics_sha256=BE0DCB9F037B3F0A7AC4C02E6D7106918DD46F1696D0E032546D7156280941E9
+offline_grid_release_metrics=match sha256=72F1B769D7BC79F3F9325D11786738705D3F704B763136010C512BBCC6DE4545
+
+诊断版 --batch-grid-probe
+隐藏窗口中以 12 张合成渐变反复点选末图、首尾翻页、返回网格。逐轮确认选择与历史。
+只测 Rust 前端进程，未计桌面合成器、浏览器、后端和模型。窗口帧数是回放吞吐量。
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+batch_grid_cycles=372 count=12 last=match next=wrap keys=match back=match history=unchanged submitted=0
+retained=8560 partial=3347 rows_drawn=1726961 total_rows=16078500
+window_max_ms=6.23 over_16_67_ms=0 raster_max_ms=4.99 acquire_max_ms=0.10 submit_max_ms=5.21
+probe: 11910 frames in 12.00s size=2160x1350 fps=992.5 p50_ms=0.51 p95_ms=2.98 p99_ms=4.02
+samples=11910 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+新增尺寸开关后的双状态对照  2026-12-31
+单图新增 32×18、1023×769、513×1279，原有七组批量样例不变。分别开启和关闭尺寸显示。
+三档缩放对比 540 个单元、60 个单张目标矩形、30 个尺寸标注与文字基线。98 次操作分别对照选中下标。
+比较的是标注位置和内容，未核对字体栅格。窗口测量使用本次独立构建的 metrics 版本。
+browser_batch 20 size_labels 10
+test app::relink_probe::batch_grid::batch_grid_original_backend ... batch_grid_backend outputs=12 size=768x512 thumb=[591, 394] append=match canvas=12 viewer=12 exported=match history=unchanged model=none
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test gallery::batch_grid::tests::batch_grid_original ... batch_grid_reference cases=20 zooms=3 cells=540 images=60 labels=30 actions=98
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 793 filtered out; finished in 2.79s
+
+--batch-grid-probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+batch_grid_cycles=463 count=12 last=match next=wrap keys=match back=match history=unchanged submitted=0
+retained=10659 partial=4169 rows_drawn=1783574 total_rows=20021850
+window_max_ms=4.05 over_16_67_ms=0 raster_max_ms=4.24 acquire_max_ms=0.07 submit_max_ms=1.55
+slowest_1pct_mean_ms n=149 gap=3.106 ui=0.173 multiline=0.000 tessellate=0.129 raster=2.698 acquire=0.000 present=0.095 submit=0.059 query=0.009 outside=0.011
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.15/0.25 tessellate=0.10/0.19 raster=0.10/2.10 composite=0.00/0.00 present=0.02/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.03 gpu_query=0.00/0.01 ms (p50/p95)
+probe: 14831 frames in 12.00s size=2160x1350 fps=1235.9 p50_ms=0.42 p95_ms=2.44 p99_ms=2.81
+samples=14831 peak_local_bytes=0 peak_nonlocal_bytes=0

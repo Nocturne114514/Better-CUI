@@ -1,0 +1,123 @@
+{
+  "title": "采样参数组",
+  "fields": [
+    {
+      "name": "seed",
+      "label": "种子",
+      "type": "number",
+      "value": 24518,
+      "spec": [
+        "INT"
+      ]
+    },
+    {
+      "name": "steps",
+      "label": "步数",
+      "type": "number",
+      "value": 23,
+      "spec": [
+        "INT"
+      ]
+    },
+    {
+      "name": "sampler_name",
+      "label": "采样器",
+      "type": "combo",
+      "value": "euler_ancestral",
+      "spec": [
+        "COMBO"
+      ]
+    },
+    {
+      "name": "denoise",
+      "label": "重绘幅度",
+      "type": "number",
+      "value": 0.75,
+      "spec": [
+        "FLOAT"
+      ]
+    },
+    {
+      "name": "prompt",
+      "label": "正文",
+      "type": "customtext",
+      "value": "白色的城堡和山脉",
+      "spec": [
+        "STRING",
+        {
+          "multiline": true
+        }
+      ]
+    },
+    {
+      "name": "enabled",
+      "label": "开关",
+      "type": "toggle",
+      "value": false,
+      "spec": [
+        "BOOLEAN"
+      ]
+    }
+  ],
+  "cases": {
+    "24518": [
+      "seed"
+    ],
+    "": [
+      "seed",
+      "steps",
+      "sampler_name",
+      "denoise",
+      "prompt",
+      "enabled"
+    ],
+    " 采样参数组 ": [
+      "seed",
+      "steps",
+      "sampler_name",
+      "denoise",
+      "prompt",
+      "enabled"
+    ],
+    "重绘幅度": [
+      "denoise"
+    ],
+    "SAMPLER": [
+      "sampler_name"
+    ],
+    "samplr": [
+      "sampler_name"
+    ],
+    "number": [
+      "seed",
+      "steps",
+      "denoise"
+    ],
+    "开关": [
+      "enabled"
+    ],
+    "城堡": [
+      "prompt"
+    ],
+    "0.75": [
+      "denoise"
+    ],
+    "toggle": [
+      "enabled"
+    ],
+    "false": [
+      "enabled"
+    ],
+    "ELUER": [],
+    "ancestral": [
+      "sampler_name"
+    ],
+    "customtext": [
+      "prompt"
+    ],
+    "seee": [
+      "seed"
+    ],
+    "zzzzz": []
+  }
+}

@@ -1,0 +1,101 @@
+窗口局部重绘  2026-12-30
+Rust release  Windows x64  metrics  CPU 软件光栅化
+实际工作流仅在内存里检查。颜色和图片更新只使用合成输入，不访问用户模型及素材。
+
+旧版同输入基线
+新增两项用例的像素一致，局部行数断言失败。输出为断言前记录。
+test native::checks::retained_mesh_sequence_and_precision ... mesh_sequence_exact=72 partial=0 rows=60984 total=60984
+test native::checks::retained_thumbnail_stream ... thumbnail_exact=48 kept=0 partial=0 rows=42480 total=42480
+retained_window_exact=52 pixels=67486014 partial=41 drawn=18947 total=46854 full_us=1315 incremental_us=941
+retained_workflow_exact=644 pixels=1877904000
+phase=pointer path=retained frames=196 p50_us=872 p95_us=2275 kept=118 partial=78 drawn=12543 total=264600
+
+修改后相同输入
+test native::checks::retained_mesh_sequence_and_precision ... mesh_sequence_exact=72 partial=47 rows=39706 total=60984
+test native::checks::retained_thumbnail_stream ... thumbnail_exact=48 kept=12 partial=35 rows=11245 total=42480
+retained_window_exact=52 pixels=67486014 partial=41 drawn=18947 total=46854 full_us=1466 incremental_us=1073
+retained_workflow_exact=644 pixels=1877904000
+phase=pointer path=retained frames=196 p50_us=907 p95_us=2546 kept=118 partial=78 drawn=11187 total=264600
+
+最终专项复测，包含实时预览和纹理释放
+samples=64 peak_local_bytes=0 peak_nonlocal_bytes=0
+preview_exact=64 pixels=186624000 measured=60 partial=60 rows=22713 total=81000 full_us=3033 incremental_us=2746
+test native::checks::retained_mesh_sequence_and_precision ... mesh_sequence_exact=72 partial=47 rows=39706 total=60984
+test native::checks::retained_texture_freed_after_paint ... ok
+test native::checks::retained_thumbnail_stream ... thumbnail_exact=48 kept=12 partial=35 rows=11245 total=42480
+retained_window_exact=52 pixels=67486014 partial=41 drawn=18947 total=46854 full_us=1385 incremental_us=1015
+retained_workflow_exact=644 pixels=1877904000
+phase=pointer path=retained frames=196 p50_us=994 p95_us=2590 kept=118 partial=78 drawn=11187 total=264600
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 572 filtered out; finished in 10.31s
+
+原生隐藏窗口，2160×1350，按以下顺序逐项执行
+窗口连续刷新约 12 秒，帧数不同。old 为改造前，new 为改造后。r2 以反向顺序复测。
+
+old-badge
+badge_cycles=507 ends=6 blank=2 segments=match markers=match unchanged=true submitted=0
+retained=14212 partial=0 rows_drawn=2744550 total_rows=21930750
+window_max_ms=9.90 over_16_67_ms=0 raster_max_ms=9.31 acquire_max_ms=0.09 submit_max_ms=1.97
+probe: 16245 frames in 12.00s size=2160x1350 fps=1353.4 p50_ms=0.49 p95_ms=1.95 p99_ms=3.26
+samples=16245 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+new-badge
+badge_cycles=587 ends=6 blank=2 segments=match markers=match unchanged=true submitted=0
+retained=16452 partial=2351 rows_drawn=1331241 total_rows=25386750
+window_max_ms=4.10 over_16_67_ms=0 raster_max_ms=2.69 acquire_max_ms=0.09 submit_max_ms=2.02
+probe: 18805 frames in 12.00s size=2160x1350 fps=1567.0 p50_ms=0.46 p95_ms=1.62 p99_ms=2.01
+samples=18805 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+new-layout
+layout_cycles=512 align=256 snap=256 undo=match redo=match submitted=0
+retained=13340 partial=1794 rows_drawn=3409627 total_rows=22162950
+window_max_ms=17.64 over_16_67_ms=1 raster_max_ms=3.69 acquire_max_ms=0.09 submit_max_ms=7.29
+probe: 16417 frames in 12.00s size=2160x1350 fps=1368.1 p50_ms=0.44 p95_ms=2.10 p99_ms=2.59
+samples=16417 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+old-layout
+layout_cycles=573 align=287 snap=286 undo=match redo=match submitted=0
+retained=14904 partial=286 rows_drawn=4321186 total_rows=24763050
+window_max_ms=5.25 over_16_67_ms=0 raster_max_ms=4.83 acquire_max_ms=0.07 submit_max_ms=1.58
+probe: 18343 frames in 12.00s size=2160x1350 fps=1528.6 p50_ms=0.40 p95_ms=1.82 p99_ms=2.23
+samples=18343 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+r2-old-layout
+layout_cycles=540 align=270 snap=270 undo=match redo=match submitted=0
+retained=14045 partial=269 rows_drawn=4074344 total_rows=23337450
+window_max_ms=10.26 over_16_67_ms=0 raster_max_ms=2.72 acquire_max_ms=0.08 submit_max_ms=5.32
+probe: 17287 frames in 12.00s size=2160x1350 fps=1440.5 p50_ms=0.41 p95_ms=2.09 p99_ms=2.72
+samples=17287 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+r2-new-layout
+layout_cycles=599 align=300 snap=299 undo=match redo=match submitted=0
+retained=15579 partial=2096 rows_drawn=3981409 total_rows=25883550
+window_max_ms=3.60 over_16_67_ms=0 raster_max_ms=2.60 acquire_max_ms=0.08 submit_max_ms=1.84
+probe: 19173 frames in 12.00s size=2160x1350 fps=1597.7 p50_ms=0.38 p95_ms=1.83 p99_ms=2.08
+samples=19173 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+r2-new-badge
+badge_cycles=640 ends=6 blank=2 segments=match markers=match unchanged=true submitted=0
+retained=17947 partial=2564 rows_drawn=1451360 total_rows=27692550
+window_max_ms=5.40 over_16_67_ms=0 raster_max_ms=4.29 acquire_max_ms=0.07 submit_max_ms=4.99
+probe: 20513 frames in 12.00s size=2160x1350 fps=1709.4 p50_ms=0.43 p95_ms=1.53 p99_ms=1.78
+samples=20513 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+r2-old-badge
+badge_cycles=610 ends=6 blank=2 segments=match markers=match unchanged=true submitted=0
+retained=17084 partial=0 rows_drawn=3298050 total_rows=26361450
+window_max_ms=3.73 over_16_67_ms=0 raster_max_ms=2.24 acquire_max_ms=0.07 submit_max_ms=3.17
+probe: 19527 frames in 12.00s size=2160x1350 fps=1627.2 p50_ms=0.43 p95_ms=1.74 p99_ms=2.00
+samples=19527 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+常规回归与另行执行的后端目录回读
+test result: ok. 519 passed; 0 failed; 74 ignored; 0 measured; 0 filtered out; finished in 65.25s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 592 filtered out; finished in 0.26s
+
+普通版离线审计，源文件 SHA-256 清单前后一致
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+常规版 SHA-256  891375B45D4B4168C17F841083B54E357626AFFDC64DD42C24E9574E7CE2978E
+旧 metrics 版 SHA-256  96E88659A8C80A1FD76F00A2B82E9C9E2D0C0C0391EBC693703CE30EB3A70EAD
+新 metrics 版 SHA-256  7E27BE28A64900C5793CE65E450456484625545BB16CD85FF3489A9A676B56CF

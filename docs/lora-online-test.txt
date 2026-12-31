@@ -1,0 +1,68 @@
+Better-CUI  /  Windows x64  /  ComfyUI 0.45.0  /  LoRA Manager 6d3f82976fd140499bcb000a3c078dbd31d98898
+cargo.build-dir=G:/Cache/Better-CUI/cargo
+release sha256=f3d991ea87fc90f0af7d3d2bad9d4a50be9107ae38fdf5902f9723634bc49b08
+meter sha256=16d78c861d7027657b35a676c1803b624742f6430c6a3e70ebf7f569e5b65387
+offline release and meter PNG sha256=68874697af3024068e9607b633e2b3a2979ab69c757573e6c262eeca86b78036
+plugin CPU editor PNG sha256=baf025bb6253e3c382a670d26fcc1d55e970f6656d83ea2fe172d91153f50e7f
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 627 passed; 0 failed; 96 ignored; 0 measured; 0 filtered out; finished in 35.37s
+
+Offline original JavaScript functions and Rust UI tests
+lora_manager_original cases=15 query=match inserts=match caret=match
+lora_manager_merge order=b,a,c retained_precision=true muted_preserved=true
+Initial plugin forward check used End in a wrapped textarea. Retested with Ctrl+End and row order assertion.
+test app::completion_tests::lora_completion_background_window ... ok
+test app::completion_tests::lora_completion_controlled_forward ... lora_completion_forward expected=15.7500 observed=15.7500 muted_active=false enabled_delta=7
+test app::completion_tests::lora_completion_escape_click_and_refresh ... ok
+test app::completion_tests::lora_completion_keyboard_accept_apply_undo ... ok
+test app::completion_tests::lora_completion_local_graphs ... local_lora_completion files=17 loaders=12 original_rows=66 unchanged=true undo=match submitted=0
+test app::completion_tests::lora_completion_plugin_cpu ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+samples=41 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::completion_tests::lora_completion_plugin_forward ... lora_completion_plugin unicode=ok negative_clip=ok undo=ok expected=11.2500 observed=11.2500
+test app::completion_tests::lora_completion_popup_focus_and_linked_input ... ok
+test extensions::tests::lora_completion_preserves_loaded_order ... ok
+test models::completion::remote::tests::lora_completion_query_encoding_and_filters ... ok
+test models::completion::remote::tests::lora_completion_stale_and_missing_tips ... ok
+test models::completion::tests::lora_completion_limits_collisions_and_duplicates ... large_catalog=20000 visible_limit=100 first=exact
+test models::completion::tests::lora_completion_original_insertion ... rust_lora_completion cases=15 queries=match inserts=match caret=match
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 694 filtered out; finished in 6.84s
+
+Offscreen CPU rasterization, 1440x900, DXGI per frame, repeated five additional times
+samples=42 peak_local_bytes=0 peak_nonlocal_bytes=0
+samples=43 peak_local_bytes=0 peak_nonlocal_bytes=0
+samples=43 peak_local_bytes=0 peak_nonlocal_bytes=0
+samples=43 peak_local_bytes=0 peak_nonlocal_bytes=0
+samples=43 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Repository examples
+PASS files=77 graphs=88 nodes=456 links=406
+Local workflows, unchanged audit output and file hashes, submitted=0
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+
+Offline hidden window loader
+offline_inspector paints=4175 unchanged=true submitted=0
+lora_suggestions=6 suggestion_paints=4175
+window_max_ms=11.10 over_16_67_ms=0 raster_max_ms=6.64 acquire_max_ms=0.08 submit_max_ms=2.81
+probe: 4175 frames in 12.00s size=2160x1350 fps=347.9 p50_ms=2.60 p95_ms=4.26 p99_ms=6.00
+samples=4175 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Offline hidden window stacker
+offline_inspector paints=3547 unchanged=true submitted=0
+lora_suggestions=2 suggestion_paints=3547
+window_max_ms=11.69 over_16_67_ms=0 raster_max_ms=7.30 acquire_max_ms=0.10 submit_max_ms=2.46
+probe: 3547 frames in 12.00s size=2160x1350 fps=295.6 p50_ms=3.22 p95_ms=4.76 p99_ms=5.95
+samples=3547 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Offline hidden window startup
+offline_inspector paints=3595 unchanged=true submitted=0
+lora_suggestions=3 suggestion_paints=3595
+window_max_ms=10.63 over_16_67_ms=0 raster_max_ms=8.39 acquire_max_ms=0.28 submit_max_ms=1.78
+probe: 3595 frames in 12.00s size=2160x1350 fps=299.5 p50_ms=3.10 p95_ms=4.70 p99_ms=6.52
+samples=3595 peak_local_bytes=0 peak_nonlocal_bytes=0

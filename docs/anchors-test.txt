@@ -1,0 +1,82 @@
+--- verify with isolated CPU server ---
+test app::tests::floating_browser_and_preview ... floating_expand_pixels=393216 exact=match
+floating_pixels=393216 exact=match
+test app::tests::floating_copy_pack_unpack_and_cycles ... ok
+test app::tests::floating_expand_both_ends_and_reconnect ... ok
+test app::tests::floating_expand_compressed_instance_inputs ... ok
+test app::tests::floating_expand_fanout_is_atomic ... ok
+test app::tests::floating_expand_shared_outlet_and_missing_inlet ... ok
+test app::tests::floating_instance_slot_move_and_protected_remove ... ok
+test app::tests::floating_join_both_directions ... ok
+test app::tests::floating_park_continue_undo ... ok
+test app::tests::floating_pointer_move_reverse_delete_and_bend ... ok
+test app::tests::floating_search_and_shared_prefix ... ok
+test native::checks::unpack_full_and_retained_frames ... unpack_cycles=2 anchors=2 points=8 undo=match redo=match
+unpack_cycles=2 anchors=2 points=8 undo=match redo=match
+unpack_exact=68 partial=58
+test result: ok. 158 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 51.38s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser ---
+floating=pending stubs=2 links=4 points=3 ids=match reload=match
+floating=joined stubs=0 links=5 points=3 ids=match reload=match
+floating=connected stubs=0 links=5 points=3 ids=match reload=match
+floating-reference nodes=6 source=match browser_resaved=match
+floating-rust nodes=6 source=match browser_resaved=match
+joined-reference nodes=6 source=match browser_resaved=match
+joined-rust nodes=6 source=match browser_resaved=match
+floating=instance stubs=2 links=3 points=4 reload=match
+floating=expanded stubs=2 links=4 points=8 reload=match
+floating=reconnected stubs=0 links=5 points=7 reload=match
+floating-reconnected nodes=6 source=match browser_resaved=match
+--- instance ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3674700 total_rows=3674700
+ui=0.59/0.94 tessellate=0.18/0.42 raster=1.45/2.14 composite=0.00/0.00 present=1.14/4.52 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.12/4.50 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2722 frames in 12.00s size=2160x1350 fps=226.8 p50_ms=3.83 p95_ms=7.64 p99_ms=10.17
+samples=2722 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- expanded ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3651750 total_rows=3651750
+ui=0.57/0.98 tessellate=0.21/0.56 raster=1.66/2.38 composite=0.00/0.00 present=1.08/4.23 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.06/4.22 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2705 frames in 12.01s size=2160x1350 fps=225.2 p50_ms=3.93 p95_ms=7.39 p99_ms=9.71
+samples=2705 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- replay ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+unpack_cycles=139 anchors=2 points=8 undo=match redo=match
+retained=3628 partial=280 rows_drawn=784610 total_rows=6030450
+ui=0.22/0.53 tessellate=0.18/0.35 raster=0.15/1.83 composite=0.00/0.00 present=1.13/4.74 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.09/4.69 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 4467 frames in 12.00s size=2160x1350 fps=372.1 p50_ms=2.17 p95_ms=6.36 p99_ms=7.59
+samples=4467 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- details ---
+workflow=1 scope=root nodes=5 links=3 groups=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=2447550 total_rows=2447550
+ui=0.55/1.01 tessellate=0.15/0.43 raster=1.33/2.08 composite=0.00/0.00 present=0.92/3.58 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.90/3.55 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 1813 frames in 7.00s size=2160x1350 fps=259.0 p50_ms=3.38 p95_ms=6.54 p99_ms=8.93
+workflow=1 scope=0 nodes=2 links=5 groups=0
+retained=0 partial=0 rows_drawn=2454300 total_rows=2454300
+ui=0.27/0.46 tessellate=0.19/0.37 raster=1.63/2.23 composite=0.00/0.00 present=1.08/3.25 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.07/3.23 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 1818 frames in 7.00s size=2160x1350 fps=259.6 p50_ms=3.53 p95_ms=6.67 p99_ms=9.38
+tour files=1 graphs=2
+samples=3631 peak_local_bytes=0 peak_nonlocal_bytes=0

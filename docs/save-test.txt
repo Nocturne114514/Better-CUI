@@ -1,0 +1,61 @@
+--- 旧程序，新增插件目录 ---
+catalog_audit blocked=12 no_output=1 other_errors=0 required_types=39 inactive_only_types=11
+compiled=4/17 missing=50
+PASS files=17 graphs=28 nodes=495 links=541
+--- 新程序，常规回归和只读检查 ---
+test app::save_tests::save_lm_offline_fields_and_linked_visibility ... ok
+test app::save_tests::save_local_templates ... save_local date_templates=8 submitted=0
+test app::save_tests::save_upstream_formats ... save_format=png embedded=true prefix=match alerts=1 returned=768x512
+save_format=jpeg embedded=false prefix=match alerts=1 returned=768x512
+save_format=webp embedded=false prefix=match alerts=1 returned=768x512
+save_format=webp embedded=true prefix=match alerts=1 returned=768x512
+save_batch=2 order=match embedded=2
+save_literal=Int alerts=1
+save_literal=Float alerts=1
+save_literal=String alerts=1
+test app::save_tests::save_upstream_queue_notifications ... save_queue busy=0 empty=1
+test filename::tests::save_alias_priority_and_connections ... ok
+test filename::tests::save_date_tokens_and_reserved_patterns ... ok
+test graph::webp::tests::save_webp_offsets_and_padding ... ok
+test notification::desktop::save_notification_utf16_boundaries ... ok
+test notification::tests::save_notification_delivery ... ok
+test result: ok. 195 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 48.67s
+catalog_audit blocked=12 no_output=1 other_errors=0 required_types=39 inactive_only_types=11
+compiled=4/17 missing=50
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版重存对照 ---
+save-png nodes=7 source=match browser_resaved=match
+format png visible []
+save-jpeg nodes=7 source=match browser_resaved=match
+format jpeg visible ['jpeg_subsampling']
+save-webp nodes=7 source=match browser_resaved=match
+format webp visible ['webp_method']
+save-alias-Save Image (LoraManager) nodes=7 source=match browser_resaved=match
+save-alias-SaveImage nodes=6 source=match browser_resaved=match
+--- 保存与窗口内通知 ---
+save_alerts=1
+完成 · 1 张图像 · 0.48 s · 768×512 OK
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3103650 total_rows=3103650
+ui=0.28/0.42 tessellate=0.18/0.27 raster=3.12/4.78 composite=0.00/0.00 present=1.01/2.00 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.00/1.98 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2299 frames in 12.00s size=2160x1350 fps=191.6 p50_ms=4.94 p95_ms=7.21 p99_ms=8.34
+samples=2299 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成权重推理 ---
+sampling_frames=610 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2760 frames in 12.00s size=2160x1350 fps=230.0 p50_ms=4.38 p95_ms=5.79 p99_ms=6.97
+samples=2760 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 195 filtered out; finished in 0.77s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理构建后恢复并校验发行程序 ---
+exe_sha256=2031B144A75B1DDDB283BB58FE9116FCC563DF5E006DE304A382E8FAC0C39426
+before_after_png=match sha256=BDA8FADF7BAF331EB160DE1AE83F9E5548875B55F90FFE782A3B32698ED4F2D0

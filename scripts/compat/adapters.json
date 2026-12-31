@@ -1,0 +1,424 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BCUI_UnitModel",
+      "pos": [
+        0,
+        115
+      ],
+      "size": [
+        220,
+        92
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "测试模型 · 基础权重 1",
+      "properties": {
+        "Node name for S&R": "BCUI_UnitModel"
+      },
+      "widgets_values": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Lora Loader (LoraManager)",
+      "pos": [
+        328,
+        115
+      ],
+      "size": [
+        380,
+        295
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "LoRA Manager · 参数校准",
+      "properties": {
+        "Node name for S&R": "Lora Loader (LoraManager)",
+        "__lm_widget_ids": [
+          "__lm_autocomplete_meta_text",
+          "text",
+          "loras"
+        ]
+      },
+      "widgets_values": [
+        {
+          "version": 1,
+          "textWidgetName": "text"
+        },
+        "<lora:unit:0.75:0.50> <lora:muted:0.25>",
+        [
+          {
+            "name": "unit",
+            "active": true,
+            "strength": "0.75",
+            "clipStrength": "0.50",
+            "selected": false,
+            "locked": false,
+            "expanded": true
+          },
+          {
+            "name": "muted",
+            "active": false,
+            "strength": 0.25,
+            "clipStrength": 0.25,
+            "selected": false,
+            "locked": false,
+            "expanded": false
+          }
+        ]
+      ],
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "text",
+          "type": "AUTOCOMPLETE_TEXT_LORAS",
+          "link": null,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "loras",
+          "type": "LORAS",
+          "link": null,
+          "widget": {
+            "name": "loras"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "lora_stack",
+          "type": "LORA_STACK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "trigger_words",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "loaded_loras",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "BCUI_UnitRead",
+      "pos": [
+        819,
+        115
+      ],
+      "size": [
+        212,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "前向计算",
+      "properties": {
+        "Node name for S&R": "BCUI_UnitRead"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1130,
+        115
+      ],
+      "size": [
+        240,
+        102
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "title": "模型输出",
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ShowText|pysssss",
+      "pos": [
+        819,
+        312
+      ],
+      "size": [
+        360,
+        122
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "title": "已加载 LoRA",
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "TriggerWord Toggle (LoraManager)",
+      "pos": [
+        328,
+        525
+      ],
+      "size": [
+        380,
+        216
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "title": "触发词 · 强度筛选",
+      "properties": {
+        "Node name for S&R": "TriggerWord Toggle (LoraManager)"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        [
+          {
+            "text": "calibration",
+            "active": true,
+            "strength": 1.25
+          },
+          {
+            "text": "skip",
+            "active": false
+          }
+        ],
+        "calibration, skip"
+      ],
+      "inputs": [
+        {
+          "name": "group_mode",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "group_mode"
+          }
+        },
+        {
+          "name": "default_active",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "default_active"
+          }
+        },
+        {
+          "name": "allow_strength_adjustment",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "allow_strength_adjustment"
+          }
+        },
+        {
+          "name": "trigger_words",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filtered_trigger_words",
+          "type": "STRING",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ShowText|pysssss",
+      "pos": [
+        819,
+        542
+      ],
+      "size": [
+        360,
+        124
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "title": "触发词输出",
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      2,
+      3,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      6,
+      0,
+      7,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        65,
+        140
+      ]
+    }
+  },
+  "version": 0.4
+}

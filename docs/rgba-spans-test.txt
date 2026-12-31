@@ -1,0 +1,84 @@
+2026-12-30  Windows x64  CPU 像素混合与真实画布对照
+硬件适配器包括 NVIDIA GeForce RTX 5060 Laptop GPU 和 Intel UHD Graphics。
+A 是本轮修改前的本地分行版本，B 是 AVX2 八像素版本，均开启 release 及 metrics。
+与 crates.io 原版单线程渲染的像素对照另列。时间为本机实测，未测其他设备。
+
+输入和热行对照
+  rustc --edition=2024 --cfg 'feature="std"' -C opt-level=3 scripts/check-blend.rs -o target/check-blend.exe
+  同一测试脚本在修改前后各编译一次，依次交替运行七对。每个进程各宽度取 11 次中位数，再按版本取七轮中位数。
+  每个实现检查 256 种透明度、40 种长度（含空行）和三类运算，逐字节核对整行与前后哨兵。
+  每像素耗时，单位 ns。最后一列按 (B / A - 1) 计算，负值表示耗时减少。
+  AVX2 SSE4.1 Generic   blend_exact=30720 each  runs=7 each  guards=match
+  panel width=2160       0.1624  0.0956  -41.1%
+  panel width=153        0.1734  0.1035  -40.3%
+  glyph width=11         1.0392  0.7832  -24.6%
+  glyph width=20         0.4295  0.3832  -10.8%
+  glyph width=32         0.4242  0.2990  -29.5%
+  bitmap width=1920      0.2157  0.1359  -37.0%
+
+真实工作流窗口对照
+  Better-CUI.exe --probe-dir <工作流目录> --hidden --scene <序号> <root 或子图编号>
+  本机主图 11、子图 6/0、主图 17。顺序正反交替，轮次 1、4、6、7 为 B，其余为 A。
+  各场景 7 秒。窗口为 2160×1350，开小地图，离线平移缩放，不提交用户图。
+  每个进程均有有效 DXGI 采样，峰值 local/nonlocal 皆为 0 B。未覆盖整机、驱动、推理和采样间的分配。
+  file variant round ui_p50 raster_p50 interval_p50 interval_p95 interval_p99 samples
+  11 B 1 1.99 2.02 4.46 5.87 14.62 1465
+  11 A 2 2.08 2.09 4.65 6.14 15.03 1410
+  11 A 3 2.13 2.14 4.76 6.32 15.22 1379
+  11 B 4 2.24 2.24 5.05 7.2 15.99 1282
+  11 A 5 2.42 2.43 5.61 9.09 16.29 1133
+  11 B 6 2.38 2.35 5.33 9.15 16.57 1153
+  11 B 7 2.48 2.43 5.42 7.61 16.87 1199
+  11 A 8 3.53 3.46 8.09 15.1 24.08 746
+  6 B 1 0.44 2.89 3.9 4.6 5.1 1783
+  6 A 2 0.43 2.92 3.92 4.61 5.03 1770
+  6 A 3 0.5 3.05 4.24 5.84 6.64 1594
+  6 B 4 0.54 3.33 4.7 7.76 9.43 1373
+  6 A 5 0.57 3.45 4.88 7.96 8.98 1329
+  6 B 6 0.57 3.33 4.69 6.33 7.77 1433
+  6 B 7 0.57 3.36 4.69 6.11 7.0 1446
+  6 A 8 0.63 3.92 5.67 8.57 10.57 1146
+  17 B 1 1.51 1.62 3.47 4.45 5.79 2151
+  17 A 2 1.56 1.73 3.63 5.66 9.32 1950
+  17 A 3 1.52 1.72 3.6 6.05 8.36 1951
+  17 B 4 1.5 1.71 3.53 6.29 9.08 1916
+  17 A 5 1.66 1.87 3.95 6.33 8.03 1765
+  17 B 6 1.68 1.78 3.9 7.94 11.26 1686
+  17 B 7 1.65 1.85 4.0 7.18 11.38 1679
+  17 A 8 1.94 2.21 4.81 8.64 11.55 1367
+  A samples=17540 peak_local_bytes=0 peak_nonlocal_bytes=0
+  B samples=18566 peak_local_bytes=0 peak_nonlocal_bytes=0
+  新旧程序交替前的三次旧版单独预跑，未纳入上表。
+  11 probe: 1454 frames in 7.00s size=2160x1350 fps=207.7 p50_ms=4.51 p95_ms=5.92 p99_ms=15.02
+  6 probe: 1751 frames in 7.00s size=2160x1350 fps=250.1 p50_ms=3.97 p95_ms=4.60 p99_ms=5.02
+  17 probe: 2138 frames in 7.00s size=2160x1350 fps=305.4 p50_ms=3.52 p95_ms=4.57 p99_ms=5.66
+
+逐字节对照
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  test native::checks::short_spans_match_registry ... ok
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 412 filtered out; finished in 17.10s
+  CUDA positive positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+  新旧程序离线截图 PNG SHA-256 逐项一致
+  gradient 6ed67f07b13d3b8a04877f47ff552240105a32ded06bff714402ff5a036930d8
+  notes c28df8f9b792840f603a27396253996002545f1a308d9be367d219d3b813534d
+  story 2fc21e62b4261bed0d38170d0471accd191a6391d13842aad54afe4a25972f15
+  alpha 2c77e1db6e8eaf496b9833620bffa0f5bd4a23282a352cb3c3d1bda0bdedbcd2
+  wires 2dac4a627f1d4a3fd50034d36aef9febb5633648a2bfadd83b0863a3cbb70d83
+  board 0bf68bcfc367eda16f2b571ca8a2ca5fb5f08d48c4573e77ed7d20a90d2dc6f4
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  将 BETTER_CUI_TEXT_WORKFLOWS 设为本机工作流目录，BETTER_CUI_SHOT_DETECT 设为 1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 433 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 92.70s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  普通发行版 SHA-256 f722eb548b41cd546f2e2753a7042bb1575a63c5596523f738abe72f8f46e1cd
+  清理前后离线截图 SHA-256 6ed67f07b13d3b8a04877f47ff552240105a32ded06bff714402ff5a036930d8

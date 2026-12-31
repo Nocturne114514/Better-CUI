@@ -1,0 +1,57 @@
+H3 多源拼接和 CPU 播放    Windows x64    2026-12-30
+普通发行版 SHA-256   48236E30D8BF4076EB41F1D467D53815E47C2D0A1AA58F5C54DF72B05905E5B8
+docs/director-multi.png   957174951B9A69787FC28FB22ED60690B280C37418F2229DD4E1670DB360D557
+
+运行方式
+  .\target\release\Better-CUI.exe examples/director-multi.json --director --preview examples/timing.mp4 --preview examples/timing-b.mp4
+  测试片次序调换和缺少文件时均退出并报错，未产生错误的 PNG。
+  示例仅用于本地预览和编辑，视频来自仓库内合成测试片。未运行 MiniMax H3 权重。
+
+常规与隔离测试
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 381 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 91.49s
+  本轮未执行独立的 tiny_live_inference_roundtrip。
+  test app::tests::director_multisource_pointer_move_remove_undo ... ok
+  鼠标依次操作后移、删除本段和应用。总长从 18 改为 13，应用前原图未变。
+  首段来自第二份素材，从源帧 7 开始。逻辑帧下标 6切回第一份素材的源帧 13。
+  撤销后整份工作流相等。
+
+实际工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  choice_local graphs=28 available=261 edited_undone=179 missing=81 guarded=1 linked_widgets_excluded=112 submitted=0
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  未向任何后端提交实际工作流。17 个原文件 SHA-256 集合保持不变。
+
+导演台与原版浏览器
+  .\scripts\director.ps1
+  test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 3.05s
+  test app::tests::director_multisource_pointer_move_remove_undo ... ok
+  test director::reel::tests::director_multisource_roundtrip ... director_multi mapped=18/18 segments=5,6,7 native_b=16 timeline_b=13 switches=2 loops=1 unused_released=1
+  director_multi_upload bytes=match frames=16 async_bind=2
+  director_multi upstream append=25 reorder=5,13,7 split=5,7,6,7 cut=5,6,7 bounds=5,11 map=match
+  director-multi nodes=3 source=match browser_resaved=match
+  director_multi flush logical=18 sources=2 added_empty_frames=4 other_fields=match
+  两份 H.264 测试片上传并回读后逐字节一致。异步追加不覆盖已有预览。
+  第一份为 8.43 fps 项目上的变帧率蓝底视频，第二份为 10 fps 红底视频。
+  第二份 16 帧经项目帧率换算得 13 个逻辑帧，重排并删除前 7 帧后剩 6 帧。
+  逐帧解码核对背景色和画面格子编码。完整序列使用 A[2,7)、B[7,13)、A[13,20)。
+  断开部分素材时播放暂停，保留中间段时释放首尾段共用的临时副本。
+  原版浏览器使用模拟的视频探测结果，运行插件自身的追加、调序、切分和删除方法。
+  逐项核对所得映射及分段边界。执行图及浏览器重存后执行图一致。
+  原版 flushTimelineSync 补齐两组 videoClips 中的 4 处空 frames 数组，其他字段相等。
+
+渲染和显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 362 filtered out; finished in 13.27s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/director-multi.json --director --preview examples/timing.mp4 --preview examples/timing-b.mp4 --probe --hidden
+  director_reel frames=124 loops=5 gap_seeks=11 source_switches=11 logical_frames=18
+  retained=74799 partial=82 rows_drawn=280186 total_rows=101295900
+  probe: 75034 frames in 12.00s size=2160x1350 fps=6252.7 p50_ms=0.13 p95_ms=0.26 p99_ms=0.53
+  samples=75034 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  前端播放隐藏窗口采用进程内解码，静音。UI 的重绘与显存采样次数不同于视频画面数。
+  DXGI 只测本次前端进程，未包含桌面合成器、后端和模型，不能排除两次采样间的瞬时分配。
+  清理 release 编译缓存后再次启动。发行版和重新渲染的 PNG 哈希均与清理前相同。

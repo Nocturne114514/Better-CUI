@@ -1,0 +1,85 @@
+2026-12-30 Windows x64, release, Rust CPU renderer
+1,000 nodes / 966 links / 695 span at least 10 rows / max vertical distance 7260
+synthetic workflow SHA256 A615091AD6EFB20E75FE6E9CFABAADD37EDB7C87B54940DB83F368707A2D7240
+
+cargo test --release --locked --features metrics -- long_crossings offscreen_endpoints --test-threads=1 --nocapture
+test app::tests::long_crossings_pointer_drag_and_undo ... ok
+test app::tests::offscreen_endpoints_do_not_erase_the_canvas ... ok
+test canvas::links::long_crossings_polyline_reentry ... ok
+test canvas::spline::tests::long_crossings_analytic_distance ... long_crossings analytic_samples=133460 max_distance_px=0.37391 reentry=3
+test native::checks::long_crossings_full_and_retained ... long_crossings registry_rgba=match motion_frames=8 endpoint_frames=6 tiles=0 restored=match
+test probe::tests::long_crossings_keep_positions_and_ports ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 623 filtered out; finished in 0.85s
+
+Timed A/B. Hidden native window, minimap enabled, --probe-dir <synthetic> --scene 3 root --hidden
+Before adaptive tessellation SHA256 220BE30FA6767DCE77D8912CC96278DF67BF11A80404665CD090D2921F2C1ED2
+After adaptive tessellation SHA256 E32786FA9BCBDEE1F0CCB5F817FC5910A7FF7371961AA0F8C82893E435305455
+
+1 before
+ui=1.42/2.33 tessellate=6.32/8.07 raster=22.88/37.55 composite=0.00/0.00 present=0.04/0.20 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 211 frames in 7.01s size=2160x1350 fps=30.1 p50_ms=30.70 p95_ms=48.10 p99_ms=52.16
+samples=211 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+2 after
+ui=1.92/2.45 tessellate=3.44/4.35 raster=18.18/22.65 composite=0.00/0.00 present=0.04/0.20 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 289 frames in 7.02s size=2160x1350 fps=41.2 p50_ms=23.64 p95_ms=29.03 p99_ms=34.22
+samples=289 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+3 after
+ui=2.17/3.76 tessellate=3.85/5.08 raster=20.63/30.29 composite=0.00/0.00 present=0.04/0.24 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 242 frames in 7.01s size=2160x1350 fps=34.5 p50_ms=26.75 p95_ms=39.39 p99_ms=42.97
+samples=242 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+4 before
+ui=1.47/2.57 tessellate=6.24/8.58 raster=24.07/37.28 composite=0.00/0.00 present=0.04/1.87 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 199 frames in 7.02s size=2160x1350 fps=28.4 p50_ms=31.99 p95_ms=48.37 p99_ms=109.36
+samples=199 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+5 after
+ui=2.24/3.62 tessellate=4.16/5.34 raster=21.49/35.28 composite=0.00/0.00 present=0.04/0.36 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 229 frames in 7.02s size=2160x1350 fps=32.6 p50_ms=28.05 p95_ms=43.84 p99_ms=50.66
+samples=229 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+6 before
+ui=1.51/2.81 tessellate=6.36/8.16 raster=25.50/34.27 composite=0.00/0.00 present=0.04/0.20 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 204 frames in 7.01s size=2160x1350 fps=29.1 p50_ms=33.98 p95_ms=44.40 p99_ms=46.50
+samples=204 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Final metrics build including polyline clipping and picking SHA256 9D5600A55E11BF7378F4701ABAE61F9CB22D20987F779B6208687028B6BBEC07
+--stress 1000 --long-crossings --hidden
+--probe-dir <local> --hidden --scene 6 0
+
+synthetic nodes=1000 edges=966
+ui=1.76/2.24 tessellate=3.28/4.21 raster=16.93/23.10 composite=0.00/0.00 present=0.04/0.20 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 526 frames in 12.02s size=2160x1350 fps=43.8 p50_ms=22.04 p95_ms=29.45 p99_ms=32.80
+samples=526 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=6 scope=0 nodes=23 links=54 groups=4
+ui=0.68/1.18 tessellate=0.61/1.24 raster=3.78/5.42 composite=0.00/0.00 present=0.04/0.22 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1290 frames in 7.01s size=2160x1350 fps=184.1 p50_ms=5.32 p95_ms=7.51 p99_ms=8.63
+samples=1290 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+DXGI frontend process only, all peaks zero bytes. Final two runs 1816 samples. Including A/B runs 3190 samples.
+
+Headless Edge with original ComfyUI frontend, synthetic graph only. RAF paint callback intervals and native window submissions measure different events.
+
+Edge 159.0.4402.78 default_gpu= True canvas= enabled raster= enabled compositing= enabled
+crossings=long {"nodes": 1000, "links": 966, "width": 2160, "height": 1350, "minVisible": 870, "visible": 1000, "visiblePaths": 966, "linkMode": 2, "issued": 29, "painted": 29, "seconds": 12.24, "fps": 2.4, "p50_ms": 458.9, "p95_ms": 516.8, "p99_ms": 544.8}
+
+Edge 159.0.4402.78 default_gpu= False canvas= unavailable_software raster= disabled_software compositing= disabled_software
+crossings=long {"nodes": 1000, "links": 966, "width": 2160, "height": 1350, "minVisible": 870, "visible": 1000, "visiblePaths": 966, "linkMode": 2, "issued": 33, "painted": 33, "seconds": 12.35, "fps": 2.7, "p50_ms": 421.3, "p95_ms": 507.2, "p99_ms": 534.3}
+
+cargo fmt --check, cargo clippy --release --locked --all-features --all-targets -- -D warnings, cargo build --release --locked passed
+Ordinary release SHA256 19B04D24A6B22C87079A083F844589F9BDCA286D76E0A0B4AB7BD337E7402042
+--stress 1000 --long-crossings --render PNG SHA256 68D3D01A5E0B8CAA7624D5622D6D4363FD0DC4D959E0996426D841F1772C5688 matches both optimized metrics builds
+Invalid mode combinations rejected without creating JSON.
+
+test result: ok. 550 passed; 0 failed; 79 ignored; 0 measured; 0 filtered out; finished in 68.16s
+
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 628 filtered out; finished in 0.64s
+
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+Input hashes matched before and after offline audit. No user workflow executed.

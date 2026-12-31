@@ -1,0 +1,58 @@
+Better-CUI 可见预览客户区 RGB 回读   2026-12-31   Windows x64 10.0.26100
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+test result: ok. 665 passed; 0 failed; 102 ignored; 0 measured; 0 filtered out; finished in 38.98s
+BETTER_CUI_WORKFLOW_TRACE local originals, fixed_raster_trace texture_span_canvas_preview native::desktop::tests
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 762 filtered out; finished in 5.65s
+hdrshot-egui-backend 0.3.0 serial reference, pixel equality
+preview_node=24 workflow_graphs=28 workflow_frames=504 pixels=1469664000 submitted=0
+local_file_digest before_after=match sha256=93c5fecaf5ece68120f1724dc6645603af083c020a03e1266b919f386a4f5baa
+examples PASS files=79 graphs=90 nodes=465 links=412
+offline_catalog before_after=match
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+release_sha256=B4B760CFA82BBC2F41FC3A915C9AA1D88374D420D69A2195FCC5F64C602F66F9
+metrics_sha256=2CA5B009F0CB19FF1E708F298F33863E451B7A0258CF4D6D11769802BC3A88AF
+gradient_release_metrics=match sha256=22604BDDAB1C681B35E587E692D892750F09E1ADB4C9FF9F7C45A4F7A597B51C
+release_rejects_visible_probe=true metrics_rejects_extra_input=true
+release_imports_absent=PrintWindow,DXGI,D3D*,opengl32,vulkan-1
+
+--preview-probe-visible
+preview_hidden=false texture=1024x576 submitted=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+exposed_probe depth=0 visible_mesh_frames=3147
+ordinary_intervals=3140 over_16_67_ms=0 max_ms=8.197
+readback_intervals=6 over_16_67_ms=6 max_ms=20.455
+client_rgb_exact=6 pixels=7776000 foreground_samples=0
+retained=0 partial=0 rows_drawn=2832300 total_rows=2832300
+window_max_ms=20.45 over_16_67_ms=6 raster_max_ms=7.37 acquire_max_ms=0.08 submit_max_ms=1.62
+slowest_1pct_mean_ms n=32 gap=9.168 ui=0.193 multiline=0.000 tessellate=0.056 raster=5.466 acquire=0.000 present=3.330 submit=0.455 query=0.012 outside=0.123
+slow_frame index=2869 elapsed_ms=10952.28 gap_ms=20.455 ui=0.115 tessellate=0.047 raster=3.574 acquire=0.000 present=16.672 submit=0.235 query=0.009 outside=0.047
+slow_frame index=736 elapsed_ms=2954.14 gap_ms=19.493 ui=0.127 tessellate=0.047 raster=2.434 acquire=0.000 present=16.825 submit=0.242 query=0.011 outside=0.060
+slow_frame index=254 elapsed_ms=953.86 gap_ms=19.316 ui=0.123 tessellate=0.057 raster=4.712 acquire=0.000 present=14.361 submit=0.262 query=0.011 outside=0.063
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.13/0.19 tessellate=0.04/0.11 raster=3.02/4.72 composite=0.00/0.00 present=0.38/0.71 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.37/0.69 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 3147 frames in 12.00s size=1440x900 fps=262.2 p50_ms=3.69 p95_ms=5.53 p99_ms=6.42
+samples=3147 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--preview-probe-hidden
+preview_hidden=true texture=1024x576 submitted=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+exposed_probe depth=0 visible_mesh_frames=1538
+retained=0 partial=0 rows_drawn=2076300 total_rows=2076300
+window_max_ms=16.21 over_16_67_ms=0 raster_max_ms=15.92 acquire_max_ms=0.07 submit_max_ms=0.80
+slowest_1pct_mean_ms n=16 gap=13.584 ui=0.198 multiline=0.000 tessellate=0.056 raster=13.278 acquire=0.000 present=0.042 submit=0.026 query=0.012 outside=0.010
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.17/0.22 tessellate=0.05/0.07 raster=7.40/10.95 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.07 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 1538 frames in 12.00s size=2160x1350 fps=128.2 p50_ms=7.68 p95_ms=11.26 p99_ms=12.41
+samples=1538 peak_local_bytes=0 peak_nonlocal_bytes=0

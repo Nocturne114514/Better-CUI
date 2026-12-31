@@ -1,0 +1,62 @@
+--- 原版独立打包和父子图回读 ---
+exposed nodes=9 source=match browser_resaved=match
+exposed_browser case=exposed hosts=1 routes=match
+nested nodes=9 source=match browser_resaved=match
+exposed_browser case=nested hosts=2 routes=match
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::exposure_tests::exposed_local_and_live ... exposed_local files=17 instances=1 synthetic_frames=1 submitted=0
+exposed_cpu outputs=10:6,10:9 size=768x512 textures=2 document=unchanged
+test app::exposure_tests::exposed_nested_pack_unpack_and_cycles ... ok
+test app::exposure_tests::exposed_toggle_and_history ... ok
+test app::exposure_tests::exposed_two_instances_and_batch_click ... ok
+test result: ok. 274 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 71.39s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 262 filtered out; finished in 15.20s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 278 filtered out; finished in 1.88s
+--- 真实主图的已公开子图预览，使用本地测试图片，未执行 ---
+exposed_probe depth=1 visible_mesh_frames=2523
+ui=1.35/2.21 tessellate=0.18/0.45 raster=1.60/2.30 composite=0.00/0.00 present=0.91/1.87 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2523 frames in 12.00s size=2160x1350 fps=210.2 p50_ms=4.38 p95_ms=6.62 p99_ms=11.55
+samples=2523 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 双路子图示例，本地测试图片 ---
+exposed_probe depth=1 visible_mesh_frames=2774
+ui=0.20/0.33 tessellate=0.14/0.30 raster=2.59/4.07 composite=0.00/0.00 present=0.85/1.84 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2774 frames in 12.00s size=2160x1350 fps=231.1 p50_ms=4.12 p95_ms=6.08 p99_ms=6.89
+samples=2774 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型的父图预览 ---
+sampling_frames=679 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+exposed_parent=7 live=7:3 final=7:5 both_presented=true
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.21/0.32 tessellate=0.10/0.16 raster=3.95/5.46 composite=0.00/0.00 present=0.94/1.83 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2338 frames in 12.00s size=2160x1350 fps=194.8 p50_ms=5.80 p95_ms=7.32 p99_ms=8.26
+samples=2338 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 274 filtered out; finished in 0.82s
+tiny-native-pack nodes=6 source=match browser_resaved=match
+tiny-rust-pack nodes=6 source=match browser_resaved=match
+exposed_browser source=7:3,7:5 routes=match independent_pack=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+--- CUDA 常规主图对照 ---
+sampling_frames=88 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":22476288,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.22/0.45 tessellate=0.12/0.18 raster=3.29/4.15 composite=0.00/0.00 present=0.78/1.61 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2538 frames in 12.00s size=2160x1350 fps=211.4 p50_ms=4.64 p95_ms=6.02 p99_ms=6.78
+samples=2538 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 274 filtered out; finished in 0.64s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=4 samples_total=10173
+--- 清理后复核 ---
+exe_sha256=B56803E5B2C2A70859242312029D0F7AE65FE3C49DC8EE03382D2187C70C250F
+before_after_png=match sha256=D0FC0AE243863B10D269281237D8009F0408575CECB52B191A24C8DB9FD954EC

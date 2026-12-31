@@ -1,0 +1,175 @@
+Better-CUI / Windows x64 / release / metrics / 2026-12-31
+standard_exe_sha256=23850713cc06bcf554b826a25329869f04704603fffaae969eb468bb1245b8ec
+metrics_exe_sha256=19e2c8be494e9ff018e591999661956dda88465d8761c77defa6d7dc46567b3f
+gradient_standard_metrics_png=identical sha256=22604bddab1c681b35e587e692d892750f09e1adb4c9ff9f7c45a4f7a597b51c
+cargo_fmt=pass clippy_release_all_targets_all_features_deny_warnings=pass
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+test result: ok. 643 passed; 0 failed; 101 ignored; 0 measured; 0 filtered out; finished in 109.52s
+test native::checks::inference_pixels_native_preview ... ok
+test native::checks::inference_pixels_nested_camera ... ok
+test native::checks::texture::texture_span_edges_and_updates ... ok
+test native::checks::texture::texture_span_parallel_threshold_and_return ... ok
+test probe::inference::pixels::tests::inference_pixels_interpolation_and_stale_frame ... ok
+
+Per stage: four paired runs, alternating order AB/BA/AB/BA, 4 warmup + 24 samples per case.
+Each frame checked against hdrshot-egui-backend 0.3.0 from crates.io. Milliseconds, lower is better.
+before_benchmark_exe_sha256=612a5b09604d7f4c803a6b5dbb8aeb8f578e6e57f8eacab80f26faacf72d0172
+after_benchmark_exe_sha256=41b544d6253e99776a12a4101237a8286202bcdc1953a5823f090c13ffd47f38
+avx_benchmark_exe_sha256=d5ca0d2aad119b582ae6239b82c78c958a2ecdd6e2cb93993e94cf6e90f34f7f
+
+Portable row only
+round=1 before texture_span kind=up exact=28 measured=24 p50_ms=4.6531 p95_ms=6.3257
+round=1 before texture_span kind=down exact=28 measured=24 p50_ms=7.1320 p95_ms=7.3651
+round=1 before texture_span kind=alpha exact=28 measured=24 p50_ms=4.2569 p95_ms=5.4251
+round=1 before texture_span kind=wide exact=28 measured=24 p50_ms=5.7404 p95_ms=7.3153
+round=1 after texture_span kind=up exact=28 measured=24 p50_ms=4.3482 p95_ms=5.4177
+round=1 after texture_span kind=down exact=28 measured=24 p50_ms=5.4136 p95_ms=5.5528
+round=1 after texture_span kind=alpha exact=28 measured=24 p50_ms=3.4795 p95_ms=4.4939
+round=1 after texture_span kind=wide exact=28 measured=24 p50_ms=4.8359 p95_ms=5.1969
+round=2 after texture_span kind=up exact=28 measured=24 p50_ms=3.7726 p95_ms=7.0346
+round=2 after texture_span kind=down exact=28 measured=24 p50_ms=5.4215 p95_ms=5.5769
+round=2 after texture_span kind=alpha exact=28 measured=24 p50_ms=3.4248 p95_ms=3.7994
+round=2 after texture_span kind=wide exact=28 measured=24 p50_ms=4.8459 p95_ms=5.5389
+round=2 before texture_span kind=up exact=28 measured=24 p50_ms=4.3544 p95_ms=5.1141
+round=2 before texture_span kind=down exact=28 measured=24 p50_ms=6.5832 p95_ms=6.7402
+round=2 before texture_span kind=alpha exact=28 measured=24 p50_ms=3.7924 p95_ms=4.4462
+round=2 before texture_span kind=wide exact=28 measured=24 p50_ms=5.8068 p95_ms=6.5883
+round=3 before texture_span kind=up exact=28 measured=24 p50_ms=4.3504 p95_ms=5.5992
+round=3 before texture_span kind=down exact=28 measured=24 p50_ms=6.5412 p95_ms=6.8749
+round=3 before texture_span kind=alpha exact=28 measured=24 p50_ms=3.7893 p95_ms=4.5695
+round=3 before texture_span kind=wide exact=28 measured=24 p50_ms=5.7294 p95_ms=7.2824
+round=3 after texture_span kind=up exact=28 measured=24 p50_ms=3.6165 p95_ms=3.9212
+round=3 after texture_span kind=down exact=28 measured=24 p50_ms=5.4071 p95_ms=5.5917
+round=3 after texture_span kind=alpha exact=28 measured=24 p50_ms=3.5681 p95_ms=4.4654
+round=3 after texture_span kind=wide exact=28 measured=24 p50_ms=4.9067 p95_ms=5.8345
+round=4 after texture_span kind=up exact=28 measured=24 p50_ms=3.7759 p95_ms=5.1237
+round=4 after texture_span kind=down exact=28 measured=24 p50_ms=5.4478 p95_ms=5.5948
+round=4 after texture_span kind=alpha exact=28 measured=24 p50_ms=3.4249 p95_ms=4.9447
+round=4 after texture_span kind=wide exact=28 measured=24 p50_ms=4.8995 p95_ms=5.8280
+round=4 before texture_span kind=up exact=28 measured=24 p50_ms=4.3504 p95_ms=5.3837
+round=4 before texture_span kind=down exact=28 measured=24 p50_ms=6.6771 p95_ms=6.9198
+round=4 before texture_span kind=alpha exact=28 measured=24 p50_ms=4.6426 p95_ms=5.7057
+round=4 before texture_span kind=wide exact=28 measured=24 p50_ms=5.8772 p95_ms=7.5274
+
+AVX2 + band scheduling
+round=1 before texture_span kind=up exact=28 measured=24 p50_ms=4.4302 p95_ms=5.6675
+round=1 before texture_span kind=down exact=28 measured=24 p50_ms=7.0799 p95_ms=7.6024
+round=1 before texture_span kind=alpha exact=28 measured=24 p50_ms=5.1809 p95_ms=6.2612
+round=1 before texture_span kind=wide exact=28 measured=24 p50_ms=6.6627 p95_ms=8.3096
+round=1 avx texture_span kind=up exact=28 measured=24 p50_ms=3.1537 p95_ms=3.6899
+round=1 avx texture_span kind=down exact=28 measured=24 p50_ms=0.9862 p95_ms=1.1399
+round=1 avx texture_span kind=alpha exact=28 measured=24 p50_ms=3.1830 p95_ms=3.4752
+round=1 avx texture_span kind=wide exact=28 measured=24 p50_ms=4.3021 p95_ms=4.9497
+round=2 avx texture_span kind=up exact=28 measured=24 p50_ms=3.5209 p95_ms=4.0328
+round=2 avx texture_span kind=down exact=28 measured=24 p50_ms=0.9868 p95_ms=1.2349
+round=2 avx texture_span kind=alpha exact=28 measured=24 p50_ms=2.9510 p95_ms=3.2083
+round=2 avx texture_span kind=wide exact=28 measured=24 p50_ms=4.0022 p95_ms=4.2538
+round=2 before texture_span kind=up exact=28 measured=24 p50_ms=4.4630 p95_ms=5.1440
+round=2 before texture_span kind=down exact=28 measured=24 p50_ms=6.6375 p95_ms=7.1326
+round=2 before texture_span kind=alpha exact=28 measured=24 p50_ms=4.0473 p95_ms=6.1510
+round=2 before texture_span kind=wide exact=28 measured=24 p50_ms=6.3118 p95_ms=8.5380
+round=3 before texture_span kind=up exact=28 measured=24 p50_ms=4.4710 p95_ms=5.6415
+round=3 before texture_span kind=down exact=28 measured=24 p50_ms=6.6043 p95_ms=6.9642
+round=3 before texture_span kind=alpha exact=28 measured=24 p50_ms=3.9843 p95_ms=5.8071
+round=3 before texture_span kind=wide exact=28 measured=24 p50_ms=6.0214 p95_ms=7.9069
+round=3 avx texture_span kind=up exact=28 measured=24 p50_ms=3.1199 p95_ms=3.5613
+round=3 avx texture_span kind=down exact=28 measured=24 p50_ms=1.0615 p95_ms=1.2402
+round=3 avx texture_span kind=alpha exact=28 measured=24 p50_ms=3.1303 p95_ms=3.6656
+round=3 avx texture_span kind=wide exact=28 measured=24 p50_ms=4.2178 p95_ms=6.4977
+round=4 avx texture_span kind=up exact=28 measured=24 p50_ms=3.3197 p95_ms=3.6762
+round=4 avx texture_span kind=down exact=28 measured=24 p50_ms=1.0435 p95_ms=1.1816
+round=4 avx texture_span kind=alpha exact=28 measured=24 p50_ms=3.0722 p95_ms=3.7820
+round=4 avx texture_span kind=wide exact=28 measured=24 p50_ms=4.0638 p95_ms=4.2518
+round=4 before texture_span kind=up exact=28 measured=24 p50_ms=4.5993 p95_ms=6.0144
+round=4 before texture_span kind=down exact=28 measured=24 p50_ms=6.5650 p95_ms=6.9209
+round=4 before texture_span kind=alpha exact=28 measured=24 p50_ms=3.8033 p95_ms=4.4778
+round=4 before texture_span kind=wide exact=28 measured=24 p50_ms=5.7057 p95_ms=6.3432
+
+Final P50 and P95 / median of four per-run percentiles
+up p50_ms=4.4670->3.2367 p95_ms=5.6545->3.6831 p50_decrease=27.5%
+down p50_ms=6.6209->1.0151 p95_ms=7.0484->1.2083 p50_decrease=84.7%
+alpha p50_ms=4.0158->3.1013 p95_ms=5.9790->3.5704 p50_decrease=22.8%
+wide p50_ms=6.1666->4.1408 p95_ms=8.1082->4.6018 p50_decrease=32.9%
+
+User workflows / read only / audit unchanged
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+Examples / PASS files=78 graphs=89 nodes=460 links=409
+Workflow replay / 28 graphs x 18 frames / 2160x1350 / serial vs current full RGBA = identical
+frames_exact=504 total_pixels=1469664000
+
+Embedded gradient / hidden viewer and restored graph
+poster_decoder=internal gpu_scope=frontend_process_only
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=5534 canvas_frames=5997 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=15568200 total_rows=15568200
+window_max_ms=6.23 over_16_67_ms=0 raster_max_ms=2.98 acquire_max_ms=0.07 submit_max_ms=1.27
+slowest_1pct_mean_ms n=116 gap=2.490 ui=0.493 multiline=0.000 tessellate=0.212 raster=1.629 acquire=0.000 present=0.106 submit=0.087 query=0.016 outside=0.049
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.15/0.26 tessellate=0.10/0.14 raster=0.79/1.19 composite=0.00/0.00 present=0.02/0.06 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.04 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 11532 frames in 12.00s size=2160x1350 fps=960.9 p50_ms=1.09 p95_ms=1.63 p99_ms=2.04
+samples=11532 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+SDXL checkpoint-1024 --reuse-input / seed=12345 / split CFG reserve_vram=4 / loopback
+ComfyUI v0.45.0 / frontend 1.58.5 / hidden software window / DXGI
+checkpoint_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=7512 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+numbered_steps=8 node_estimates=6
+preview_size=512x512
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=1240
+backend={"device":"cuda:0","unet":16,"decoder":1,"cuda_allocated":2295740928,"split_cfg":true,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+preview_window_pixels exact_rgb=true live_frames=8 live_pixels=3247053 final_frames=1 final_pixels=176022 badge_excluded=378
+viewer_buffer_pixels=1048576 rgb_mismatches=0
+reuse_branch_nodes=2 submissions=2 reload_rgb_exact=1048576
+exposed_probe depth=0 visible_mesh_frames=2
+retained=2080 partial=4 rows_drawn=10326822 total_rows=13136850
+window_max_ms=28.20 over_16_67_ms=6 raster_max_ms=22.81 acquire_max_ms=0.15 submit_max_ms=5.42
+slowest_1pct_mean_ms n=98 gap=8.258 ui=0.702 multiline=0.038 tessellate=0.225 raster=6.945 acquire=0.000 present=0.107 submit=0.088 query=0.014 outside=0.279
+slow_frame index=7644 elapsed_ms=22054.69 gap_ms=28.201 ui=0.858 tessellate=0.025 raster=1.826 acquire=0.000 present=0.050 submit=0.016 query=0.013 outside=25.442
+slow_frame index=6408 elapsed_ms=16998.79 gap_ms=24.305 ui=1.201 tessellate=0.252 raster=22.811 acquire=0.000 present=0.029 submit=0.016 query=0.010 outside=0.012
+slow_frame index=7053 elapsed_ms=19506.41 gap_ms=21.300 ui=0.729 tessellate=0.188 raster=20.347 acquire=0.000 present=0.027 submit=0.013 query=0.011 outside=0.009
+multiline_ms p50=0.001 p95=0.062 p99=0.091
+ui=0.25/0.46 tessellate=0.15/0.26 raster=1.65/4.12 composite=0.00/0.00 present=0.03/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.05 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 9731 frames in 22.49s size=2160x1350 fps=432.7 p50_ms=2.18 p95_ms=4.70 p99_ms=6.18
+samples=9731 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Independent browser replay
+running 1 test
+test app::exposure_tests::progress_repair_bridge ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 743 filtered out; finished in 0.66s
+
+checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 16, 'decoder': 1, 'cuda_allocated': 2250522624, 'split_cfg': True, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+device=cuda rgb_pixels=1048576 changed=0 max_delta=0 mean=0.000000
+
+Isolated local backend
+sequential_copy bytes=6938047466 sha256=match seconds=222.31
+isolated_upload=byte_match file_bytes=1563692
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2295740928, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[32m[INFO][0m [32mPrompt executed in 21.52 seconds[0m
+[32m[INFO][0m [32mPrompt executed in 0.15 seconds[0m
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2250522624, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[32m[INFO][0m [32mPrompt executed in 18.32 seconds[0m
+temporary_model=removed backend=stopped

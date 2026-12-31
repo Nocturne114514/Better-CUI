@@ -1,0 +1,547 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MOSSMergePreset",
+      "title": "分层合并 · MOSS Base + SFT",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        460,
+        196
+      ],
+      "color": "#34504a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "sft_model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "preset",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "preset"
+          }
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "merge_info",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "merge_info"
+          }
+        },
+        {
+          "name": "m_video_embedder",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_video_embedder"
+          }
+        },
+        {
+          "name": "m_text_proj",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_text_proj"
+          }
+        },
+        {
+          "name": "m_text_block0",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_text_block0"
+          }
+        },
+        {
+          "name": "m_text_block1",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_text_block1"
+          }
+        },
+        {
+          "name": "m_time",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_time"
+          }
+        },
+        {
+          "name": "m_shared",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_shared"
+          }
+        },
+        {
+          "name": "m_L00",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L00"
+          }
+        },
+        {
+          "name": "m_L01",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L01"
+          }
+        },
+        {
+          "name": "m_L02",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L02"
+          }
+        },
+        {
+          "name": "m_L03",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L03"
+          }
+        },
+        {
+          "name": "m_L04",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L04"
+          }
+        },
+        {
+          "name": "m_L05",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L05"
+          }
+        },
+        {
+          "name": "m_L06",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L06"
+          }
+        },
+        {
+          "name": "m_L07",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L07"
+          }
+        },
+        {
+          "name": "m_L08",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L08"
+          }
+        },
+        {
+          "name": "m_L09",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L09"
+          }
+        },
+        {
+          "name": "m_L10",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L10"
+          }
+        },
+        {
+          "name": "m_L11",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L11"
+          }
+        },
+        {
+          "name": "m_L12",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L12"
+          }
+        },
+        {
+          "name": "m_L13",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L13"
+          }
+        },
+        {
+          "name": "m_L14",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L14"
+          }
+        },
+        {
+          "name": "m_L15",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L15"
+          }
+        },
+        {
+          "name": "m_L16",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L16"
+          }
+        },
+        {
+          "name": "m_L17",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L17"
+          }
+        },
+        {
+          "name": "m_L18",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L18"
+          }
+        },
+        {
+          "name": "m_L19",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L19"
+          }
+        },
+        {
+          "name": "m_L20",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L20"
+          }
+        },
+        {
+          "name": "m_L21",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L21"
+          }
+        },
+        {
+          "name": "m_L22",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L22"
+          }
+        },
+        {
+          "name": "m_L23",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L23"
+          }
+        },
+        {
+          "name": "m_L24",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L24"
+          }
+        },
+        {
+          "name": "m_L25",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L25"
+          }
+        },
+        {
+          "name": "m_L26",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L26"
+          }
+        },
+        {
+          "name": "m_L27",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L27"
+          }
+        },
+        {
+          "name": "m_L28",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L28"
+          }
+        },
+        {
+          "name": "m_L29",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L29"
+          }
+        },
+        {
+          "name": "m_L30",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L30"
+          }
+        },
+        {
+          "name": "m_L31",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L31"
+          }
+        },
+        {
+          "name": "m_L32",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L32"
+          }
+        },
+        {
+          "name": "m_L33",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L33"
+          }
+        },
+        {
+          "name": "m_L34",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L34"
+          }
+        },
+        {
+          "name": "m_L35",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L35"
+          }
+        },
+        {
+          "name": "m_L36",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L36"
+          }
+        },
+        {
+          "name": "m_L37",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L37"
+          }
+        },
+        {
+          "name": "m_L38",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L38"
+          }
+        },
+        {
+          "name": "m_L39",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L39"
+          }
+        },
+        {
+          "name": "m_L40",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L40"
+          }
+        },
+        {
+          "name": "m_L41",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_L41"
+          }
+        },
+        {
+          "name": "m_final_norm",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_final_norm"
+          }
+        },
+        {
+          "name": "m_final_linear",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_final_linear"
+          }
+        },
+        {
+          "name": "m_head",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "m_head"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MOSSMergePreset"
+      },
+      "widgets_values": [
+        "Balanced",
+        1.0,
+        "",
+        0.2,
+        0.2,
+        0.16,
+        0.16,
+        0.24,
+        0.2,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.72,
+        0.72,
+        0.72,
+        0.72,
+        0.72,
+        0.72,
+        0.2,
+        0.35,
+        0.2
+      ]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        80,
+        100
+      ]
+    }
+  },
+  "version": 0.4
+}

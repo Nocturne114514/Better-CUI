@@ -1,0 +1,53 @@
+--- 三个工作流标签的原版浏览器执行图对照 ---
+tabs_browser index=0 case=batch api_nodes=12 original=match resaved=match
+tabs_browser index=1 case=gradient api_nodes=6 original=match resaved=match
+tabs_browser index=2 case=h3-controls api_nodes=7 original=match resaved=match
+tabs_browser index=3 case=gradient api_nodes=6 original=match resaved=match
+tabs_browser index=4 case=batch api_nodes=12 original=match resaved=match
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::tabs_tests::tabs_background_callbacks_and_reopening ... ok
+test app::tabs_tests::tabs_clear_all_caches_while_retaining_seeds_and_text ... ok
+test app::tabs_tests::tabs_drop_webp_workflow ... ok
+test app::tabs_tests::tabs_history_camera_and_save_protection ... ok
+test app::tabs_tests::tabs_load_errors_leave_unsaved_graph_intact ... ok
+test app::tabs_tests::tabs_local_history_isolation ... tabs_local pages=17 camera=match undo=match redo=match
+test app::tabs_tests::tabs_queued_roundtrip ... tabs_queued images=4 background=match active=untouched
+test app::tabs_tests::tabs_shortcuts_and_pointer ... ok
+test result: ok. 248 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 68.58s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 237 filtered out; finished in 15.29s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 252 filtered out; finished in 1.80s
+--- 本地 17 份工作流标签 ---
+workflow_tabs=17 switches=23
+ui=0.74/3.45 tessellate=0.28/0.79 raster=2.26/4.37 composite=0.00/0.00 present=1.27/2.22 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2090 frames in 12.00s size=2160x1350 fps=174.1 p50_ms=5.18 p95_ms=9.85 p99_ms=15.38
+samples=2090 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 三个示例标签 ---
+workflow_tabs=3 switches=23
+ui=0.52/0.99 tessellate=0.23/0.51 raster=1.66/2.63 composite=0.00/0.00 present=0.94/2.17 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2936 frames in 12.00s size=2160x1350 fps=244.7 p50_ms=3.71 p95_ms=6.32 p99_ms=8.54
+samples=2936 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=558 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.25/0.58 tessellate=0.12/0.17 raster=3.17/4.09 composite=0.00/0.00 present=0.90/1.76 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2602 frames in 12.00s size=2160x1350 fps=216.8 p50_ms=4.65 p95_ms=6.19 p99_ms=7.37
+samples=2602 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.77s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=7628
+--- 清理后复核 ---
+exe_sha256=C460B2EE0289690EB71E7B378FD778AAC0D152D7692C75B2FBE96F8200D12DC1
+before_after_png=match sha256=8CF8A6454859986772FCDB122DCC32EE83D9917F66DD85369CB3A23BBD146FE3

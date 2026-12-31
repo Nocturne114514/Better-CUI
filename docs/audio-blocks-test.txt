@@ -1,0 +1,52 @@
+2026-12-30  Better-CUI | MMAudio 时间线的多行提示词与分段
+Windows x64，Rust release，隔离 ComfyUI 0.45.0 CPU，前端包 1.58.5。复测见 timeline-recovery.md。
+
+输入与文档
+使用真实窗口共用的 egui 事件，模拟新增、粘贴中文续行、拆分、复制、保留与删除、
+应用、另存、重开、撤销重做和取消。检查空稿、混合换行、段间注释、冲突和上限。
+首次检查发现色条中的多行文字裁切，改用单行摘要，断言送给光栅器的文本行数和范围。
+增加外层滚动区时，普通窗口曾无法粘贴正文、看不到应用按钮。修复后固定底栏并复测大小两种窗口。
+仅在内存中对本机稿件逐段修改续文、复制及删除副本。比较前后正文和撤销后的整份文档。
+test app::timing::tests::timing_blocks_bar_layout ... ok
+test app::timing::tests::timing_blocks_click_and_reopen ... timing_blocks add=paste split=match duplicate=match delete=confirmed cancel=match save=match undo=match redo=match
+test app::timing::tests::timing_blocks_compact_window ... timing_compact size=640x360 apply=visible canvas=unchanged
+test app::timing::tests::timing_blocks_separators_limits_and_empty ... timing_blocks mixed_eol=match comments=match empty=match overflow=blocked invalid=kept
+test app::timing::tests::timing_local ... timing_local files=17 editors=1 lines=18 cues=5 continuations=9 duplicated_removed=5 edit=exact undo=match submitted=0
+test app::timing::tests::timing_pointer_apply_cancel_reopen ... timing_pointer move=ok start=ok end=ok cancel=ok undo=match redo=match reopen=match
+test app::timing::tests::timing_utf8_spans_limits_and_guards ... timing_guards utf8=ok crlf=ok overlap=ok conflict=blocked wired=blocked stale=blocked
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 612 filtered out; finished in 0.14s
+
+原版浏览器重开受控合成图
+独立构造期望数据，整份 JSON 相等才交给浏览器。只读隔离站点，禁止访问 /prompt。
+原版未注册 MMAudioTimelineSampler，连续两次重存后核对位置数组、旧稿和具名参数。
+这里只核对前端数据保真，没有验证定制后端的语法、模型或混流。
+timing_browser iteration=1 values=match named=match submitted=0 blocks=True
+timing_browser iteration=2 values=match named=match submitted=0 blocks=True
+合成操作结果 SHA-256 7213FA0D3432B1BA37FEB24BF30E2E4BB2B1092DF78F502271678B76C653BD76
+
+常规回归和隔离节点目录
+test result: ok. 545 passed; 0 failed; 79 ignored; 0 measured; 0 filtered out; finished in 89.78s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 623 filtered out; finished in 0.76s
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+未向后端提交本机工作流，17 份文件在发行版只读核对前后的 SHA-256 集合一致。
+cargo fmt --check、全功能全目标 Clippy -D warnings、cargo build --release --locked 通过。
+Better-CUI.exe SHA-256 CF7B7D6F23C97863FBA23CEE93C72696DFD1A787EA51018E7AF152894FF722F2
+发行版和计量版的合成图截图相同。audio-blocks.png SHA-256 A7250F51EE67A14EB382463B4A62A3E4771215977FF0E269B0CE56C2FA55C79D
+
+合成示例，隐藏原生窗口
+timing_frames=5395 unchanged=true
+window_max_ms=10.96 over_16_67_ms=0 raster_max_ms=4.87 acquire_max_ms=0.08 submit_max_ms=5.52
+probe: 5395 frames in 12.00s size=2160x1350 fps=449.5 p50_ms=2.13 p95_ms=2.92 p99_ms=3.86
+samples=5395 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+本机 MMAudio 画布，隐藏原生窗口，仅显示时段编辑器
+timing_frames=3043 unchanged=true
+window_max_ms=9.77 over_16_67_ms=0 raster_max_ms=4.34 acquire_max_ms=0.07 submit_max_ms=1.60
+probe: 3043 frames in 12.00s size=2160x1350 fps=253.5 p50_ms=3.86 p95_ms=5.20 p99_ms=5.95
+samples=3043 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+两次共 8,438 次 DXGI 前端进程采样，本地与非本地峰值均为 0 B。
+测量期间有构建或测试负载。帧率是窗口提交速度，不代表显示器刷新率。
+不计桌面合成、测试浏览器、后端进程和采样间的瞬时分配。

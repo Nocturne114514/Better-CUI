@@ -1,0 +1,54 @@
+Better-CUI 独立任务结果查看器  Windows x64  2026-12-31
+
+scripts/compat/job_gallery.py
+127.0.0.1:18199 临时 CPU 服务，ComfyUI 0.45.0，前端 1.58.5。禁用自定义节点，浏览器禁用 GPU 和外站。
+仅脚本提交两项内置节点的合成任务，读取历史不重新提交。没有使用用户工作流、模型和真实音频。
+原版 queue.historyTasks、getOutputsForTask 和 findActiveIndex 提供四张图片的顺序和初始下标。
+Rust 从任务面板的实际缩略图坐标点击进入，核对每项文件名与来源节点、原件尺寸及查看器位图分辨率。
+在六次查看之间向画布注入同节点编号的模拟采样帧，核对退出后的缓存、文档、缩放、撤销和标签。
+active 从零开始，3 表示第四张。原版只对照四图任务的数据和首选项，未对照浏览器界面像素。
+original_history ['6', '12', '12', '37'] active 3
+test app::job_gallery_tests::history_media_click ... history_media items=4 active=3 order=match visits=6 wrap=match live=isolated originals_max=3 close=released clear=match canvas=unchanged
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 794 filtered out; finished in 0.13s
+history_media original_unchanged=1 resubmitted=0
+
+cargo fmt --all -- --check PASS
+cargo clippy --offline --locked --release --all-features --all-targets -- -D warnings PASS
+cargo test --offline --release --locked --features metrics history_media -- --nocapture --test-threads=1
+test gallery::history::tests::history_media_items ... ok
+test gallery::history::tests::history_media_metadata_fallback ... ok
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 792 filtered out; finished in 0.00s
+同一 release + metrics 测试程序 --test-threads=1
+test result: ok. 688 passed; 0 failed; 107 ignored; 0 measured; 0 filtered out; finished in 35.01s
+17 份本机工作流只读检查，改动前后完整审计结果逐字节一致。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+examples PASS files=79 graphs=90 nodes=465 links=412
+release_sha256=9D381775DB35457222380E0DAB3B84383EDF9180AF815B31570297DE38CC1348
+metrics_sha256=51B8A543A2CB5EE113A3084117A0CBA48EDA21BB42D87CB77F232FD67863A36A
+screenshot_release_metrics=match sha256=6D32A946E37CFB7C92674AABCD0125CB67757F87BDE2474032A6C32ED75AC067
+
+诊断版 --job-output ID --server http://127.0.0.1:18199 --probe-hidden
+两次 2160×1350 隐藏窗口分别使用四图和混合输出。程序每秒切换一项并连续缩放平移。
+静音 FLAC 和一秒 MP4 仅覆盖读取、预览和切换，未测物理音频输出或长片同步。
+仅统计 Rust 前端进程。未计入桌面合成、浏览器、后端和模型。回放帧数反映处理吞吐量。
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=4 thumbnails=4 cached=3 failed=0 submitted=0
+window_max_ms=4.46 over_16_67_ms=0 raster_max_ms=2.01 acquire_max_ms=0.07 submit_max_ms=2.16
+probe: 12150 frames in 12.00s size=2160x1350 fps=1012.5 p50_ms=0.96 p95_ms=1.17 p99_ms=1.38
+samples=12150 peak_local_bytes=0 peak_nonlocal_bytes=0
+mixed_history extensions ['flac', 'mp4', 'png', 'png']
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=4 thumbnails=4 cached=2 failed=0 submitted=0
+window_max_ms=7.67 over_16_67_ms=0 raster_max_ms=2.09 acquire_max_ms=0.15 submit_max_ms=1.45
+probe: 13489 frames in 12.00s size=2160x1350 fps=1124.1 p50_ms=0.86 p95_ms=1.08 p99_ms=1.31
+samples=13489 peak_local_bytes=0 peak_nonlocal_bytes=0
+mixed_history resubmitted=0

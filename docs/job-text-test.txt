@@ -1,0 +1,84 @@
+Better-CUI / Windows x64 / 2026-12-31 / ComfyUI 0.45.0 / frontend 1.58.5
+隔离环境为 CPU 后端和禁用 GPU 的 Edge。原版只取队列摘要、文件排序和首选项。
+Rust 的文本复制在 egui 输出指令层核对 UTF-8 内容，不改动系统剪贴板。
+单独的保存测试核对原始字节。未自动操作系统的路径选择框。
+普通版与测量版的静态截图逐字节比较，不代表和原版界面逐像素相同。
+
+standard_exe_sha256=DBADC4F3B01DEC0AEDB733920CD07FFB667CFCCFB05382E2AD8CD789F015C122
+metrics_exe_sha256=2E7EA4D8301A18E3BFE1AC937CDD483202CE680EE5EB2A60A2118D3ED5EE6544
+cargo fmt --all -- --check PASS
+cargo clippy --offline --locked --release --all-features --all-targets -- -D warnings PASS
+cargo test --release --locked --offline --features metrics -- --test-threads=1
+test gallery::history::document::tests::history_text_late_reply_never_replaces_selection ... ok
+test gallery::history::document::tests::history_text_pages_and_original_bytes ... ok
+test gallery::history::document::tests::history_text_raw_and_files ... ok
+test gallery::history::document::tests::history_text_truncated_fallback_is_labeled ... ok
+test result: ok. 693 passed; 0 failed; 108 ignored; 0 measured; 0 filtered out; finished in 37.78s
+
+17 份本地工作流只读审计与之前结果一致。随后单独审计项目示例。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+compiled=12/17
+PASS files=17 graphs=28 nodes=495 links=541
+PASS files=79 graphs=90 nodes=465 links=412
+
+long_png_sha256=CD35A367FE92F243DCAB859FB08421651425508FAC085BC6A9AFCF65781A5ABA
+json_png_sha256=CD9A921F41C989556AE50D3BC407D99AE3847C5C4FF5C28F5F3A01B4959E7D7D
+mixed_png_sha256=20041BFDB11B24D76CB7A96E4F5EDE4DD570B7A5A7D780D8640C799C6A877331
+gallery_png_sha256=6D32A946E37CFB7C92674AABCD0125CB67757F87BDE2474032A6C32ED75AC067
+
+scripts/compat/job_text.py
+两次窗口测量依次为长文本三页滚动、图片与三份文档切换。
+original_text summary=1024 chars= 20721 mixed=[7,10,22,31] active=1 json=formatted
+test app::job_gallery_tests::history_text_click ... history_text jobs=3 copies=5 full=match files=match media=match canvas=unchanged
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 800 filtered out; finished in 0.06s
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=1 thumbnails=0 cached=0 failed=0 submitted=0
+job_text_pages=3 max_scroll=4142
+job_text drawn=129035 files=0 inline=1
+window_max_ms=4.97 over_16_67_ms=0 raster_max_ms=1.94 acquire_max_ms=0.07 submit_max_ms=2.33
+probe: 129035 frames in 12.00s size=2160x1350 fps=10752.9 p50_ms=0.04 p95_ms=0.46 p99_ms=0.86
+samples=129035 peak_local_bytes=0 peak_nonlocal_bytes=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=4 thumbnails=1 cached=1 failed=0 submitted=0
+job_text_pages=3 max_scroll=0
+job_text drawn=162653 files=3 inline=0
+window_max_ms=3.60 over_16_67_ms=0 raster_max_ms=1.59 acquire_max_ms=0.07 submit_max_ms=2.83
+probe: 166897 frames in 12.00s size=2160x1350 fps=13908.0 p50_ms=0.05 p95_ms=0.12 p99_ms=0.70
+samples=166897 peak_local_bytes=0 peak_nonlocal_bytes=0
+job_text snapshots=3 identical
+job_text resubmissions=0
+
+scripts/compat/job_gallery.py
+两次窗口测量依次为四张图片切换、MP4 与无声 FLAC 及两张图片切换。
+original_history ['6', '12', '12', '37'] active 3
+test app::job_gallery_tests::history_media_click ... history_media items=4 active=3 order=match visits=6 wrap=match live=isolated originals_max=3 close=released clear=match canvas=unchanged
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 800 filtered out; finished in 0.12s
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=4 thumbnails=4 cached=3 failed=0 submitted=0
+window_max_ms=4.25 over_16_67_ms=0 raster_max_ms=2.55 acquire_max_ms=0.07 submit_max_ms=1.23
+probe: 12192 frames in 12.00s size=2160x1350 fps=1015.9 p50_ms=0.96 p95_ms=1.16 p99_ms=1.33
+samples=12192 peak_local_bytes=0 peak_nonlocal_bytes=0
+history_media original_unchanged=1 resubmitted=0
+mixed_history extensions ['flac', 'mp4', 'png', 'png']
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+job_gallery items=4 thumbnails=4 cached=2 failed=0 submitted=0
+window_max_ms=22.85 over_16_67_ms=1 raster_max_ms=2.27 acquire_max_ms=0.06 submit_max_ms=1.21
+probe: 13133 frames in 12.00s size=2160x1350 fps=1094.4 p50_ms=0.88 p95_ms=1.12 p99_ms=1.36
+samples=13133 peak_local_bytes=0 peak_nonlocal_bytes=0
+mixed_history resubmitted=0
+
+DXGI 样本合计 321,257 次，Rust 前端进程在四个隐藏窗口的本地和非本地显存观测峰值均为 0 B。
+包含大量静态画面重绘，不能据此推算实际交互帧率。读数不包含桌面合成器、浏览器和模型进程。

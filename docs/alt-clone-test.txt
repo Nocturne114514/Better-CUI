@@ -1,0 +1,39 @@
+2026-12-30 · Windows x64 · 本机隔离 ComfyUI 0.45.0 及前端 1.58.5
+
+一、scripts/compat/clone.py
+Edge 的真实 Alt 左键手势与 Rust 的 RawInput 回放对照。主画布手势从 (275,225)
+移动至 (320,255)。逐项比较原节点位置、副本位置、固定状态、外接线数量、分线点、
+悬空线、子图定义是否独立及选区。缩放用例倍率为 0.5。浏览器禁用 GPU。
+原版单次撤销在五步移动中回到了 (14,11)，Rust 一次撤销整段操作，重做恢复落点。
+alt_clone drag pos=[50.0, 35.0] nodes=7 match
+clone-drag nodes=7 source=match browser_resaved=match
+alt_clone click pos=[5.0, 5.0] nodes=7 match
+alt_clone select pos=[50.0, 35.0] nodes=7 match
+alt_clone pin pos=[5.0, 5.0] nodes=7 match
+alt_clone early pos=[50.0, 35.0] nodes=7 match
+alt_clone ctrl pos=[45.0, 30.0] nodes=6 match
+alt_clone graph pos=[529.0, 325.5] nodes=6 match
+clone-graph nodes=8 source=match browser_resaved=match
+clone-original nodes=6 source=match browser_resaved=match
+clone_execution original=6 duplicated=8 rgb_pixels=393216 changed=0
+alt_clone floating pos=[50.0, 35.0] nodes=7 match
+clone_pending tips=2 points=3 topology=match rejected=source
+clone-floating-connected nodes=7 source=match browser_resaved=match
+alt_clone zoom pos=[95.0, 65.0] nodes=7 match
+
+二、执行验证
+初次发现复制后的独立子图因 #8:9 的 mask 未接线阻止导出。修复后执行图保留
+这条不通向输出的分支。两次合成图执行分别使用复制前后的完整 API，均在隔离
+服务完成，比较 768×512 RGB。未接线副本接回输出后应按路径和参数名继续报错。
+test prompt::tests::disconnected_copy_required_only_after_reconnect ... ok
+
+三、内存副本与常规回归
+本机每张非空画布选择一个节点，优先子图实例。核对原连线、定义独立性、撤销及源文件。
+alt_clone_local files=17 scopes=28 instances=7 submitted=0
+snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 480 passed; 0 failed; 71 ignored; 0 measured; 0 filtered out; finished in 75.63s
+
+四、独立进程 metrics 测试 alt_clone_cpu_frames
+1440×900，按下、60 帧位移、释放。每帧经过完整 CPU 合成并校验原节点及副本坐标。
+读数仅针对 Rust 进程，未包含可见窗口、系统合成、浏览器或服务端。
+samples=62 peak_local_bytes=0 peak_nonlocal_bytes=0

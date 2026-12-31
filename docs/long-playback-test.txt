@@ -1,0 +1,117 @@
+2026-12-31, Windows x64, release, features=metrics except final release and local audit
+Source=FFmpeg testsrc2 3840x2160 30 fps duration=64 frames=1920 silent H.264 GOP=120 B=2
+fixture_sha256=3E9D26DE8302EE3C42D35E01D6A25137CF2700787BA01044D4E625E23C53DFFF
+meter_sha256=5FAD6149D302D5D3ACA04D0024361508BDBD5401980A13684BE1C81E827285D8
+release_sha256=3131B7C499E2F7360435E76340F2075D7D67F5D793151D8EA8261AC8FDA60F4E
+
+Before fix, examples/timing.mp4, visible index 4 at next boundary:
+assertion `left == right` failed: pause=false forward=true
+  left: 6
+ right: 5
+test media::timing_tests::stalled_visible_frame_transport ... FAILED
+
+After fix, direct and paused stepping, consecutive input and resume:
+test media::timing_tests::stalled_visible_frame_transport ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.11s
+
+Reference decode, interrupted seeks and stalled frame. Compilation ran concurrently.
+test media::avc::checks::long_gop_pause_seek ... long_seek frame=1919 playing=false elapsed_ms=7833 pixels=match
+long_seek frame=0 playing=false elapsed_ms=150 pixels=match
+long_seek frame=119 playing=false elapsed_ms=6351 pixels=match
+long_seek frame=1801 playing=false elapsed_ms=396 pixels=match
+long_seek frame=1799 playing=false elapsed_ms=10094 pixels=match
+long_seek frame=1800 playing=false elapsed_ms=234 pixels=match
+long_seek frame=1800 playing=true elapsed_ms=262 pixels=match
+long_seek frame=1801 playing=false elapsed_ms=292 pixels=match
+long_gop frames=1920 references=6 stalled_step=match temporary_file=released
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 194.00s
+
+Compatibility software decoder, synthetic WebM and MKV, separately opted in:
+running 3 tests
+test media::timing_tests::external_pause_stops_after_one_frame ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+external playing=false frames=1 closed=true
+samples=66 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=32
+decoder_samples=29 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+external playing=true frames=21 closed=true
+samples=67 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=25
+decoder_samples=39 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+ok
+test media::timing_tests::external_poster_matches_and_releases_files ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=48 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=26
+ffprobe_decoder_samples=16 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+poster_samples=63 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=33
+poster_decoder_samples=24 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=56320 match=true temp_files_released=2
+ok
+test media::timing_tests::external_vfr_numbered_frames ... vfr_seek source=vp9-webm exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=vp9-webm order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=vp9-webm seeks=21 order=match
+vfr_resume source=vp9-webm first_hold_ms=40 average_fps=8.367
+vfr_seek source=h264-mkv exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=h264-mkv order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=h264-mkv seeks=21 order=match
+vfr_resume source=h264-mkv first_hold_ms=40 average_fps=8.367
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 655 filtered out; finished in 14.97s
+
+Offline verification. Local inputs read only, no user jobs submitted.
+cargo fmt --check passed
+cargo clippy --locked --release --offline --all-features --all-targets -- -D warnings passed
+cargo build --locked --release --offline passed
+test result: ok. 576 passed; 0 failed; 82 ignored; 0 measured; 0 filtered out; finished in 88.65s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.49s
+PASS files=17 graphs=28 nodes=495 links=541
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+all_17_input_hashes_unchanged=true
+
+Separate full playback. Test server and builds stopped.
+video_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=2
+decoder=in_process_openh264
+video_first_ms=182.3 max_gap_ms=490.9 gaps_over_1_5_frames=1598 max_loop_gap_ms=0.0
+max_hold_overrun_ms=457.60 max_buffering_per_gap_ms=450.97
+indexed_frames=1920 variable=false
+media_frames=1918 loops=0 duration=64.000s muted=true
+video_buffering_ms=106974.7 max_expired_ms=82.4
+retained=0 partial=0 rows_drawn=67628250 total_rows=67628250
+window_max_ms=117.98 over_16_67_ms=257 raster_max_ms=78.62 acquire_max_ms=0.30 submit_max_ms=22.81
+slowest_1pct_mean_ms n=501 gap=18.978 ui=0.735 multiline=0.000 tessellate=0.122 raster=17.308 acquire=0.001 present=0.615 submit=0.429 query=0.162 outside=0.198
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.24/0.43 tessellate=0.07/0.09 raster=2.41/5.74 composite=0.00/0.00 present=0.07/0.40 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.04/0.35 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 50095 frames in 171.28s size=2160x1350 fps=292.5 p50_ms=2.93 p95_ms=6.57 p99_ms=12.74
+samples=50095 peak_local_bytes=0 peak_nonlocal_bytes=0

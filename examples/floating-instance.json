@@ -1,0 +1,722 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "EmptyImage",
+      "title": "背景色 · Empty Image",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        230,
+        142
+      ],
+      "color": "#344067",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        768,
+        512,
+        1,
+        1645127
+      ]
+    },
+    {
+      "id": 2,
+      "type": "EmptyImage",
+      "title": "前景色 · Empty Image",
+      "pos": [
+        0,
+        217
+      ],
+      "size": [
+        230,
+        142
+      ],
+      "color": "#235657",
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        768,
+        512,
+        1,
+        3925195
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SolidMask",
+      "title": "创建遮罩 · Solid Mask",
+      "pos": [
+        0,
+        434
+      ],
+      "size": [
+        230,
+        118
+      ],
+      "color": "#365144",
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "widgets_values": [
+        1,
+        768,
+        512
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PreviewImage",
+      "title": "预览图像 · Preview Image",
+      "pos": [
+        941,
+        140
+      ],
+      "size": [
+        306,
+        245
+      ],
+      "color": "#35435b",
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "type": "5a748a0f-d346-4888-b596-36f549aa8c8e",
+      "title": "子图 1",
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 11
+        },
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "flags": {},
+      "mode": 0,
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [],
+      "id": 7,
+      "order": 4,
+      "pos": [
+        479.0,
+        290.5
+      ],
+      "size": [
+        220,
+        112.0
+      ]
+    }
+  ],
+  "links": [
+    [
+      11,
+      3,
+      0,
+      7,
+      0,
+      "MASK"
+    ],
+    [
+      13,
+      2,
+      0,
+      7,
+      2,
+      "IMAGE"
+    ],
+    [
+      14,
+      7,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        80,
+        100
+      ]
+    },
+    "linkExtensions": [
+      {
+        "id": 11,
+        "parentId": 1
+      },
+      {
+        "id": 14,
+        "parentId": 6
+      }
+    ],
+    "reroutes": [
+      {
+        "id": 1,
+        "pos": [
+          280.0,
+          370.0
+        ],
+        "linkIds": [
+          11
+        ]
+      },
+      {
+        "id": 6,
+        "pos": [
+          899.0,
+          200.0
+        ],
+        "linkIds": [
+          14
+        ]
+      },
+      {
+        "id": 8,
+        "pos": [
+          368.0,
+          76.0
+        ],
+        "linkIds": [],
+        "floating": {
+          "slotType": "input"
+        }
+      },
+      {
+        "id": 9,
+        "pos": [
+          928.0,
+          48.0
+        ],
+        "linkIds": [],
+        "floating": {
+          "slotType": "output"
+        }
+      }
+    ]
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "5a748a0f-d346-4888-b596-36f549aa8c8e",
+        "name": "子图 1",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "widgets": [],
+        "state": {
+          "lastNodeId": 7,
+          "lastLinkId": 14,
+          "lastGroupId": 0,
+          "lastRerouteId": 7
+        },
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            72.0,
+            274.5,
+            160,
+            114.0
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            946.0,
+            296.5,
+            160,
+            70.0
+          ]
+        },
+        "inputs": [
+          {
+            "name": "mask",
+            "type": "MASK",
+            "id": "bdee4884-e984-4f50-9eec-6c923da968d2",
+            "pos": [
+              51,
+              24
+            ],
+            "linkIds": [
+              6
+            ]
+          },
+          {
+            "name": "destination",
+            "type": "IMAGE",
+            "id": "45e747a2-d195-45c4-b2e4-f851b350818d",
+            "pos": [
+              51,
+              44
+            ],
+            "linkIds": [
+              7
+            ]
+          },
+          {
+            "name": "source",
+            "type": "IMAGE",
+            "id": "1b81ad3c-4011-471b-83db-8c5b977d874f",
+            "pos": [
+              51,
+              64
+            ],
+            "linkIds": [
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "id": "1f1d0fc2-3258-49b0-83d4-529f84c41236",
+            "pos": [
+              24,
+              24
+            ],
+            "linkIds": [
+              10
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": 4,
+            "type": "FeatherMask",
+            "title": "羽化 · Feather Mask",
+            "pos": [
+              312,
+              405
+            ],
+            "size": [
+              235,
+              148
+            ],
+            "color": "#365144",
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 6
+              },
+              {
+                "name": "left",
+                "type": "INT",
+                "widget": {
+                  "name": "left"
+                },
+                "link": null
+              },
+              {
+                "name": "top",
+                "type": "INT",
+                "widget": {
+                  "name": "top"
+                },
+                "link": null
+              },
+              {
+                "name": "right",
+                "type": "INT",
+                "widget": {
+                  "name": "right"
+                },
+                "link": null
+              },
+              {
+                "name": "bottom",
+                "type": "INT",
+                "widget": {
+                  "name": "bottom"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  9
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "FeatherMask"
+            },
+            "widgets_values": [
+              768,
+              512,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 5,
+            "type": "ImageCompositeMasked",
+            "title": "遮罩合成 · Composite",
+            "pos": [
+              620,
+              140
+            ],
+            "size": [
+              246,
+              167
+            ],
+            "color": "#35435b",
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "destination",
+                "type": "IMAGE",
+                "link": 7
+              },
+              {
+                "name": "source",
+                "type": "IMAGE",
+                "link": 8
+              },
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 9
+              },
+              {
+                "name": "x",
+                "type": "INT",
+                "widget": {
+                  "name": "x"
+                },
+                "link": null
+              },
+              {
+                "name": "y",
+                "type": "INT",
+                "widget": {
+                  "name": "y"
+                },
+                "link": null
+              },
+              {
+                "name": "resize_source",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "resize_source"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  10
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageCompositeMasked"
+            },
+            "widgets_values": [
+              0,
+              0,
+              false
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": 6,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 7,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "IMAGE",
+            "parentId": 7
+          },
+          {
+            "id": 8,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 9,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 2,
+            "type": "MASK",
+            "parentId": 4
+          },
+          {
+            "id": 10,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE",
+            "parentId": 5
+          }
+        ],
+        "groups": [],
+        "reroutes": [
+          {
+            "id": 3,
+            "pos": [
+              525.0,
+              100.0
+            ],
+            "linkIds": [
+              7
+            ]
+          },
+          {
+            "id": 4,
+            "pos": [
+              555.0,
+              307.0
+            ],
+            "linkIds": [
+              9
+            ]
+          },
+          {
+            "id": 5,
+            "pos": [
+              840.0,
+              80.0
+            ],
+            "linkIds": [
+              10
+            ]
+          },
+          {
+            "id": 7,
+            "pos": [
+              537.0,
+              120.0
+            ],
+            "linkIds": [
+              7
+            ],
+            "parentId": 3
+          }
+        ]
+      }
+    ]
+  },
+  "floatingLinks": [
+    {
+      "id": 15,
+      "origin_id": -1,
+      "origin_slot": -1,
+      "target_id": 7,
+      "target_slot": 1,
+      "type": "IMAGE",
+      "parentId": 8
+    },
+    {
+      "id": 16,
+      "origin_id": 7,
+      "origin_slot": 0,
+      "target_id": -1,
+      "target_slot": -1,
+      "type": "IMAGE",
+      "parentId": 9
+    }
+  ]
+}

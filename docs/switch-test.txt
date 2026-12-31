@@ -1,0 +1,47 @@
+--- offline local copies and isolated CPU server ---
+test app::switch_tests::switch_chain_and_cycle ... ok
+test app::switch_tests::switch_edit_links_and_history ... ok
+test app::switch_tests::switch_local_promotions ... switch_local promoted=5 targets=9 repaired=4 undo=match
+test app::switch_tests::switch_modes_and_offline_diagnosis ... ok
+test app::switch_tests::switch_repair_preserves_valid_values ... ok
+test app::switch_tests::switch_shared_instance_isolation ... ok
+test app::switch_tests::switch_upstream_pixels ... switch_service pixels=98304 bypass=original active=inverted
+test app::tests::switch_canvas_one_click ... ok
+test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 50.57s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=44 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- DaSiWa original frontend and Rust API graph comparison ---
+switch-False-True nodes=2 source=match browser_resaved=match
+switch-False-False nodes=3 source=match browser_resaved=match
+switch-True-True nodes=3 source=match browser_resaved=match
+switch-True-False nodes=2 source=match browser_resaved=match
+switch_slots=2,3,2
+switch-packed-false nodes=2 source=match browser_resaved=match
+switch-packed-true nodes=3 source=match browser_resaved=match
+switch-chain-False nodes=2 source=match browser_resaved=match
+switch-chain-True nodes=3 source=match browser_resaved=match
+--- status-switch.json native window, no inference ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=4553550 total_rows=4553550
+ui=0.46/0.86 tessellate=0.10/0.27 raster=1.09/1.62 composite=0.00/0.00 present=0.96/4.52 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.95/4.49 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 3373 frames in 12.00s size=2160x1350 fps=281.0 p50_ms=2.99 p95_ms=6.71 p99_ms=8.50
+samples=3373 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- tiny synthetic weights on CUDA and CPU-rendered previews ---
+sampling_frames=530 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2328 frames in 12.00s size=2160x1350 fps=194.0 p50_ms=5.05 p95_ms=7.64 p99_ms=9.35
+samples=2328 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 180 filtered out; finished in 0.84s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- release after cleaning 3490 files 1.1 GiB ---
+exe_sha256=187CCBCB49FD82D881DCEAF3D04CEC409B2E01CE26457AE2B9989BD33CBFC850
+before_after_png=match sha256=DACF40805677C8A3A31CB12180A2D337B93B7B7950FE7BDE8106F58AB0713B05

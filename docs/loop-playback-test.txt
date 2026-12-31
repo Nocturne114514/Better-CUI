@@ -1,0 +1,86 @@
+Windows x64 / OpenH264 in-process / CPU assembly / hidden software presentation
+input_sha256=CECE666B7992E91BE2C6C2FA1F14C47B582A2292CA3C1185E9525E2E34E38E54
+reference_metrics_sha256=456C0904E8B0071F393030E84CE6ABCEBAEDAE6CD82E4C1B6228822BC1B4466A
+current_metrics_sha256=00D9F578D5360AA74FC625F7B64AE313F0564552AC23F09DACE93C21B9BD74CB
+--- 三组交替测试，reference 为改动前加入相同计量，current 为跨轮预读及 AVX2 优化后 ---
+run=1 variant=reference
+video_hidden=true
+video_first_ms=99.7 max_gap_ms=50.7 gaps_over_1_5_frames=1 max_loop_gap_ms=154.3
+indexed_frames=150 variable=false
+media_frames=346 loops=2 duration=5.000s muted=true
+video_buffering_ms=130.9 max_expired_ms=2.3
+probe: 14697 frames in 12.00s size=2160x1350 fps=1224.7 p50_ms=0.71 p95_ms=1.39 p99_ms=1.82
+samples=14697 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=1 variant=current
+video_hidden=true
+video_first_ms=87.8 max_gap_ms=34.7 gaps_over_1_5_frames=0 max_loop_gap_ms=35.0
+indexed_frames=150 variable=false
+media_frames=357 loops=2 duration=5.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=0.7
+probe: 13369 frames in 12.00s size=2160x1350 fps=1114.0 p50_ms=0.80 p95_ms=1.56 p99_ms=1.96
+samples=13369 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=2 variant=current
+video_hidden=true
+video_first_ms=94.6 max_gap_ms=35.6 gaps_over_1_5_frames=0 max_loop_gap_ms=35.7
+indexed_frames=150 variable=false
+media_frames=357 loops=2 duration=5.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=1.6
+probe: 13735 frames in 12.00s size=2160x1350 fps=1144.5 p50_ms=0.79 p95_ms=1.40 p99_ms=1.78
+samples=13735 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=2 variant=reference
+video_hidden=true
+video_first_ms=100.3 max_gap_ms=45.7 gaps_over_1_5_frames=0 max_loop_gap_ms=139.8
+indexed_frames=150 variable=false
+media_frames=345 loops=2 duration=5.000s muted=true
+video_buffering_ms=193.5 max_expired_ms=1.9
+probe: 13651 frames in 12.00s size=2160x1350 fps=1137.6 p50_ms=0.79 p95_ms=1.47 p99_ms=1.84
+samples=13651 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=3 variant=reference
+video_hidden=true
+video_first_ms=98.0 max_gap_ms=52.3 gaps_over_1_5_frames=1 max_loop_gap_ms=145.2
+indexed_frames=150 variable=false
+media_frames=342 loops=2 duration=5.000s muted=true
+video_buffering_ms=259.1 max_expired_ms=2.0
+probe: 13638 frames in 12.00s size=2160x1350 fps=1136.5 p50_ms=0.78 p95_ms=1.50 p99_ms=1.94
+samples=13638 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=3 variant=current
+video_hidden=true
+video_first_ms=94.0 max_gap_ms=36.4 gaps_over_1_5_frames=0 max_loop_gap_ms=35.9
+indexed_frames=150 variable=false
+media_frames=357 loops=2 duration=5.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=1.2
+probe: 12612 frames in 12.00s size=2160x1350 fps=1051.0 p50_ms=0.79 p95_ms=1.80 p99_ms=2.18
+samples=12612 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 顺序参考、随机定位、暂停恢复和可变帧率 ---
+test media::avc::checks::uhd_clock_stall_reaches_tail ... uhd_stall updates=9 tail=match stopped=1
+test media::avc::checks::uhd_full_movie_and_seeks ... uhd_conversion path=previous p50_us=62649 p95_us=72445
+uhd_conversion path=current p50_us=1926 p95_us=2425
+uhd_pause frame=59 release=match resumed=match clock=after_frame
+uhd_loop from=149 stall_ms=2000 tail=match first=match disabled=stopped release=match
+uhd_movie frames=150 pixels=313920000 changed=0 poster_checks=8 hover_checks=8 seeks=8 stale=0
+test media::avc::checks::uhd_paced_playback ... uhd_paced first_ms=97 elapsed_ms=5102 frames=150 wait_ms=0.0 tail=match
+test media::avc::checks::uhd_parallel_movie ... uhd_parts start=0 repeats=0 frames=150 pixels=311040000 changed=0 timestamps=match
+uhd_parts start=0.9666666666666667 repeats=2 frames=421 pixels=872985600 changed=0 timestamps=match
+test media::avc::checks::uhd_reduction_and_fallback ... uhd_small samples=126 changed=0
+test media::avc::checks::uhd_segment_reorder_and_cancel ... uhd_parts start=0 repeats=0 frames=21 pixels=295680 changed=0 timestamps=match
+uhd_parts start=0.08 repeats=0 frames=20 pixels=281600 changed=0 timestamps=match
+uhd_parts start=0.08 repeats=3 frames=83 pixels=1168640 changed=0 timestamps=match
+test media::timing_tests::vfr_ordered_presentation_and_stalls ... vfr_stream source=plain order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_stream source=reorder order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+test media::timing_tests::vfr_variable_durations_seek_step_and_short_tail ... vfr_seek source=plain exact=21 seeks=9 steps=41 tail_ms=10
+vfr_seek source=reorder exact=21 seeks=9 steps=41 tail_ms=10
+vfr_seek source=lag exact=21 seeks=9 steps=41 tail_ms=10
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 304 filtered out; finished in 43.40s
+--- 独立 CUDA 进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 315 filtered out; finished in 3.55s
+--- 工作流局部重绘与完整重绘对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 297 filtered out; finished in 12.18s
+--- 隔离服务回归 ---
+test result: ok. 311 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 69.75s
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+--- 清理缓存前后普通发行版校验 ---
+exe_sha256=D0FC9D66A214E0BB344892BB27E2B7AB0677CD56A1E31D814B8774237B6B5387
+before_after_png=match sha256=49C092107CF3C0D6F2D75C20D241C8AD9265A62C2FFA1698F35F8BEADC3C8545

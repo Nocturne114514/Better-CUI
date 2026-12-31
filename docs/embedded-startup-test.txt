@@ -1,0 +1,118 @@
+Windows x64 · 2026-12-30 · release · metrics
+合成素材来自 examples/timing.mp4 的视频轨，封装方法见 scripts/compat/film.py。
+两种媒体分别使用内置渐变样例的双标签和单 prompt 标签。
+窗口回放使用相同节点目录快照，未提交任务。适配器按 LUID 区分，同型号可能重复。
+每个阶段第一个 samples 字段统计前端，decoder_samples 统计对应外部进程。
+驱动未就绪与已确认退出的查询不作零值。样本之间及其他进程没有持续监测。
+以下为最后一次窗口回放。编译任务同期运行，不作为性能基准。
+
+WEBM
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_ffprobe_poster_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=37 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=22
+ffprobe_decoder_samples=10 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+poster_samples=30 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+poster_decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=5074 canvas_frames=2810 nodes=6 links=5 tabs=2 export=match submitted=0
+probe: 7885 frames in 12.00s size=2160x1350 fps=657.1 p50_ms=0.88 p95_ms=3.49 p99_ms=4.20
+samples=7885 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=43
+decoder_samples=4951 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+
+MKV
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_ffprobe_poster_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=37 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+ffprobe_decoder_samples=12 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+poster_samples=39 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=15
+poster_decoder_samples=19 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=3786 canvas_frames=3168 nodes=6 links=5 tabs=2 export=match submitted=0
+probe: 6955 frames in 12.00s size=2160x1350 fps=579.5 p50_ms=1.57 p95_ms=3.28 p99_ms=4.00
+samples=6955 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=40
+decoder_samples=3307 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+
+进程内 MP4 对照
+poster_decoder=internal gpu_scope=frontend_process_only
+embedded_hidden=true image_frames=3533 canvas_frames=2547 nodes=6 links=5 tabs=2 export=match submitted=0
+probe: 6081 frames in 12.01s size=2160x1350 fps=506.3 p50_ms=1.39 p95_ms=3.85 p99_ms=4.79
+samples=6081 peak_local_bytes=0 peak_nonlocal_bytes=0
+进程内限制开启时显式软件回放被拒绝，退出码非零
+Error: 仅 WebM 或 MKV 支持此回放模式，请先取消 BETTER_CUI_INTERNAL_ONLY=1
+
+WEBM · 暂停与播放、逐像素首帧和临时文件回收
+external playing=false frames=1 closed=true
+samples=25 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+external playing=true frames=151 closed=true
+samples=176 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=10
+decoder_samples=160 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+ffprobe_samples=26 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+ffprobe_decoder_samples=9 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_samples=28 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+poster_decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=56320 match=true temp_files_released=2
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.60s
+
+MKV · 暂停与播放、逐像素首帧和临时文件回收
+external playing=false frames=1 closed=true
+samples=25 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=10
+decoder_samples=12 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+external playing=true frames=21 closed=true
+samples=45 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+decoder_samples=29 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+ffprobe_samples=26 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+ffprobe_decoder_samples=10 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+poster_decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=56320 match=true temp_files_released=2
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.38s
+
+使用 1,176 种节点的本机快照离线复核，17 份源文件 SHA-256 集合未变
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+
+常规回归第一次运行时服务尚未就绪，15 个连接错误。启动隔离服务后重新运行全套。
+test result: ok. 465 passed; 0 failed; 68 ignored; 0 measured; 0 filtered out; finished in 41.40s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.25s
+
+cargo fmt --check 通过
+cargo clippy --release --locked --all-features --all-targets -- -D warnings 通过
+普通发行版 SHA-256 C7CCD46EBDE4EB9E5DA3B52FDCE2BCC4B8DAA163D8137C4F87353BBA017ED5E7

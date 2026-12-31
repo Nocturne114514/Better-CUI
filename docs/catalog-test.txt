@@ -1,0 +1,43 @@
+桌面离线节点目录复测    2026-12-30    Windows x64
+普通发行版 SHA-256  F01E076899E88AA5ECA0493E61C7B4D9CAE669DD8F1F16C5BF986E996AB81F3B
+截图 docs/catalog.png SHA-256  297373FEEDDB8CA446B66BA375628257060BC611E72F74E097CAB30EF4271FA5
+
+隔离 CPU 服务只用于读取节点声明与执行合成测试。用户工作流只读，在本机编译。
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+scripts/verify.ps1   351 passed   0 failed   1 filtered out (CUDA 对照单独运行)
+.\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+BETTER_CUI_TEXT_WORKFLOWS 指向待检查的本地工作流目录。启动测试服务用 scripts/serve-compat.ps1。
+
+离线目录与窗口
+  snapshot types=1170 identical=true files=17 compiled=12 exported=13 submitted=0
+  PASS files=17 graphs=28 nodes=495 links=541
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  17 份 JSON 测试前后 SHA-256 集合一致。未加载模型或执行用户工作流。
+  从真实 HTTP 响应保存并重读目录，逐字段比对相同。超限写入被拒绝，同名文件不覆盖。
+  自定义节点枚举值、API 导入、标签切换、撤销和显式重新连接均通过。
+  模拟点击、快捷键处理和直接调用提交入口后，本地监听无连接，任务序号保持为零。
+  菜单模拟验证选项及连接确认框。文件选择器交互未自动化，实际读写使用菜单同一实现。
+
+复现离线截图及 API 转换，$info 为 /object_info 快照，所有输出都要使用新路径
+  & $exe examples/gradient.json --tab examples/api/gradient.png --catalog $info --render target/tabs.png
+  & $exe scripts/compat/missing.json --catalog $info --missing --render target/missing.png
+  & $exe examples/gradient.json --catalog $info --preview examples/alpha-check.png --render target/preview.png
+  & $exe examples/api/gradient.png --catalog $info --import-api target/workflow.json
+  & $exe target/workflow.json --catalog $info --export-api target/api.json
+  同一工作流改用隔离服务导出的 API 字节完全一致。混用 --server、--models、--jobs、--upgrades、
+  错误目录格式及覆盖已有输出路径的命令均返回非零退出码。
+
+渲染与显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  BETTER_CUI_WORKFLOW_TRACE 指向上述工作流目录，BETTER_CUI_INTERNAL_ONLY=1
+  24 passed   0 failed   retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/api/gradient.png --catalog $info --api-preview --probe --hidden
+  api_preview nodes=6 outputs=1 paints=6200 submitted=0 unchanged=true
+  probe: 6200 frames in 12.00s size=2160x1350 fps=516.6 p50_ms=1.86 p95_ms=2.35 p99_ms=2.90
+  samples=6200 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 独立对照 decoder_memory_positive_control 通过
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  仅测量本次隐藏窗口的前端进程，未计系统合成、原生文件选择器和后端模型。
+  采样不能排除间隙中的瞬时分配。隐藏窗口帧率不能代表实际大图交互帧率。
+  已恢复普通发行版，清理 release 构建缓存后再次绘制双标签截图，输出逐字节相同。

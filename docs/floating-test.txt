@@ -1,0 +1,49 @@
+--- verify ---
+test app::tests::floating_browser_and_preview ... floating_pixels=393216 exact=match
+test app::tests::floating_copy_pack_unpack_and_cycles ... ok
+test app::tests::floating_instance_slot_move_and_protected_remove ... ok
+test app::tests::floating_join_both_directions ... ok
+test app::tests::floating_park_continue_undo ... ok
+test app::tests::floating_pointer_move_reverse_delete_and_bend ... ok
+test app::tests::floating_search_and_shared_prefix ... ok
+test native::checks::floating_full_and_retained_frames ... floating_cycles=2 output=1 input=1 undo=match
+floating_exact=68 partial=60
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 115.71s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser ---
+floating=pending stubs=2 links=4 points=3 ids=match reload=match
+floating=joined stubs=0 links=5 points=3 ids=match reload=match
+floating=connected stubs=0 links=5 points=3 ids=match reload=match
+floating-reference nodes=6 source=match browser_resaved=match
+floating-rust nodes=6 source=match browser_resaved=match
+joined-reference nodes=6 source=match browser_resaved=match
+joined-rust nodes=6 source=match browser_resaved=match
+--- trace ---
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=9664 p95_us=23379 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=2186 p95_us=4361 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=9884 p95_us=26162 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=2502 p95_us=6621 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=12160 p95_us=31045 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=12470 p95_us=31392 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 154 filtered out; finished in 14.38s
+--- quiet ---
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=5437 p95_us=11297 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=2002 p95_us=4002 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=5361 p95_us=13621 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=2357 p95_us=5499 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=7811 p95_us=20751 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=8067 p95_us=17888 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 154 filtered out; finished in 9.82s
+--- meter ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+floating_cycles=54 output=27 input=27 undo=match
+retained=435 partial=1190 rows_drawn=369064 total_rows=2343600
+ui=0.49/0.77 tessellate=0.60/1.04 raster=1.82/3.50 composite=0.00/0.00 present=2.48/7.02 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1736 frames in 12.00s size=2160x1350 fps=144.6 p50_ms=6.17 p95_ms=11.88 p99_ms=16.33
+samples=1736 peak_local_bytes=0 peak_nonlocal_bytes=0

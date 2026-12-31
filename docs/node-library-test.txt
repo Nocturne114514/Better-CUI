@@ -1,0 +1,59 @@
+Better-CUI 节点库   Windows x64   2026-12-31
+本机 ComfyUI v0.45.0 和前端 1.58.5，隔离端口 127.0.0.1:18189，禁用自定义节点。
+Edge 无头运行，关闭 GPU，阻止外站请求和任务提交。只使用合成空图，未加载真实工作流。
+scripts/compat/node_library.py --write 后重新启动浏览器运行 node_library.py
+node_library cases=7 submitted=0
+click=3 drag=3 cancel=1 scales=0.5,1,1.5
+history=changeTracker.undo,changeTracker.redo scale=1 selected_after_redo=false
+fixture_sha256=1872711B8F917455A4F68234301E64504C49CB990934F32DBB3131F806CFD41B
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+test result: ok. 674 passed; 0 failed; 102 ignored; 0 measured; 0 filtered out; finished in 78.83s
+单独复测 BETTER_CUI_TEXT_WORKFLOWS 与 BETTER_CUI_WORKFLOW_TRACE 读取相同的原件目录
+shelf_local files=17 graphs=28 links=541 undo=match redo=match submitted=0
+shelf_reference cases=7 type=match position=match selected=match undo=match redo=match submitted=0
+shelf_exact=68 partial=49
+hand_exact=68 partial=42
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 768 filtered out; finished in 9.96s
+hdrshot-egui-backend 0.3.0 serial reference, workflow_graphs=28 frames=504 pixels=1469664000 exact=true submitted=0
+local_file_digest before_after=match sha256=93c5fecaf5ece68120f1724dc6645603af083c020a03e1266b919f386a4f5baa
+examples PASS files=79 graphs=90 nodes=465 links=412
+offline_catalog before_after=match
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+release_sha256=3485E60F4489ED2ECFA72E5DA4C4B2FD1DB7ACF468847AADEBC52174BA613F40
+metrics_sha256=CA47E0E4D85263F5E4D54EAB6928A8FDD3FF509B725A937CEBE73C2FCBE75045
+gradient_release_metrics=match sha256=716738CA0C3BE04AFC52286AA5D048645C5459661A49F0F4910D6C868EF403A4
+node_library_snapshot_sha256=91BCD8E899C674DE15ED56BE6997A3CA89D6403D940D15B6251EF91225A05D96
+
+--node-library-probe (metrics, hidden) isolated catalog entries=1058
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+library_cycles=255 click=match drag=match cancel=match undo=match redo=match submitted=0
+retained=4089 partial=1791 rows_drawn=3746590 total_rows=11048400
+window_max_ms=10.33 over_16_67_ms=0 raster_max_ms=9.52 acquire_max_ms=0.09 submit_max_ms=1.07
+slowest_1pct_mean_ms n=82 gap=4.124 ui=0.781 multiline=0.000 tessellate=0.301 raster=2.915 acquire=0.000 present=0.098 submit=0.043 query=0.020 outside=0.029
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.38/0.75 tessellate=0.18/0.30 raster=0.44/2.18 composite=0.00/0.00 present=0.04/0.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 8184 frames in 12.00s size=2160x1350 fps=682.0 p50_ms=1.12 p95_ms=3.24 p99_ms=3.74
+samples=8184 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--node-library-probe (metrics, hidden) extended catalog entries=1176
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+library_cycles=345 click=match drag=match cancel=match undo=match redo=match submitted=0
+retained=5529 partial=2421 rows_drawn=5063830 total_rows=14936400
+window_max_ms=3.94 over_16_67_ms=0 raster_max_ms=2.79 acquire_max_ms=0.07 submit_max_ms=1.50
+slowest_1pct_mean_ms n=111 gap=3.010 ui=0.567 multiline=0.000 tessellate=0.217 raster=2.072 acquire=0.000 present=0.099 submit=0.056 query=0.015 outside=0.055
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.27/0.47 tessellate=0.14/0.19 raster=0.43/1.52 composite=0.00/0.00 present=0.03/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.05 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 11064 frames in 12.00s size=2160x1350 fps=921.9 p50_ms=0.83 p95_ms=2.17 p99_ms=2.71
+samples=11064 peak_local_bytes=0 peak_nonlocal_bytes=0

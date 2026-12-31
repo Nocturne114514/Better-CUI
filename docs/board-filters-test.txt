@@ -1,0 +1,59 @@
+2026-12-30  Windows x64  图库筛选、保存和显存复测
+本机硬件适配器包括 NVIDIA GeForce RTX 5060 Laptop GPU 和 Intel UHD Graphics。
+普通程序与计量程序独立构建。普通程序默认不启用显存计量。
+
+
+本机隔离图库
+  只提交内置样例。插件路由使用预设回复和两张内存合成图，全程未向外部图库发送请求。
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/board_search.py
+  对照固定版本 bd310af9b292da7a5b491c7b3c485d560a4857cf 原版 JS 的查询参数。
+  5 种筛选 × 16 种分级组合，每次校验所有 6 项字段。Edge 与 Rust 均按本机时区运行。
+  按提交前后的执行图核对存档。没有运行真实站点的账户、随机抽图或远程媒体服务。
+  gallery_filter_browser cases=80 fields=6 dates=match ratings=match pages=match
+  board-search nodes=3 source=match browser_resaved=match
+  gallery_browser filtered=match order=match tags=match original_urls=match
+  board-fixed-native nodes=3 source=match browser_resaved=match
+  board-converted nodes=3 source=match browser_resaved=match
+  boardfix_browser native=match converted=match resaved=match
+  test app::board_tests::gallery_filter_invalid_input_preserves_draft ... ok
+  test app::board_tests::gallery_filter_save_reopen_and_convert ... gallery_filter save=23 converted=dates extension=kept undo=match
+  test board::posts::gallery_filter_query_matrix ... gallery_filter cases=80 details=unfiltered
+  test board::filter::tests::gallery_filter_timezones_and_invalid_dates ... ok
+  test app::board_tests::boardfix_local_compile ... boardfix_local eligible=1 compiled=1 submitted=0 files_written=0
+  test app::board_tests::gallery_search_clicks_and_execution ... gallery_search clicked=102,101 ordered=101,102 images=2 prompts=match undo=match
+  test app::board_tests::boardfix_gallery_execution ... boardfix_execution explicit=1 reopened=match image=64x48 prompt=match undo=match
+
+窗口计量，使用 release + metrics 构建，BETTER_CUI_INTERNAL_ONLY=1
+
+  Better-CUI.exe --board-search-probe --hidden
+  board_search visible_pair_frames=2508
+  window_max_ms=25.71 over_16_67_ms=9 raster_max_ms=22.55 acquire_max_ms=0.09 submit_max_ms=4.17
+  probe: 2509 frames in 12.00s size=2160x1350 fps=209.0 p50_ms=4.14 p95_ms=7.30 p99_ms=14.67
+  samples=2509 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+  Better-CUI.exe --board-conversion-probe --hidden
+  board_search visible_pair_frames=2409
+  window_max_ms=23.37 over_16_67_ms=20 raster_max_ms=11.62 acquire_max_ms=0.08 submit_max_ms=3.54
+  probe: 2410 frames in 12.00s size=2160x1350 fps=200.8 p50_ms=4.30 p95_ms=7.55 p99_ms=15.41
+  samples=2410 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+  计量的是 Rust 进程，未覆盖系统合成器、后端及采样之间的瞬时显存。
+
+CUDA 子进程正对照
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离环境回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  将 BETTER_CUI_TEXT_WORKFLOWS 设为本机工作流目录，BETTER_CUI_SHOT_DETECT 设为 1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 432 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 116.11s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+
+  17 份工作流原始文件 SHA-256 集合一致，无用户工作流提交。独立推理测试 tiny_live_inference_roundtrip 未运行。
+
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 412 filtered out; finished in 16.91s
+  普通发行版 SHA-256 b80d8c27ecf370bd65b69aaf167789ea4df623debff4644ad00dd40d35c137e8
+  清理前后图库转换窗口截图 SHA-256 b5b755a665e3fc9998753773899bbd72e4ff68e047cd31a377534a6a9169b81e

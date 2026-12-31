@@ -1,0 +1,64 @@
+2026-12-30  Windows x64  CPU 多行结果预览
+适配器包括 NVIDIA GeForce RTX 5060 Laptop GPU 和 Intel UHD Graphics。
+A 为改动前加上计时，B 为字号分档和流式截取的发行代码加上相同计时。
+二者均使用 release、metrics、crates.io epaint 0.38.1 和同一份 AVX2 光栅代码。
+按 B A A B B A 运行，奇数轮按 11、6/0、17，偶数轮反向。每张图 7 秒。
+Better-CUI.exe --probe-dir <工作流目录> --hidden --scene <序号> <root 或子图编号>
+窗口 2160×1350，小地图开启，平移和缩放，不提交用户工作流。
+计量版的每帧 DXGI 进程采样均成功，A 12927 次、B 15326 次，local 和 nonlocal 峰值均 0 B。
+采样不覆盖整机、桌面合成、采样间瞬态分配和模型推理显存。
+
+每行表示一轮，时间单位毫秒。slow 各字段取最慢 1% 间隔对应的同组帧平均值。
+over 表示超过 16.67 毫秒的间隔数。samples 是提交帧数，首帧没有前一次提交。
+  id version round  text50  text95  text99  ui50  gap50  gap95  gap99  slowGap  slowUi  slowText  slowRaster  slowSubmit  slowQuery  over  samples
+  11 B 1   0.198  0.554  1.753  0.920  4.090  5.920  7.270  8.447  2.330  0.688  3.625  1.402  0.019  0  1619
+  11 A 2   1.747  3.108  4.459  2.300  5.200  8.180  15.980  17.026  10.237  4.913  6.066  0.053  0.011  9  1232
+  11 A 3   2.013  3.350  5.637  2.650  5.930  9.150  18.990  21.647  13.750  5.878  6.810  0.033  0.016  14  1090
+  11 B 4   0.146  0.484  1.105  0.730  3.360  4.950  6.110  7.259  2.305  0.776  4.000  0.258  0.015  0  1963
+  11 B 5   0.190  0.638  1.643  0.890  3.970  6.400  7.520  8.826  2.526  0.724  4.289  0.851  0.018  0  1619
+  11 A 6   1.724  3.195  4.576  2.260  5.050  8.650  15.590  18.691  11.778  4.829  6.164  0.029  0.017  7  1230
+  17 B 1   0.012  0.420  0.769  0.690  3.270  5.110  6.250  7.456  1.830  0.610  2.630  1.659  0.018  0  2032
+  17 A 2   1.079  1.664  2.514  1.660  3.830  5.590  7.380  10.652  5.933  3.089  3.894  0.211  0.019  0  1848
+  17 A 3   1.103  2.273  3.111  1.690  4.050  7.330  8.750  12.281  6.768  3.108  4.796  0.049  0.018  3  1650
+  17 B 4   0.011  0.402  0.813  0.620  2.920  5.090  5.970  6.852  2.038  0.703  3.238  0.507  0.019  0  2205
+  17 B 5   0.013  0.530  0.913  0.740  3.350  5.480  6.610  7.670  2.517  0.894  3.504  0.604  0.019  0  1917
+  17 A 6   1.073  2.062  3.195  1.620  3.860  6.510  8.850  12.693  7.203  3.721  4.545  0.082  0.014  3  1795
+   6 B 1   0.000  0.000  0.000  0.620  5.170  7.250  8.850  9.992  1.318  0.000  5.285  1.369  0.019  0  1286
+   6 A 2   0.000  0.000  0.000  0.550  4.380  7.240  8.870  9.348  1.181  0.000  6.561  0.322  0.019  0  1463
+   6 A 3   0.000  0.000  0.000  0.650  5.430  8.850  10.420  13.323  1.378  0.000  7.495  1.462  0.027  2  1167
+   6 B 4   0.000  0.000  0.000  0.560  4.570  7.010  8.040  8.655  0.981  0.000  6.095  0.131  0.017  0  1434
+   6 B 5   0.000  0.000  0.000  0.620  5.270  8.100  9.630  10.428  1.267  0.000  7.377  0.177  0.017  0  1251
+   6 A 6   0.000  0.000  0.000  0.530  4.540  7.010  8.150  8.579  0.970  0.000  5.968  0.545  0.016  0  1452
+
+独立检查
+  scripts/check-profile.ps1 通过 6 个用例，PowerShell -Stages 读取两张图，核对新版、缺少最慢帧统计的旧版和六项计时版。
+  缺行、样本数错误和多行预览分位倒置均被拒绝。
+  五个公开示例分别由 A、B 调用 --render，两个版本的 PNG SHA-256 一致。
+  prompts 0a70a4b30d4a10feb10ea09d15a122ffc3c1f13a2dc6273e4ec717f36979e475
+  multi-text e9d2604ef74c36ed98cae9d94aebd2a1b329cf081e67ad8e9c9e732d0ff3e5e5
+  weilin 203630839ae8f11b33b1b5e74da01c80d7abc52197bd1fd481ca274f01137103
+  gradient 6ed67f07b13d3b8a04877f47ff552240105a32ded06bff714402ff5a036930d8
+  notes c28df8f9b792840f603a27396253996002545f1a308d9be367d219d3b813534d
+
+光栅器和显存计量
+  BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  参考光栅器为 crates.io 0.3.0，与本地光栅器消费同一批网格，文字布局共用新版代码。
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 415 filtered out; finished in 40.43s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  show_zoom atlas_updates=240=>24 pixels=214647=>67329
+  test result: ok. 436 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 108.13s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份用户工作流的 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  普通发行版 SHA-256 07d4a3ede104e1dc3de66cf1fd6998e7ac430e054a19a4c5ddc4b986cf6849fb
+  清理前后离线截图 SHA-256 6ed67f07b13d3b8a04877f47ff552240105a32ded06bff714402ff5a036930d8

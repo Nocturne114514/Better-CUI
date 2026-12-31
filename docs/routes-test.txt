@@ -1,0 +1,46 @@
+test app::tests::route_legacy_node_layout_and_toggle ... ok
+test app::tests::route_pointer_insert_move_branch_delete_and_undo ... ok
+test app::tests::route_port_cleanup_across_versions ... ok
+test app::tests::subgraph_edit_pixels ... route_edit=legacy_and_modern pixels=393216 matched
+route_edit=parent_and_child pixels=393216 matched
+test routes::tests::route_cycle_and_stale_refs_rejected_without_writes ... ok
+test routes::tests::shared_prefix_survives_copy_splice_and_disconnect ... ok
+test result: ok. 72 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.65s
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+原版加载与重存
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route_ids parent=1 child=2 independent=match
+route_geometry=matched shared_prefix=matched child=matched
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+Windows 分线画布采样
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ui=0.54/0.97 tessellate=0.27/0.53 raster=5.70/7.56 composite=0.00/0.00 present=2.38/3.33 ms (p50/p95)
+probe: 1245 frames in 12.01s size=2160x1350 fps=103.7 p50_ms=9.30 p95_ms=12.21 p99_ms=15.51
+samples=1245 peak_local_bytes=0 peak_nonlocal_bytes=0

@@ -1,0 +1,63 @@
+--- 改动前，同一插件目录 ---
+catalog_audit blocked=4 no_output=1 other_errors=0 incompatible=1 required_types=16 inactive_only_types=11
+compiled=11/17 missing=27
+PASS files=17 graphs=28 nodes=495 links=541
+--- 改动后，用户图未排队 ---
+test app::impact_tests::impact_ports_and_stored_controls ... ok
+test app::impact_tests::impact_upstream ... impact_local nodes=9 named=44 linked=3 submitted=0
+impact branch=1 pixels=15360 mask=exact
+impact branch=2 pixels=15360 mask=exact
+weilin text=match
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=153 connected=7 paste_and_undo=390
+test result: ok. 216 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 56.62s
+compiled=6 · no submission
+catalog_audit blocked=4 no_output=1 other_errors=0 incompatible=1 required_types=16 inactive_only_types=11
+compiled=11/17 missing=27
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 浏览器，提示词对照页省略插件重设 id 的代码 ---
+defaults=9 match
+switch states=6 match
+impact-1 nodes=11 source=match browser_resaved=match
+branch=1 pixels=15360 changed=0
+impact-2 nodes=11 source=match browser_resaved=match
+branch=2 pixels=15360 changed=0
+weilin nodes=3 source=match browser_resaved=match
+weilin browser_id_hook=omitted text=match
+--- 额外的 CPU 逐帧检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 204 filtered out; finished in 12.75s
+raster_exact=504
+--- 本机工作流，主图 ---
+ui=0.56/1.01 tessellate=0.19/0.38 raster=2.01/2.76 composite=0.00/0.00 present=1.12/2.28 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2694 frames in 12.00s size=2160x1350 fps=224.5 p50_ms=4.21 p95_ms=6.25 p99_ms=7.91
+samples=2694 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 同一工作流，子图 0 ---
+ui=0.45/0.83 tessellate=0.45/0.84 raster=3.01/4.60 composite=0.00/0.00 present=1.11/2.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2089 frames in 12.00s size=2160x1350 fps=174.1 p50_ms=5.45 p95_ms=7.92 p99_ms=8.68
+samples=2089 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 合成遮罩画布带预览、提示词画布，依次各 12 秒 ---
+ui=0.27/0.51 tessellate=0.21/0.61 raster=2.93/4.95 composite=0.00/0.00 present=1.03/2.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2233 frames in 12.00s size=2160x1350 fps=186.1 p50_ms=4.78 p95_ms=7.81 p99_ms=8.70
+samples=2233 peak_local_bytes=0 peak_nonlocal_bytes=0
+ui=0.16/0.23 tessellate=0.08/0.19 raster=0.92/1.31 composite=0.00/0.00 present=0.77/1.43 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 5398 frames in 12.00s size=2160x1350 fps=449.8 p50_ms=2.10 p95_ms=3.05 p99_ms=3.75
+samples=5398 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=776 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.24/0.57 tessellate=0.12/0.17 raster=2.90/3.97 composite=0.00/0.00 present=0.84/1.69 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2803 frames in 12.00s size=2160x1350 fps=233.6 p50_ms=4.36 p95_ms=5.88 p99_ms=6.84
+samples=2803 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 216 filtered out; finished in 0.82s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+windows=5 samples_total=15217
+--- 清理后复核 ---
+exe_sha256=DAA2AC70404564ACCEC7159F0C24F187BD727CEE50E407A9A0A2DA47BA5E62C5
+before_after_png=match sha256=0677366002ED6CB25EB30918BF8DEC1AA195871CFC0A23AD958CF5F9D2743B68

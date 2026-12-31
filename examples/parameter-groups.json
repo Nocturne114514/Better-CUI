@@ -1,0 +1,299 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "llama_cpp_instruct_adv",
+      "title": "清晨 · 车站",
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        390,
+        455
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset_prompt",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "preset_prompt"
+          }
+        },
+        {
+          "name": "custom_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_prompt"
+          }
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "input_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "input_mode"
+          }
+        },
+        {
+          "name": "max_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_frames"
+          }
+        },
+        {
+          "name": "video_size",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "video_size"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Custom",
+        "日出时的站台，薄雾正在散去。",
+        "描述光线变化与列车进站的过程。",
+        "video",
+        24,
+        512,
+        1729,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "control_after_generate": "fixed",
+        "custom_prompt": "日出时的站台，薄雾正在散去。",
+        "input_mode": "video",
+        "max_frames": 24,
+        "preset_prompt": "Custom",
+        "seed": 1729,
+        "system_prompt": "描述光线变化与列车进站的过程。",
+        "video_size": 512
+      }
+    },
+    {
+      "id": 2,
+      "type": "llama_cpp_instruct_adv",
+      "title": "午后 · 海岸",
+      "pos": [
+        480,
+        70
+      ],
+      "size": [
+        390,
+        455
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset_prompt",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "preset_prompt"
+          }
+        },
+        {
+          "name": "custom_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_prompt"
+          }
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "input_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "input_mode"
+          }
+        },
+        {
+          "name": "max_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_frames"
+          }
+        },
+        {
+          "name": "video_size",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "video_size"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Custom",
+        "岸边的白色灯塔，浪花掠过礁石。",
+        "记录浪花的方向，保留远方的帆船。",
+        "video",
+        24,
+        512,
+        1730,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "control_after_generate": "fixed",
+        "custom_prompt": "岸边的白色灯塔，浪花掠过礁石。",
+        "input_mode": "video",
+        "max_frames": 24,
+        "preset_prompt": "Custom",
+        "seed": 1730,
+        "system_prompt": "记录浪花的方向，保留远方的帆船。",
+        "video_size": 512
+      }
+    },
+    {
+      "id": 3,
+      "type": "llama_cpp_instruct_adv",
+      "title": "傍晚 · 街道",
+      "pos": [
+        920,
+        70
+      ],
+      "size": [
+        390,
+        455
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset_prompt",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "preset_prompt"
+          }
+        },
+        {
+          "name": "custom_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_prompt"
+          }
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "input_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "input_mode"
+          }
+        },
+        {
+          "name": "max_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_frames"
+          }
+        },
+        {
+          "name": "video_size",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "video_size"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Custom",
+        "雨后的石板路，店铺的橘色灯光。",
+        "描述光线变化与路面的倒影。",
+        "video",
+        24,
+        512,
+        1731,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "control_after_generate": "fixed",
+        "custom_prompt": "雨后的石板路，店铺的橘色灯光。",
+        "input_mode": "video",
+        "max_frames": 24,
+        "preset_prompt": "Custom",
+        "seed": 1731,
+        "system_prompt": "描述光线变化与路面的倒影。",
+        "video_size": 512
+      }
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

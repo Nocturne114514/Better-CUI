@@ -1,0 +1,70 @@
+--- 旧版，同一扩展目录 ---
+model_audit files=12 bindings=90 changed=67 unavailable=23 rejected=0 via_parent=6
+catalog_audit blocked=5 no_output=1 other_errors=0 incompatible=1 required_types=24 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=10/17 missing=35
+--- 新版，隔离回归与本机只读检查 ---
+test app::video_sr_tests::video_sr_layout_and_connected_overrides ... ok
+test app::video_sr_tests::video_sr_rife_slots_and_skips ... ok
+test app::video_sr_tests::video_sr_upstream ... video_sr_local nodes=3 named=19 linked=3 submitted=0
+video_sr_rife factor=2 frames=3 pixels=122880 endpoints=match
+video_sr_rife factor=4 frames=5 pixels=204800 endpoints=match
+test models::video_sr_model_tests::video_sr_model_assignment ... ok
+test result: ok. 214 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 61.31s
+model_audit files=13 bindings=91 changed=67 unavailable=24 rejected=0 via_parent=6
+catalog_audit blocked=5 no_output=1 other_errors=0 incompatible=1 required_types=24 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=6 · no submission
+compiled=10/17 missing=35
+--- 原版前端新建、重存和独立提交 ---
+ReCaVSRLoader inputs=1 widgets=1 defaults=match
+ReCaVSRUpscale inputs=12 widgets=9 defaults=match
+RIFE VFI inputs=11 widgets=9 defaults=match
+recavsr-video nodes=6 source=match browser_resaved=match
+recavsr-images nodes=6 source=match browser_resaved=match
+rife-2 nodes=5 source=match browser_resaved=match
+rife factor=2 frames=3 pixels=122880 changed=0
+rife-4 nodes=5 source=match browser_resaved=match
+rife factor=4 frames=5 pixels=204800 changed=0
+--- 原生 CPU 回归 ---
+raster_graphs=28 exact_rgba_frames=504
+retained_workflow_exact=644 pixels=1877904000
+phase=camera path=retained frames=168 p50_us=2961 p95_us=7767 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 202 filtered out; finished in 11.39s
+--- ReCaVSR 放大示例，离线 ---
+ui=0.24/0.40 tessellate=0.16/0.36 raster=1.38/2.14 composite=0.00/0.00 present=0.90/1.63 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.88/1.62 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 3842 frames in 12.00s size=2160x1350 fps=320.1 p50_ms=2.96 p95_ms=4.29 p99_ms=4.95
+samples=3842 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 本机视频工作流，离线 ---
+ui=0.35/0.58 tessellate=0.19/0.39 raster=1.48/1.88 composite=0.00/0.00 present=0.79/1.40 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.78/1.38 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 3797 frames in 12.00s size=2160x1350 fps=316.4 p50_ms=3.04 p95_ms=4.02 p99_ms=5.04
+samples=3797 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 两帧之间插入三帧，显示五张预览 ---
+rife_frames=5 size=256x160
+ui=0.20/0.27 tessellate=0.12/0.16 raster=2.35/2.84 composite=0.00/0.00 present=0.78/1.61 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.77/1.60 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 3178 frames in 12.00s size=2160x1350 fps=264.8 p50_ms=3.68 p95_ms=4.60 p99_ms=5.20
+samples=3178 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA，合成扩散模型 ---
+sampling_frames=554 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.23/0.59 tessellate=0.12/0.17 raster=3.09/4.00 composite=0.00/0.00 present=0.85/1.79 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.84/1.78 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 2680 frames in 12.00s size=2160x1350 fps=223.3 p50_ms=4.48 p95_ms=6.07 p99_ms=7.09
+samples=2680 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.77s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理后复核 ---
+exe_sha256=A62060AD3FA53FB2FB75E6DC569F696C2647B5F84044C75F8268745C323CB90E
+before_after_png=match sha256=D96DDEF9C5DF013F7779525E6554EE325ED7DD09649111CF6342F48D6075BFCF

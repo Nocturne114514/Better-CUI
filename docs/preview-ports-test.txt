@@ -1,0 +1,48 @@
+--- 原版与 Rust 独立添加三路预览及回读 ---
+preview-ports nodes=8 source=match browser_resaved=match
+runpath_browser independent_wiring=match nodes=8 text=5 image=6 mask=7,8
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::output_tests::runpath_failed_second_port_and_bad_upstream_rollback ... ok
+test app::output_tests::runpath_local_preview_candidates ... runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+test app::output_tests::runpath_multi_attach_cancel_and_undo ... ok
+test app::output_tests::runpath_real_offer_click_and_queue ... runpath_live no_output_submissions=0 accepted=1 targets=5,6,8 omitted=2 text=match images=2 undo=match
+test app::output_tests::runpath_stale_offer_does_not_take_focus ... ok
+test result: ok. 288 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 72.10s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 11.68s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 292 filtered out; finished in 3.72s
+--- 本机无输出工作流，四个端口，只显示选择器 ---
+preview_ports candidates=4 checked=0 no_output=true
+ui=0.27/0.44 tessellate=0.11/0.19 raster=1.49/2.25 composite=0.00/0.00 present=1.06/2.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3407 frames in 12.00s size=2160x1350 fps=283.9 p50_ms=3.25 p95_ms=5.13 p99_ms=6.16
+samples=3407 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 四路预览端口示例，只显示选择器 ---
+preview_ports candidates=4 checked=0 no_output=true
+ui=0.33/0.53 tessellate=0.14/0.23 raster=2.04/3.00 composite=0.00/0.00 present=1.11/2.29 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2751 frames in 12.00s size=2160x1350 fps=229.2 p50_ms=4.10 p95_ms=6.23 p99_ms=7.90
+samples=2751 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型的父图预览 ---
+sampling_frames=882 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+exposed_parent=7 live=7:3 final=7:5 both_presented=true
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.27/0.50 tessellate=0.13/0.24 raster=4.23/8.43 composite=0.00/0.00 present=1.06/2.36 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1966 frames in 12.01s size=2160x1350 fps=163.7 p50_ms=6.11 p95_ms=11.19 p99_ms=13.31
+samples=1966 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 288 filtered out; finished in 0.74s
+exposed_browser source=7:3,7:5 routes=match independent_pack=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=8124
+--- 清理后复核 ---
+exe_sha256=27E2BC6D8D0A8A8A0EA1328234DD4D3AC2D4460B2D68793D89CC907AA45242D2
+before_after_png=match sha256=028CE6CFDC840068A542A501D0AD8D866B36048CF558C52E96F3FB1E30AC518D

@@ -1,0 +1,162 @@
+[
+  {
+    "prefix": "blue hair",
+    "suffix": "",
+    "file": "styles\\Blue_Hair.safetensors",
+    "query": "blue hair",
+    "matches": true,
+    "result": "<lora:styles/Blue_Hair:1>,",
+    "caret": 26
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:1>, 保留𠮷",
+    "caret": 25
+  },
+  {
+    "prefix": "背景\n   STAR",
+    "suffix": "!",
+    "file": "Star.bin",
+    "query": "STAR",
+    "matches": true,
+    "result": "背景\n   <lora:Star:1>,!",
+    "caret": 20
+  },
+  {
+    "prefix": "<lora:a:0.75>新",
+    "suffix": " <lora:c:1>",
+    "file": "合集/新作.ckpt",
+    "query": "新",
+    "matches": true,
+    "result": "<lora:a:0.75><lora:合集/新作:1>, <lora:c:1>",
+    "caret": 28
+  },
+  {
+    "prefix": "角色, bluehair   ",
+    "suffix": "继续",
+    "file": "Blue-Hair.SAFETENSORS",
+    "query": "bluehair",
+    "matches": true,
+    "result": "角色, <lora:Blue-Hair:1>,继续",
+    "caret": 23
+  },
+  {
+    "prefix": "a,shes",
+    "suffix": "",
+    "file": "She's.v2.safetensors",
+    "query": "shes",
+    "matches": true,
+    "result": "a,<lora:She's.v2:1>,",
+    "caret": 20
+  },
+  {
+    "prefix": "\r\nneo",
+    "suffix": ", red",
+    "file": "neo.v1.pt",
+    "query": "neo",
+    "matches": true,
+    "result": "\r\n<lora:neo.v1:1>,, red",
+    "caret": 18
+  },
+  {
+    "prefix": "中文, ☁️",
+    "suffix": " 光",
+    "file": "天空/☁️晨光.safetensors",
+    "query": "☁️",
+    "matches": true,
+    "result": "中文, <lora:天空/☁️晨光:1>, 光",
+    "caret": 21
+  },
+  {
+    "prefix": "风景, 不匹配",
+    "suffix": "",
+    "file": "Moon.bin",
+    "query": "不匹配",
+    "matches": false,
+    "result": "风景, <lora:Moon:1>,",
+    "caret": 18
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:0.625:-0.25>, 保留𠮷",
+    "caret": 35,
+    "tips": {
+      "strength": "0.625",
+      "clip_strength": -0.25
+    }
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:-0.5:0.35>, 保留𠮷",
+    "caret": 33,
+    "tips": {
+      "strength": -0.5,
+      "clipStrength": "0.35"
+    }
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:4.5:0>, 保留𠮷",
+    "caret": 29,
+    "tips": {
+      "strength": " .45e+1 test",
+      "clip_strength": null,
+      "clipStrength": " -0.0"
+    }
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:1:0.25>, 保留𠮷",
+    "caret": 30,
+    "tips": {
+      "strength": "NaN",
+      "clip_strength": "0.25e-"
+    }
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:1>, 保留𠮷",
+    "caret": 25,
+    "tips": {
+      "strength": "Infinity",
+      "clip_strength": "n/a",
+      "clipStrength": 2
+    }
+  },
+  {
+    "prefix": "山水，🌿,  蓝",
+    "suffix": " 保留𠮷",
+    "file": "人物/蓝色 #2.pt",
+    "query": "蓝",
+    "matches": true,
+    "result": "山水，🌿,  <lora:人物/蓝色 #2:1:0.33>, 保留𠮷",
+    "caret": 30,
+    "tips": {
+      "clipStrength": "+.33"
+    }
+  }
+]

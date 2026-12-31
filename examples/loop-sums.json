@@ -1,0 +1,693 @@
+{
+  "version": 0.4,
+  "last_node_id": 9,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "type": "StartLoop",
+      "pos": [
+        0,
+        70
+      ],
+      "size": [
+        268,
+        238
+      ],
+      "inputs": [
+        {
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "mode.start_iteration_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "mode.start_iteration_index"
+          }
+        },
+        {
+          "name": "mode.max_iteration",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "mode.max_iteration"
+          }
+        },
+        {
+          "name": "mode.step",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "mode.step"
+          }
+        },
+        {
+          "name": "cache_iterations",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "cache_iterations"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "INT",
+          "name": "iteration_index",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "type": "BOOLEAN",
+          "name": "is_first",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "type": "BOOLEAN",
+          "name": "is_last",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "type": "*",
+          "name": "list_item",
+          "links": [],
+          "slot_index": 3
+        },
+        {
+          "type": "*",
+          "name": "current_iteration_value",
+          "links": [],
+          "slot_index": 4
+        }
+      ],
+      "widgets_values": [
+        "For",
+        2,
+        9,
+        3,
+        false
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "mode": 0,
+      "flags": {},
+      "widgets_values_named": null,
+      "id": 1,
+      "order": 0,
+      "title": "步进循环 · 从 2 到 9 之前",
+      "color": "#233f5c"
+    },
+    {
+      "type": "EndLoop",
+      "pos": [
+        328,
+        70
+      ],
+      "size": [
+        255,
+        146
+      ],
+      "inputs": [
+        {
+          "name": "output_value",
+          "type": "*",
+          "link": 1
+        },
+        {
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "terminations.termination0",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "accumulate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "accumulate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "INT",
+          "name": "outputs",
+          "links": [
+            2,
+            4
+          ],
+          "slot_index": 0,
+          "shape": 6
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 2,
+      "order": 2,
+      "title": "收集索引",
+      "color": "#233f5c"
+    },
+    {
+      "type": "PrimitiveInt",
+      "pos": [
+        0,
+        540
+      ],
+      "size": [
+        200,
+        98
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "INT",
+          "name": "INT",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed"
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 3,
+      "order": 1,
+      "title": "累加初值",
+      "color": "#305348"
+    },
+    {
+      "type": "StartLoop",
+      "pos": [
+        334,
+        510
+      ],
+      "size": [
+        268,
+        180
+      ],
+      "inputs": [
+        {
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": 3
+        },
+        {
+          "name": "mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "mode.list",
+          "type": "*",
+          "link": 2
+        },
+        {
+          "name": "cache_iterations",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "cache_iterations"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "INT",
+          "name": "iteration_index",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "type": "BOOLEAN",
+          "name": "is_first",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "type": "BOOLEAN",
+          "name": "is_last",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "type": "INT",
+          "name": "list_item",
+          "links": [
+            5
+          ],
+          "slot_index": 3
+        },
+        {
+          "type": "INT",
+          "name": "current_iteration_value",
+          "links": [
+            6
+          ],
+          "slot_index": 4
+        }
+      ],
+      "widgets_values": [
+        "List",
+        false
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "mode": 0,
+      "flags": {},
+      "widgets_values_named": null,
+      "id": 4,
+      "order": 3,
+      "title": "逐项循环",
+      "color": "#305348"
+    },
+    {
+      "type": "ComfyMathExpression",
+      "pos": [
+        675,
+        510
+      ],
+      "size": [
+        218,
+        162
+      ],
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 5
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 6
+        },
+        {
+          "name": "values.c",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "expression",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "expression"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "FLOAT",
+          "name": "FLOAT",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "type": "INT",
+          "name": "INT",
+          "links": [
+            7,
+            8
+          ],
+          "slot_index": 1
+        },
+        {
+          "type": "BOOLEAN",
+          "name": "BOOL",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "widgets_values": [
+        "a + b"
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 5,
+      "order": 5,
+      "title": "本轮值 + 上一轮结果",
+      "color": "#305348"
+    },
+    {
+      "type": "EndLoop",
+      "pos": [
+        954,
+        510
+      ],
+      "size": [
+        255,
+        146
+      ],
+      "inputs": [
+        {
+          "name": "output_value",
+          "type": "*",
+          "link": 7
+        },
+        {
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": 8
+        },
+        {
+          "name": "terminations.termination0",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "accumulate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "accumulate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "INT",
+          "name": "outputs",
+          "links": [
+            9
+          ],
+          "slot_index": 0,
+          "shape": 6
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 6,
+      "order": 6,
+      "title": "收集每轮的和",
+      "color": "#305348"
+    },
+    {
+      "type": "PreviewAny",
+      "pos": [
+        1265,
+        510
+      ],
+      "size": [
+        205,
+        208
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 7,
+      "order": 7,
+      "title": "累计结果",
+      "color": "#305348"
+    },
+    {
+      "type": "PreviewAny",
+      "pos": [
+        675,
+        70
+      ],
+      "size": [
+        218,
+        208
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 8,
+      "order": 4,
+      "title": "输入序列",
+      "color": "#233f5c"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "title": "示例说明",
+      "pos": [
+        959,
+        26
+      ],
+      "size": [
+        520,
+        292
+      ],
+      "mode": 0,
+      "flags": {},
+      "order": 8,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## 两轮循环，逐项累加\n\n按 **Ctrl + Enter** 运行，无需加载模型。\n\n1. 上方从 2 开始，每次加 3，到 9 之前停止，得到 **2、5、8**。\n2. 下方从 0 开始累加，依次得到 **2、7、15**。\n\n关闭「收集每轮的和」的 `accumulate`，只返回最后一项。"
+      ],
+      "widgets_values_named": {
+        "text": "## 两轮循环，逐项累加\n\n按 **Ctrl + Enter** 运行，无需加载模型。\n\n1. 上方从 2 开始，每次加 3，到 9 之前停止，得到 **2、5、8**。\n2. 下方从 0 开始累加，依次得到 **2、7、15**。\n\n关闭「收集每轮的和」的 `accumulate`，只返回最后一项。"
+      },
+      "color": "#31424e",
+      "bgcolor": "#202b36"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "INT"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      3,
+      "INT"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      1,
+      "INT"
+    ],
+    [
+      4,
+      2,
+      0,
+      8,
+      0,
+      "INT"
+    ],
+    [
+      5,
+      4,
+      3,
+      5,
+      0,
+      "INT"
+    ],
+    [
+      6,
+      4,
+      4,
+      5,
+      1,
+      "INT"
+    ],
+    [
+      7,
+      5,
+      1,
+      6,
+      0,
+      "INT"
+    ],
+    [
+      8,
+      5,
+      1,
+      6,
+      1,
+      "INT"
+    ],
+    [
+      9,
+      6,
+      0,
+      7,
+      0,
+      "INT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   生成整数序列",
+      "bounding": [
+        -25,
+        -26,
+        948,
+        364
+      ],
+      "color": "#557eac",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   按列表顺序累加",
+      "bounding": [
+        -25,
+        408,
+        1520,
+        340
+      ],
+      "color": "#4c9986",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "linkExtensions": [
+      {
+        "id": 2,
+        "parentId": 3
+      }
+    ],
+    "reroutes": [
+      {
+        "id": 1,
+        "pos": [
+          629,
+          275
+        ],
+        "linkIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "pos": [
+          470,
+          374
+        ],
+        "linkIds": [
+          2
+        ],
+        "parentId": 1
+      },
+      {
+        "id": 3,
+        "pos": [
+          254,
+          468
+        ],
+        "linkIds": [
+          2
+        ],
+        "parentId": 2
+      }
+    ]
+  }
+}

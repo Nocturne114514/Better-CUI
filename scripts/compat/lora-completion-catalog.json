@@ -1,0 +1,183 @@
+{
+  "LoraLoader": {
+    "input": {
+      "required": {
+        "lora_name": [
+          [
+            "Studio\\Amber.safetensors",
+            "画材/Watercolor.safetensors",
+            "画材/Water_Lily.safetensors",
+            "画材/Water-Light.ckpt",
+            "风景/Water Mist.pt",
+            "A/Twin.safetensors",
+            "B/twin.safetensors",
+            "光线/落日.safetensors",
+            "风景/Water reflection.bin",
+            "人物/水彩.safetensors"
+          ]
+        ]
+      }
+    },
+    "output": [
+      "MODEL",
+      "CLIP"
+    ]
+  },
+  "LoraLoaderModelOnly": {
+    "input": {
+      "required": {
+        "lora_name": [
+          "COMBO",
+          {
+            "options": [
+              "画材/Watercolor.safetensors",
+              "插画/Water #2.pt"
+            ]
+          }
+        ]
+      }
+    },
+    "output": [
+      "MODEL"
+    ]
+  },
+  "BCUI_UnitModel": {
+    "input": {
+      "required": {}
+    },
+    "output": [
+      "MODEL"
+    ],
+    "output_node": false
+  },
+  "Lora Loader (LoraManager)": {
+    "input": {
+      "required": {
+        "model": [
+          "MODEL"
+        ],
+        "text": [
+          "AUTOCOMPLETE_TEXT_LORAS",
+          {}
+        ],
+        "loras": [
+          "LORAS",
+          {}
+        ]
+      },
+      "optional": {}
+    },
+    "output": [
+      "MODEL",
+      "CLIP",
+      "STRING",
+      "STRING"
+    ],
+    "output_node": false
+  },
+  "BCUI_UnitRead": {
+    "input": {
+      "required": {
+        "model": [
+          "MODEL"
+        ]
+      }
+    },
+    "output": [
+      "STRING"
+    ],
+    "output_node": false
+  },
+  "ShowText|pysssss": {
+    "input": {
+      "required": {
+        "text": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ]
+      },
+      "hidden": {
+        "unique_id": "UNIQUE_ID",
+        "extra_pnginfo": "EXTRA_PNGINFO"
+      }
+    },
+    "output": [
+      "STRING"
+    ],
+    "output_node": true
+  },
+  "TriggerWord Toggle (LoraManager)": {
+    "input": {
+      "required": {
+        "group_mode": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "default_active": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "allow_strength_adjustment": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ]
+      },
+      "optional": {},
+      "hidden": {
+        "id": "UNIQUE_ID"
+      }
+    },
+    "output": [
+      "STRING"
+    ],
+    "output_node": false
+  },
+  "Lora Stacker (LoraManager)": {
+    "input": {
+      "required": {
+        "text": [
+          "AUTOCOMPLETE_TEXT_LORAS",
+          {}
+        ],
+        "loras": [
+          "LORAS",
+          {}
+        ]
+      },
+      "optional": {}
+    },
+    "output": [
+      "LORA_STACK",
+      "STRING",
+      "STRING"
+    ],
+    "output_node": false
+  },
+  "Lora Stack Combiner (LoraManager)": {
+    "input": {
+      "required": {},
+      "optional": {
+        "lora_stack1": [
+          "LORA_STACK",
+          {}
+        ],
+        "lora_stack2": [
+          "LORA_STACK",
+          {}
+        ]
+      }
+    },
+    "output": [
+      "LORA_STACK"
+    ],
+    "output_node": false
+  }
+}

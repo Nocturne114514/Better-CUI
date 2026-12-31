@@ -1,0 +1,480 @@
+{
+  "nodes": [
+    {
+      "type": "EmptyImage",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        285,
+        146
+      ],
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        96,
+        64,
+        1,
+        16711680
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 1,
+      "order": 0
+    },
+    {
+      "type": "EmptyImage",
+      "pos": [
+        0.0,
+        225.0
+      ],
+      "size": [
+        285,
+        146
+      ],
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        96,
+        64,
+        1,
+        65280
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 2,
+      "order": 1
+    },
+    {
+      "type": "EmptyImage",
+      "pos": [
+        0.0,
+        450.0
+      ],
+      "size": [
+        285,
+        146
+      ],
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "IMAGE",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        96,
+        64,
+        1,
+        255
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 3,
+      "order": 2
+    },
+    {
+      "type": "ImageBatchMulti",
+      "pos": [
+        365.0,
+        170.0
+      ],
+      "size": [
+        285,
+        124.0
+      ],
+      "inputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "image_2",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "inputcount",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "inputcount"
+          }
+        },
+        {
+          "name": "image_3",
+          "type": "IMAGE",
+          "link": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "images",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        3,
+        null
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatchMulti"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 4,
+      "order": 3
+    },
+    {
+      "type": "ImageResizeKJv2",
+      "pos": [
+        710.0,
+        170.0
+      ],
+      "size": [
+        285,
+        290
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "IMAGE",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "type": "INT",
+          "name": "width",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "type": "INT",
+          "name": "height",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "type": "MASK",
+          "name": "mask",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "widgets_values": [
+        48,
+        32,
+        "nearest-exact",
+        "stretch",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 5,
+      "order": 4
+    },
+    {
+      "type": "PreviewImage",
+      "pos": [
+        1050.0,
+        170.0
+      ],
+      "size": [
+        285,
+        268
+      ],
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "type": "IMAGE",
+          "name": "images",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 6,
+      "order": 5
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      3,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "version": 0.4,
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "groups": [],
+  "extra": {},
+  "config": {}
+}

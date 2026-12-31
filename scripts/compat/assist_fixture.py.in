@@ -1,0 +1,89 @@
+from __future__ import annotations
+import base64
+import collections
+import hashlib
+from io import BytesIO
+from types import SimpleNamespace
+import numpy as np
+from PIL import Image
+import torch
+import torchvision.transforms.functional as TF
+from comfy_api.latest import io
+from comfy.model_management import InterruptProcessingException
+
+# 合成服务名有意与用户配置无关。测试选择的模型、逐帧卸载标记、规则和提示词
+# 都体现在输出文本中。没有客户端、密钥、网络调用或权重文件。
+class Config:
+    @staticmethod
+    def get_system_prompts():
+        rules = {"blue": {"name": "蓝色", "content": "BLUE", "category": "色调"},
+                 "gold": {"name": "金色", "content": "GOLD", "category": "色调"},
+                 "hidden": {"name": "不显示", "content": "HIDDEN", "showIn": ["frontend"]}}
+        return dict(expand_prompts=rules, vision_prompts=rules)
+
+    @staticmethod
+    def get_service(key):
+        if key == "test":
+            return dict(id="test", name="示例", type="ollama", disable_thinking=False,
+                        llm_models=[dict(name="写作"), dict(name="精简")],
+                        vlm_models=[dict(name="图像"), dict(name="描述")])
+
+    @staticmethod
+    def get_all_services():
+        return [Config.get_service("test")]
+
+
+config_manager = Config()
+LLMService = SimpleNamespace(expand_prompt=None)
+VisionService = SimpleNamespace(analyze_image=None)
+TASK_EXPAND, TASK_IMAGE_CAPTION, SOURCE_NODE = "expand", "caption", "node"
+
+
+def generate_request_id(*args):
+    return "local"
+
+
+def format_model_with_thinking(name, _):
+    return name
+
+
+def log_prepare(*args):
+    pass
+
+
+def log_error(*args, **kwargs):
+    pass
+
+
+def format_api_error(error, _):
+    return str(error)
+
+
+class Recorder:
+    @staticmethod
+    def _run_llm_task(_, service, prompt, system_message_override, custom_provider_config, **kwargs):
+        c = custom_provider_config
+        text = f"{c['model']}|{int(c['auto_unload'])}|{system_message_override['content']}|{prompt}"
+        return {"success": True, "data": {"expanded": text}}
+
+    @staticmethod
+    def _run_vision_task(_, service, image_data, prompt_content, custom_provider_config, **kwargs):
+        c = custom_provider_config
+        assert image_data.startswith("data:image/jpeg;base64,")
+        text = f"{c['model']}|{int(c['auto_unload'])}|{prompt_content}"
+        return {"success": True, "data": {"description": text}}
+
+
+class SyntheticWeights:
+    def load_resources(self, model_file, config_file):
+        # 固定七个概率，保留排序、标签阈值与下划线处理的可观察差异。
+        self.tags = ["circle", "blue_sky", "sample", "series", "ink", "wide", "safe"]
+        self.tags_split = [("general", 2), ("character", 1), ("copyright", 1),
+                           ("style", 1), ("meta", 1), ("rating", 1)]
+        self.tags_best_threshold = torch.full((7,), .7)
+        self.config = SimpleNamespace(img_size=16)
+        self.model = torch.nn.Sequential(torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(),
+                                         torch.nn.Linear(3, 7))
+        with torch.no_grad():
+            self.model[2].weight.zero_()
+            self.model[2].bias.copy_(torch.logit(torch.tensor([.35, .9, .8, .6, .5, .3, .4])))

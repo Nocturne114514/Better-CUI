@@ -1,0 +1,58 @@
+2026-12-30 · Windows x64 · 隔离 ComfyUI 0.45.0 · 原版前端包 1.58.5
+普通发行版 SHA-256    7FBE3D12523D914979E833C56E0D9AD9E2A6B5622A9F5B63D685710C4B260601
+docs/audio-timing.png    01C70F42C3D5DF28D8DD0041752DB4B15A9846C0AA73EDDB055D723B7C2CF61D
+
+一、Rust 时段编辑与旧稿保护
+单线程 release + metrics，筛选 app::timing:: 和 timeline_recovery。
+向 Rust 界面注入指针事件，打开属性中的编辑器，对第二行先平移，再调整两端，
+点击应用，比较整份合成 JSON，另存重开、撤销、重做，最后重新进入并取消。
+另用含 CRLF、重复数字、中文、额外冒号、空正文、重叠时段及无末行换行的样例
+检查按字节区间替换。重复副本冲突、上游接线、失效目标和非法输入拒绝应用。
+本机测试遍历根画布的可编辑时间线，仅在内存副本中修改末段结束时间，
+以预期文档整体相等为准，检查撤销。未向服务或浏览器提交本机工作流。
+test app::timing::tests::timing_local ... timing_local files=17 editors=1 lines=18 cues=5 edit=exact undo=match submitted=0
+test app::timing::tests::timing_pointer_apply_cancel_reopen ... timing_pointer move=ok start=ok end=ok cancel=ok undo=match redo=match reopen=match
+test app::timing::tests::timing_utf8_spans_limits_and_guards ... timing_guards utf8=ok crlf=ok overlap=ok conflict=blocked wired=blocked stale=blocked
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 575 filtered out; finished in 0.14s
+
+二、原版重开
+单测设置 BETTER_CUI_TIMING_EXPORT=1，仅将合成样例的保存结果导出至
+target/audio-timing-example.json，同名文件已存在时停止。
+隔离服务启动后运行 scripts/compat/timeline_recovery.py --timing。
+原版 Edge 在未注册定制节点时重开并导出两次，检查六项参数及具名表，
+包括原帧率栏旧稿和现稿。此项不覆盖定制插件脚本、生成和混流。
+timing_browser iteration=1 values=match named=match submitted=0
+timing_browser iteration=2 values=match named=match submitted=0
+
+三、前端进程显存
+cargo run --release --locked --features metrics -- examples/timeline-recovery.json --inspect 1 --audio-timing --probe --hidden
+timing_hidden=true
+timing_frames=3397 unchanged=true
+window_max_ms=10.88 over_16_67_ms=0 raster_max_ms=5.71 acquire_max_ms=0.17 submit_max_ms=4.34
+probe: 3397 frames in 12.00s size=2160x1350 fps=283.0 p50_ms=3.50 p95_ms=4.56 p99_ms=5.23
+samples=3397 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+同样的窗口模式，直接打开一份本机含时间线的工作流。执行前后原文件 SHA-256 一致。
+timing_hidden=true
+timing_frames=1202 unchanged=true
+window_max_ms=41.07 over_16_67_ms=107 raster_max_ms=35.29 acquire_max_ms=0.17 submit_max_ms=2.29
+probe: 1202 frames in 12.00s size=2160x1350 fps=100.2 p50_ms=8.49 p95_ms=19.57 p99_ms=30.22
+samples=1202 peak_local_bytes=0 peak_nonlocal_bytes=0
+上述两轮同时运行 Clippy 与回归测试，实际工作流 P95 为 19.57 毫秒。
+等待构建和回归结束后，同样的本机工作流再次独立测量，原文件哈希未变。
+timing_hidden=true
+timing_frames=2776 unchanged=true
+window_max_ms=11.04 over_16_67_ms=0 raster_max_ms=9.21 acquire_max_ms=0.07 submit_max_ms=4.35
+probe: 2776 frames in 12.01s size=2160x1350 fps=231.2 p50_ms=3.76 p95_ms=7.39 p99_ms=8.55
+samples=2776 peak_local_bytes=0 peak_nonlocal_bytes=0
+三次合计 7,375 次显存采样，仅统计前端进程。测量时持续平移缩放背景画布，未拖动时段。
+不包含桌面合成、后端模型、驱动进程和采样间隔内的瞬时分配。计量版单独构建。
+
+四、回归与目录检查
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+命令行拒绝无 --inspect 和选中非时间线类型的 --audio-timing，均未写出图片。
+按需测试中另运行了隔离目录快照检查。整图编译通过不保证自定义插件实际出图。
+test result: ok. 510 passed; 0 failed; 73 ignored; 0 measured; 0 filtered out; finished in 64.48s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 582 filtered out; finished in 0.31s

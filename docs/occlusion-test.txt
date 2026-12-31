@@ -1,0 +1,107 @@
+--- 原版无头 Edge，合成图，无提交 ---
+z=1 reverse=False cover=None dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=1 reverse=True cover=None dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+z=1 reverse=False cover=None dx=8 outline=True hover=False action=point pos=8.00,0.00
+z=1 reverse=True cover=None dx=8 outline=True hover=False action=point pos=-8.00,0.00
+z=1 reverse=False cover=None dx=24 outline=True hover=True action=wire pos=24.00,0.00
+z=1 reverse=True cover=None dx=24 outline=True hover=True action=wire pos=-24.00,0.00
+z=1 reverse=False cover=None dx=32 outline=True hover=False action=other pos=32.00,0.00
+z=1 reverse=True cover=None dx=32 outline=True hover=False action=other pos=-32.00,0.00
+z=1 reverse=False cover=-20 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=1 reverse=True cover=-20 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=1 reverse=False cover=14 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=1 reverse=True cover=14 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=1 reverse=False cover=22 dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=1 reverse=True cover=22 dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+z=0.55 reverse=False cover=None dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=0.55 reverse=True cover=None dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+z=0.55 reverse=False cover=None dx=8 outline=True hover=False action=point pos=8.00,0.00
+z=0.55 reverse=True cover=None dx=8 outline=True hover=False action=point pos=-8.00,0.00
+z=0.55 reverse=False cover=None dx=24 outline=True hover=True action=wire pos=24.00,0.00
+z=0.55 reverse=True cover=None dx=24 outline=True hover=True action=wire pos=-24.00,0.00
+z=0.55 reverse=False cover=None dx=32 outline=True hover=False action=other pos=32.00,0.00
+z=0.55 reverse=True cover=None dx=32 outline=True hover=False action=other pos=-32.00,0.00
+z=0.55 reverse=False cover=-20 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=0.55 reverse=True cover=-20 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=0.55 reverse=False cover=14 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=0.55 reverse=True cover=14 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=0.55 reverse=False cover=22 dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=0.55 reverse=True cover=22 dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+z=2.25 reverse=False cover=None dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=2.25 reverse=True cover=None dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+z=2.25 reverse=False cover=None dx=8 outline=True hover=False action=point pos=8.00,0.00
+z=2.25 reverse=True cover=None dx=8 outline=True hover=False action=point pos=-8.00,0.00
+z=2.25 reverse=False cover=None dx=24 outline=True hover=True action=wire pos=24.00,0.00
+z=2.25 reverse=True cover=None dx=24 outline=True hover=True action=wire pos=-24.00,0.00
+z=2.25 reverse=False cover=None dx=32 outline=True hover=False action=other pos=32.00,0.00
+z=2.25 reverse=True cover=None dx=32 outline=True hover=False action=other pos=-32.00,0.00
+z=2.25 reverse=False cover=-20 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=2.25 reverse=True cover=-20 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=2.25 reverse=False cover=14 dx=16.65 outline=False hover=False action=note pos=16.65,0.00
+z=2.25 reverse=True cover=14 dx=16.65 outline=False hover=False action=note pos=-16.65,0.00
+z=2.25 reverse=False cover=22 dx=16.65 outline=True hover=True action=wire pos=16.65,0.00
+z=2.25 reverse=True cover=22 dx=16.65 outline=True hover=True action=wire pos=-16.65,0.00
+browser_occlusion cases=42 zooms=3 directions=2 actions=match hover=match submitted=0
+--- Rust 手势与像素对照 ---
+test app::tests::occlusion_fanout_clears_handles_and_keeps_original ... occlusion_fanout positions=77,237 reconnect=2 undo=match
+test app::tests::occlusion_fanout_unplaceable_keeps_document ... ok
+test app::tests::occlusion_floating_gesture_matrix ... rust_occlusion cases=42 zooms=3 directions=2 actions=match undo=match
+test app::tests::occlusion_hidden_socket_drag_and_drop ... ok
+floating_exact=68 partial=57
+test native::checks::occlusion_hover_appears_and_clears ... occlusion_hover directions=2 idle=match outline=match active=match cleared=match
+test native::checks::occlusion_port_pixels_are_behind_the_front_node ... occlusion_pixels overview=false covered=false pixels=3080 changed=632
+occlusion_pixels overview=false covered=true pixels=3080 changed=0
+occlusion_pixels overview=true covered=false pixels=189 changed=9
+occlusion_pixels overview=true covered=true pixels=189 changed=0
+test result: ok. 19 passed; 0 failed; 1 ignored; 0 measured; 307 filtered out; finished in 1.51s
+--- 原版重开、序列化和执行图 ---
+floating=pending stubs=2 links=4 points=3 ids=match reload=match
+floating=joined stubs=0 links=5 points=3 ids=match reload=match
+floating=connected stubs=0 links=5 points=3 ids=match reload=match
+floating-reference nodes=6 source=match browser_resaved=match
+floating-rust nodes=6 source=match browser_resaved=match
+joined-reference nodes=6 source=match browser_resaved=match
+joined-rust nodes=6 source=match browser_resaved=match
+floating=instance stubs=2 links=3 points=4 reload=match
+floating=expanded stubs=2 links=4 points=8 reload=match
+floating=reconnected stubs=0 links=5 points=7 reload=match
+floating-reconnected nodes=6 source=match browser_resaved=match
+floating=fanout-instance stubs=1 links=2 points=2 reload=match
+floating=fanout-native-unpack stubs=0
+floating=fanout-expanded stubs=2 links=3 points=8 reload=match
+fanout-drag nodes=6 source=match browser_resaved=match
+floating=fanout-drag stubs=0 links=5
+floating=fanout-reconnected stubs=0 links=5 points=8 reload=match
+floating-fanout-reconnected nodes=6 source=match browser_resaved=match
+floating=fanout-drag links=match tips=match api=match native_points=2 rust_points=8
+--- 合成图鼠标接线与撤销，隐藏窗口 ---
+floating_hidden=true
+floating_cycles=341 output=171 input=170 undo=match
+retained=2389 partial=7180 rows_drawn=3140983 total_rows=14764950
+ui=0.13/0.26 tessellate=0.12/0.22 raster=0.69/1.60 composite=0.00/0.00 present=0.02/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 10937 frames in 12.00s size=2160x1350 fps=911.4 p50_ms=0.98 p95_ms=2.11 p99_ms=2.83
+samples=10937 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 节点最多的真实主画布，隐藏窗口 ---
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+ui=0.18/0.30 tessellate=0.15/0.38 raster=1.16/1.75 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4174 frames in 7.00s size=2160x1350 fps=596.3 p50_ms=1.57 p95_ms=2.34 p99_ms=2.89
+single_scene=complete
+samples=4174 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 独立进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 326 filtered out; finished in 1.78s
+--- 原生绘制对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 306 filtered out; finished in 13.30s
+--- 隔离服务回归、原文件结构、依赖和编译检查 ---
+test app::tests::floating_browser_and_preview ... floating_fanout_pixels=393216 exact=match
+floating_expand_pixels=393216 exact=match
+floating_pixels=393216 exact=match
+test result: ok. 322 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 68.53s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 清理缓存前后普通发行版 ---
+exe_sha256=97EF87EC965137BBBCCBB228A09C5F7E0F2320BCA6C6227FF737BB2400642A48
+before_after_png=match sha256=13E3C76BF2D3FE76B122CCD000FC8E35834C5553108084B415285040006E9506

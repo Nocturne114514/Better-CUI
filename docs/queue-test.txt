@@ -1,0 +1,45 @@
+   Compiling Better-CUI v0.1.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 6.36s
+     Running unittests src\main.rs (target\release\deps\Better_CUI-3dd91905ea712cb6.exe)
+
+running 27 tests
+test blit::tests::alpha_is_applied_once ... ok
+test canvas::tests::cursor_anchor ... ok
+test prompt::tests::nested_bypass ... ok
+test graph::tests::replace_and_delete_links ... ok
+test blit::tests::clip_pan_and_dpi ... ok
+test jobs::tests::task_paths_are_single_segments ... ok
+test prompt::tests::seed_policy_wraps_and_respects_links ... ok
+test prompt::tests::seed_control_is_not_an_input ... ok
+test clipboard::tests::clone_only_internal_wires ... ok
+test prompt::tests::named_link_and_ambiguity ... ok
+test app::tests::acknowledged_seed_and_edit_during_submission ... ok
+test app::tests::submission_failure_does_not_hide_the_running_job ... ok
+test app::tests::stale_packets_cannot_repopulate_a_different_document ... ok
+test jobs::tests::legacy_list_is_read_only_and_newest_first ... ok
+test app::tests::group_drag_undo_keeps_other_nodes_in_place ... ok
+test app::tests::pointer_select_drag_undo_and_redo ... ok
+test gallery::tests::original_bytes_survive_and_cache_is_released ... ok
+test app::tests::pointer_rewire_and_open_widget ... ok
+test graph::tests::round_trip ... ok
+test gallery::tests::replacement_during_detail_decode ... ok
+test probe::tests::stress_links_stay_in_sync ... ok
+test upload::tests::local_upload ... ok
+test app::tests::text_output_does_not_modify_document ... ok
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test app::tests::asynchronous_run_and_preview ... ok
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::cancel_second_keeps_first_output ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.02s
+
+   Compiling Better-CUI v0.1.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 6.87s
+     Running `target\release\Better-CUI.exe --queue-probe --server http://127.0.0.1:18189`
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+queue_completed=3 latest_images=4 history_thumbnails=10
+probe: 594 frames in 12.01s size=2160x1350 fps=49.4 p50_ms=19.05 p95_ms=26.67 p99_ms=30.44
+samples=594 peak_local_bytes=0 peak_nonlocal_bytes=0

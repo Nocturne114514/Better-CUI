@@ -1,0 +1,50 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=1c6f9dde48bc446da75660956ee7236ca550f94009107213c7d0d07d017dea9c
+metrics sha256=e1ca9706bb2fa7bda59a3aa600db9db93d1e5e91aecdbfb127097fb623b26e9f
+reference sha256=8358906fd3f1e6ee5650e91e9ba08c2fe73a95057a4be5b8da1e83d84b88c4e7
+gradient offline PNG, release and metrics sha256=22604bddab1c681b35e587e692d892750f09e1adb4c9ff9f7c45a4f7a597b51c
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 638 passed; 0 failed; 100 ignored; 0 measured; 0 filtered out; finished in 31.57s
+PASS files=78 graphs=89 nodes=460 links=409
+
+node_resize_original minima=46 drags=36 submitted=0
+original_pin function=pin(true) corners=4 shift_variants=2 unchanged=true
+layout_browser cases=22 geometry=match reopen=match api=match submitted=0
+running 6 tests
+test app::layout_tests::layout_grid_release_resize_and_nudge ... layout_grid release=match resize=match nudge=match automatic=match manual=free undo=match
+ok
+test app::layout_tests::node_resize_four_corners ... node_resize_four_corners gestures=36 moves=48 save=match ports=match undo_redo=match
+ok
+test app::layout_tests::node_resize_local_graphs ... node_resize_local graphs=28 resized=27 other_fields=unchanged undo_redo=match submitted=0 written=0
+ok
+test app::tests::state_controls_pin_drag_and_history ... ok
+test canvas::resize::tests::node_resize_minimum ... node_resize_minimum classes=46 geometry=match
+ok
+test native::checks::layout_full_and_retained_frames ... layout_cycles=6 align=1 snap=1 resize=4 undo=match redo=match submitted=0
+layout_cycles=6 align=1 snap=1 resize=4 undo=match redo=match submitted=0
+layout_exact=196 partial=180
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 732 filtered out; finished in 1.19s
+
+local input content hashes unchanged, catalog audit unchanged, user submissions=0
+one scene excluded from node resize replay: all five nodes pinned
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+layout_cycles=504 align=84 snap=84 resize=336 undo=match redo=match submitted=0
+retained=12854 partial=2183 rows_drawn=3535763 total_rows=21778200
+window_max_ms=4.14 over_16_67_ms=0 raster_max_ms=2.87 acquire_max_ms=0.11 submit_max_ms=1.71
+slowest_1pct_mean_ms n=162 gap=2.788 ui=0.427 multiline=0.000 tessellate=0.240 raster=1.925 acquire=0.000 present=0.146 submit=0.061 query=0.013 outside=0.051
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.15/0.34 tessellate=0.13/0.23 raster=0.12/1.52 composite=0.00/0.00 present=0.02/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.05 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 16132 frames in 12.00s size=2160x1350 fps=1344.3 p50_ms=0.43 p95_ms=2.10 p99_ms=2.54
+samples=16132 peak_local_bytes=0 peak_nonlocal_bytes=0

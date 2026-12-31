@@ -1,0 +1,53 @@
+MossJSONPage 分镜页    Windows x64    2026-12-30
+普通发行版 SHA-256    DC1C1D9EE83C6580ADED57947F6B2289F69BBD319F69EA18BB7FAB19F8276636
+docs/storyboard.png    2FC21E62B4261BED0D38170D0471ACCD191A6391D13842AAD54AFE4A25972F15
+
+复核命令
+  .\target\release\Better-CUI.exe examples/storyboard.json --inspect 1 --storyboard --render docs/storyboard.png
+  仅在输出路径不存在时写入。复测可另选空路径。
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一个 PowerShell 中将 BETTER_CUI_TEXT_WORKFLOWS 设为实际工作流目录。
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  脚本包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings。
+  test result: ok. 399 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 83.79s
+  本轮未执行单独使用 18190 服务的 tiny_live_inference_roundtrip。
+  test app::story::tests::storyboard_byte_exact_and_atomic ... ok
+  test app::story::tests::storyboard_local_roundtrip ... story_local stories=1 panels=3 characters=2 lines=1 original=byte_exact single_field=match reorder=match undo=match submitted=0
+  test app::story::tests::storyboard_pointer_apply_cancel_undo ... ok
+  test app::story::tests::storyboard_probe_and_actor_limit ... ok
+  test app::story::tests::storyboard_unknown_fields_and_invalid_data ... ok
+  合成测试覆盖鼠标勾选与换位、放弃、应用、撤销重做、文件保存回读、超大种子、
+  数值写法、扩展字段、已接线与冲突写入保护、出场名单上限及连续切页。应用前不改工作流。
+
+本机工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  api_exportable=13/17 drafts=1
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  17 份原文件 SHA-256 集合不变。只在内存中修改，未送至后端。
+  隔离目录没有同版 MossJSONPage，未验证该插件的输出。
+
+渲染与显存
+  $env:BETTER_CUI_INTERNAL_ONLY = '1'
+  $env:BETTER_CUI_WORKFLOW_TRACE = $env:BETTER_CUI_TEXT_WORKFLOWS
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 380 filtered out; finished in 12.79s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/storyboard.json --inspect 1 --storyboard --probe --hidden
+  storyboard_frames=14382
+  retained=0 partial=14379 rows_drawn=17790873 total_rows=19415700
+  probe: 14382 frames in 12.00s size=2160x1350 fps=1198.4 p50_ms=0.75 p95_ms=1.40 p99_ms=1.66
+  samples=14382 peak_local_bytes=0 peak_nonlocal_bytes=0
+  另一次使用本机含 MossJSONPage 的工作流及对应节点编号，其余参数相同。
+  storyboard_frames=11674
+  retained=0 partial=11671 rows_drawn=14441077 total_rows=15759900
+  probe: 11674 frames in 12.00s size=2160x1350 fps=972.7 p50_ms=0.89 p95_ms=1.68 p99_ms=1.88
+  samples=11674 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 分配正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+动态压力测试在每帧切换分镜和版式侧栏，另在角色页轮换所选角色。仅切换视图，
+未操作正文。隐藏窗口使用原生像素提交路径，帧率不代表屏幕实际刷新率。
+两次测量期间同机也在编译或回归，不能将耗时差异完全归因于样本。
+DXGI 只统计前端进程，未包含桌面合成器、后端、模型和采样间隙。
+清理 release 编译缓存后重新启动，发行版与渲染结果的哈希均和清理前相同。

@@ -1,0 +1,125 @@
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=143 connected=7 paste_and_undo=376
+browser_to_rust pixels=32768 max_error=1 erase=restored
+test app::tests::vhs_upstream_outputs_and_reupload ... vhs_output=video/h264-mp4 frames=4 seeks=5 repeat=match hover=0
+vhs_output=image/gif frames=4 seeks=5 repeat=match hover=2
+vhs_output=image/webp frames=4 seeks=5 repeat=match hover=2
+vhs_output=video/h264-mp4 frames=4 seeks=5 repeat=match hover=0
+vhs_uploaded=mp4 reencoded=mp4 fps=4 frames=4
+test media::animation::tests::vhs_variable_delays_transparency_and_static_webp ... ok
+test vhs::tests::vhs_format_roundtrip_and_link_protection ... ok
+test vhs::tests::vhs_legacy_six_slots_and_missing_defaults ... ok
+test result: ok. 105 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.00s
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=1/17 missing=61
+
+VHS 前端对照
+
+vhs-start nodes=12 source=match browser_resaved=match
+vhs-format-0 nodes=12 source=match browser_resaved=match
+image/gif ['filename_prefix', 'format', 'frame_rate', 'images', 'loop_count', 'pingpong', 'save_output']
+vhs-format-1 nodes=12 source=match browser_resaved=match
+image/webp ['filename_prefix', 'format', 'frame_rate', 'images', 'loop_count', 'lossless', 'pingpong', 'save_output']
+vhs-format-2 nodes=12 source=match browser_resaved=match
+video/h264-mp4 ['crf', 'filename_prefix', 'format', 'frame_rate', 'images', 'loop_count', 'pingpong', 'pix_fmt', 'save_metadata', 'save_output', 'trim_to_audio']
+vhs-format-3 nodes=12 source=match browser_resaved=match
+video/ffv1-mkv ['coder', 'context', 'filename_prefix', 'format', 'frame_rate', 'gop_size', 'images', 'level', 'loop_count', 'pingpong', 'pix_fmt', 'save_metadata', 'save_output', 'slicecrc', 'slices', 'trim_to_audio']
+rust-switch-0 nodes=12 source=match browser_resaved=match
+rust-switch-1 nodes=12 source=match browser_resaved=match
+rust-switch-2 nodes=12 source=match browser_resaved=match
+rust-switch-3 nodes=12 source=match browser_resaved=match
+vhs-upload nodes=3 source=match browser_resaved=match
+
+其余执行图复测
+
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route_ids parent=1 child=2 independent=match
+route_geometry=matched shared_prefix=matched child=matched
+route-packed nodes=6 source=match browser_resaved=match
+route-unpacked nodes=6 source=match browser_resaved=match
+route_migration layers=match outputs=match active_points=6 browser_floating_flags=2
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+inline-edit nodes=3 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+GIF 查看器
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+decoder=in_process_animation
+media_frames=48 loops=11 duration=1.000s muted=true
+retained=0 partial=0 rows_drawn=5100300 total_rows=5100300
+ui=0.10/0.18 tessellate=0.03/0.04 raster=0.43/0.74 composite=0.88/1.36 present=1.00/3.93 pack_after_blit=0.33/0.57 ms (p50/p95)
+probe: 3778 frames in 12.00s size=2160x1350 fps=314.8 p50_ms=2.70 p95_ms=5.77 p99_ms=7.10
+samples=3778 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+WebP 查看器
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+decoder=in_process_animation
+media_frames=47 loops=11 duration=1.000s muted=true
+retained=0 partial=0 rows_drawn=3920400 total_rows=3920400
+ui=0.12/0.24 tessellate=0.03/0.06 raster=0.51/0.89 composite=0.90/2.44 present=1.18/4.41 pack_after_blit=0.35/1.12 ms (p50/p95)
+probe: 2904 frames in 12.00s size=2160x1350 fps=241.9 p50_ms=3.04 p95_ms=7.30 p99_ms=10.35
+samples=2904 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+H.264 查看器
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+decoder=in_process_openh264
+media_frames=48 loops=11 duration=1.000s muted=true
+retained=0 partial=0 rows_drawn=4494150 total_rows=4494150
+ui=0.12/0.22 tessellate=0.03/0.06 raster=0.54/0.82 composite=0.89/2.29 present=1.19/3.46 pack_after_blit=0.36/0.82 ms (p50/p95)
+probe: 3329 frames in 12.00s size=2160x1350 fps=277.3 p50_ms=3.10 p95_ms=5.98 p99_ms=7.86
+samples=3329 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+GIF 节点
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+inline_video_frames=47
+retained=0 partial=0 rows_drawn=3203550 total_rows=3203550
+ui=0.23/0.42 tessellate=0.30/0.57 raster=2.75/4.37 composite=0.00/0.00 present=1.02/2.80 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2373 frames in 12.00s size=2160x1350 fps=197.7 p50_ms=4.80 p95_ms=7.29 p99_ms=9.96
+samples=2373 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+WebP 节点
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+inline_video_frames=48
+retained=0 partial=0 rows_drawn=3483000 total_rows=3483000
+ui=0.21/0.41 tessellate=0.26/0.55 raster=2.52/4.53 composite=0.00/0.00 present=0.84/2.46 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2580 frames in 12.00s size=2160x1350 fps=215.0 p50_ms=4.31 p95_ms=7.14 p99_ms=9.22
+samples=2580 peak_local_bytes=0 peak_nonlocal_bytes=0

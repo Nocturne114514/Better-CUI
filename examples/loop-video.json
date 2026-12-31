@@ -1,0 +1,596 @@
+{
+  "last_node_id": 9,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "EmptyImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        223,
+        164
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "蓝色起始帧",
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        256,
+        160,
+        1,
+        1520985
+      ],
+      "widgets_values_named": {
+        "width": 256,
+        "height": 160,
+        "batch_size": 1,
+        "color": 1520985
+      }
+    },
+    {
+      "id": 2,
+      "type": "EmptyImage",
+      "pos": [
+        0,
+        265
+      ],
+      "size": [
+        223,
+        164
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "橙色末帧",
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        256,
+        160,
+        1,
+        15897191
+      ],
+      "widgets_values_named": {
+        "width": 256,
+        "height": 160,
+        "batch_size": 1,
+        "color": 15897191
+      }
+    },
+    {
+      "id": 3,
+      "type": "ImageBatch",
+      "pos": [
+        292,
+        92
+      ],
+      "size": [
+        195,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "两帧循环",
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 4,
+      "type": "LoopInterpolate",
+      "pos": [
+        551,
+        12
+      ],
+      "size": [
+        260,
+        171
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "title": "首尾循环插帧",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "method"
+          }
+        },
+        {
+          "name": "multiplier",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "multiplier"
+          }
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            8
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoopInterpolate"
+      },
+      "widgets_values": [
+        "RIFE 4.9",
+        2,
+        24.0
+      ],
+      "widgets_values_named": {
+        "method": "RIFE 4.9",
+        "multiplier": 2,
+        "fps": 24.0
+      }
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        890,
+        0
+      ],
+      "size": [
+        353,
+        282
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "title": "循环预览",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 6,
+      "type": "MiniMaxH3LoopControlVideo",
+      "pos": [
+        551,
+        300
+      ],
+      "size": [
+        260,
+        199
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "title": "循环控制视频",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        },
+        {
+          "name": "pad_clips",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "pad_clips"
+          }
+        },
+        {
+          "name": "cycles",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "cycles"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3LoopControlVideo"
+      },
+      "widgets_values": [
+        24,
+        22,
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "length": 22,
+        "pad_clips": 1,
+        "cycles": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "ImageFromBatch",
+      "pos": [
+        890,
+        371
+      ],
+      "size": [
+        260,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "title": "提取循环起点",
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        17,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 17,
+        "length": 1
+      }
+    },
+    {
+      "id": 8,
+      "type": "PreviewImage",
+      "pos": [
+        890,
+        580
+      ],
+      "size": [
+        260,
+        220
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "title": "控制帧预览",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 9,
+      "type": "PreviewAny",
+      "pos": [
+        294,
+        546
+      ],
+      "size": [
+        195,
+        147
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "title": "插帧后帧率",
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      4,
+      1,
+      9,
+      0,
+      "FLOAT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

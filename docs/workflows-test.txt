@@ -1,0 +1,91 @@
+workflow=1 scope=root nodes=21 links=17 groups=3
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ui=0.52/1.03 tessellate=0.51/0.86 raster=6.92/12.41 composite=0.00/0.00 present=2.06/3.92 copy_in_present=0.93/2.18 ms (p50/p95)
+probe: 652 frames in 7.00s size=2160x1350 fps=93.1 p50_ms=10.32 p95_ms=17.71 p99_ms=23.11
+workflow=1 scope=0 nodes=30 links=29 groups=1
+ui=0.43/0.78 tessellate=0.54/1.17 raster=6.06/10.16 composite=0.00/0.00 present=2.81/4.81 copy_in_present=1.19/2.61 ms (p50/p95)
+probe: 657 frames in 7.01s size=2160x1350 fps=93.7 p50_ms=10.36 p95_ms=15.46 p99_ms=18.07
+workflow=1 scope=1 nodes=15 links=13 groups=1
+ui=0.42/0.90 tessellate=0.58/1.19 raster=12.47/17.78 composite=0.00/0.00 present=2.46/4.58 copy_in_present=1.15/2.57 ms (p50/p95)
+probe: 410 frames in 7.00s size=2160x1350 fps=58.6 p50_ms=16.75 p95_ms=23.03 p99_ms=25.13
+workflow=2 scope=root nodes=16 links=16 groups=3
+ui=0.30/0.51 tessellate=0.39/0.85 raster=15.59/20.34 composite=0.00/0.00 present=3.38/5.09 copy_in_present=2.03/2.87 ms (p50/p95)
+probe: 344 frames in 7.01s size=2160x1350 fps=49.1 p50_ms=20.23 p95_ms=26.05 p99_ms=27.95
+workflow=3 scope=root nodes=22 links=26 groups=7
+ui=0.68/1.69 tessellate=0.75/1.48 raster=14.79/21.14 composite=0.00/0.00 present=3.24/4.89 copy_in_present=1.57/2.80 ms (p50/p95)
+probe: 346 frames in 7.01s size=2160x1350 fps=49.3 p50_ms=19.95 p95_ms=27.55 p99_ms=30.57
+workflow=4 scope=root nodes=15 links=11 groups=1
+ui=0.69/1.28 tessellate=0.80/1.32 raster=12.46/17.96 composite=0.00/0.00 present=3.90/5.46 copy_in_present=2.27/3.04 ms (p50/p95)
+probe: 383 frames in 7.02s size=2160x1350 fps=54.6 p50_ms=18.38 p95_ms=24.74 p99_ms=27.34
+workflow=5 scope=root nodes=20 links=16 groups=0
+ui=1.76/2.72 tessellate=0.93/1.52 raster=15.07/20.61 composite=0.00/0.00 present=4.07/5.59 copy_in_present=2.33/3.07 ms (p50/p95)
+probe: 314 frames in 7.00s size=2160x1350 fps=44.8 p50_ms=22.05 p95_ms=29.14 p99_ms=31.24
+workflow=5 scope=0 nodes=3 links=5 groups=0
+ui=0.33/0.62 tessellate=0.29/0.45 raster=7.24/9.61 composite=0.00/0.00 present=4.10/5.56 copy_in_present=2.28/3.07 ms (p50/p95)
+probe: 573 frames in 7.01s size=2160x1350 fps=81.8 p50_ms=12.17 p95_ms=15.40 p99_ms=17.15
+workflow=6 scope=root nodes=27 links=19 groups=1
+ui=0.73/1.46 tessellate=0.74/1.15 raster=13.62/20.39 composite=0.00/0.00 present=4.14/5.88 copy_in_present=2.31/3.30 ms (p50/p95)
+probe: 356 frames in 7.00s size=2160x1350 fps=50.8 p50_ms=19.42 p95_ms=27.34 p99_ms=28.64
+workflow=6 scope=0 nodes=23 links=54 groups=4
+ui=0.94/1.63 tessellate=1.33/2.14 raster=27.22/33.60 composite=0.00/0.00 present=4.02/6.14 copy_in_present=2.25/3.31 ms (p50/p95)
+probe: 211 frames in 7.10s size=2160x1350 fps=29.7 p50_ms=33.69 p95_ms=42.07 p99_ms=43.96
+workflow=7 scope=root nodes=20 links=16 groups=0
+ui=0.78/1.29 tessellate=0.81/1.77 raster=12.60/19.80 composite=0.00/0.00 present=4.42/6.70 copy_in_present=2.24/3.62 ms (p50/p95)
+probe: 332 frames in 7.01s size=2160x1350 fps=47.4 p50_ms=19.11 p95_ms=31.18 p99_ms=94.18
+workflow=8 scope=root nodes=5 links=3 groups=3
+ui=2.54/4.79 tessellate=0.68/1.24 raster=14.77/19.58 composite=0.00/0.00 present=4.13/5.85 copy_in_present=2.27/3.38 ms (p50/p95)
+probe: 295 frames in 7.03s size=2160x1350 fps=42.0 p50_ms=22.47 p95_ms=30.89 p99_ms=111.76
+workflow=8 scope=0 nodes=16 links=24 groups=2
+ui=0.72/1.46 tessellate=0.90/1.51 raster=19.58/25.41 composite=0.00/0.00 present=3.91/5.47 copy_in_present=2.28/3.10 ms (p50/p95)
+probe: 272 frames in 7.01s size=2160x1350 fps=38.8 p50_ms=25.48 p95_ms=32.89 p99_ms=35.43
+workflow=9 scope=root nodes=31 links=24 groups=4
+ui=0.64/1.54 tessellate=0.81/1.31 raster=13.40/22.12 composite=0.00/0.00 present=3.93/5.36 copy_in_present=2.22/3.00 ms (p50/p95)
+probe: 347 frames in 7.01s size=2160x1350 fps=49.5 p50_ms=19.13 p95_ms=29.59 p99_ms=32.50
+workflow=9 scope=0 nodes=30 links=29 groups=1
+ui=0.52/0.72 tessellate=0.64/1.16 raster=8.44/11.29 composite=0.00/0.00 present=4.05/5.42 copy_in_present=2.27/3.01 ms (p50/p95)
+probe: 506 frames in 7.01s size=2160x1350 fps=72.2 p50_ms=13.87 p95_ms=17.90 p99_ms=20.65
+workflow=9 scope=1 nodes=15 links=13 groups=1
+ui=0.47/0.74 tessellate=0.64/0.88 raster=14.24/19.07 composite=0.00/0.00 present=3.16/4.83 copy_in_present=1.61/2.77 ms (p50/p95)
+probe: 368 frames in 7.02s size=2160x1350 fps=52.5 p50_ms=18.94 p95_ms=24.84 p99_ms=26.43
+workflow=10 scope=root nodes=24 links=32 groups=3
+ui=0.96/1.55 tessellate=0.82/1.31 raster=13.96/19.28 composite=0.00/0.00 present=3.49/5.03 copy_in_present=1.97/2.87 ms (p50/p95)
+probe: 356 frames in 7.01s size=2160x1350 fps=50.8 p50_ms=19.62 p95_ms=25.83 p99_ms=27.35
+workflow=11 scope=root nodes=19 links=23 groups=3
+ui=3.76/6.02 tessellate=0.87/1.31 raster=16.31/21.03 composite=0.00/0.00 present=3.29/4.70 copy_in_present=1.86/2.76 ms (p50/p95)
+probe: 285 frames in 7.03s size=2160x1350 fps=40.6 p50_ms=24.63 p95_ms=31.63 p99_ms=40.81
+workflow=11 scope=0 nodes=5 links=6 groups=0
+ui=0.40/0.64 tessellate=0.44/0.72 raster=7.73/10.63 composite=0.00/0.00 present=3.19/4.76 copy_in_present=1.66/2.68 ms (p50/p95)
+probe: 581 frames in 7.00s size=2160x1350 fps=83.0 p50_ms=11.88 p95_ms=15.90 p99_ms=17.41
+workflow=11 scope=1 nodes=5 links=6 groups=0
+ui=0.53/0.67 tessellate=0.59/0.82 raster=11.72/13.43 composite=0.00/0.00 present=4.64/6.01 copy_in_present=2.58/3.46 ms (p50/p95)
+probe: 406 frames in 7.01s size=2160x1350 fps=57.9 p50_ms=17.80 p95_ms=20.86 p99_ms=21.63
+workflow=12 scope=root nodes=59 links=58 groups=8
+ui=0.58/0.82 tessellate=0.59/1.50 raster=11.45/16.56 composite=0.00/0.00 present=4.20/5.63 copy_in_present=2.30/3.13 ms (p50/p95)
+probe: 398 frames in 7.01s size=2160x1350 fps=56.8 p50_ms=17.00 p95_ms=23.84 p99_ms=26.20
+workflow=13 scope=root nodes=27 links=38 groups=3
+ui=0.66/0.98 tessellate=0.85/1.30 raster=11.41/18.57 composite=0.00/0.00 present=4.81/7.11 copy_in_present=2.19/3.85 ms (p50/p95)
+probe: 362 frames in 7.01s size=2160x1350 fps=51.7 p50_ms=19.01 p95_ms=26.42 p99_ms=30.81
+workflow=14 scope=root nodes=8 links=6 groups=0
+ui=1.26/2.15 tessellate=0.71/1.03 raster=16.02/20.14 composite=0.00/0.00 present=4.74/6.58 copy_in_present=2.61/3.67 ms (p50/p95)
+probe: 298 frames in 7.01s size=2160x1350 fps=42.5 p50_ms=23.25 p95_ms=28.52 p99_ms=32.39
+workflow=15 scope=root nodes=5 links=6 groups=1
+ui=1.05/2.67 tessellate=0.42/0.61 raster=18.35/21.63 composite=0.00/0.00 present=4.74/6.54 copy_in_present=2.44/3.68 ms (p50/p95)
+probe: 274 frames in 7.01s size=2160x1350 fps=39.1 p50_ms=25.29 p95_ms=29.74 p99_ms=36.29
+workflow=15 scope=0 nodes=11 links=27 groups=0
+ui=0.89/2.15 tessellate=1.06/1.54 raster=25.04/30.23 composite=0.00/0.00 present=4.55/6.45 copy_in_present=2.30/3.53 ms (p50/p95)
+probe: 216 frames in 7.00s size=2160x1350 fps=30.9 p50_ms=32.04 p95_ms=38.24 p99_ms=45.06
+workflow=15 scope=1 nodes=2 links=4 groups=0
+ui=0.39/0.84 tessellate=0.30/0.43 raster=9.16/11.64 composite=0.00/0.00 present=4.71/6.46 copy_in_present=2.58/3.65 ms (p50/p95)
+probe: 466 frames in 7.00s size=2160x1350 fps=66.6 p50_ms=14.95 p95_ms=18.72 p99_ms=20.59
+workflow=16 scope=root nodes=3 links=0 groups=0
+ui=0.34/0.52 tessellate=0.24/0.40 raster=7.39/9.64 composite=0.00/0.00 present=4.64/6.59 copy_in_present=2.41/3.72 ms (p50/p95)
+probe: 541 frames in 7.00s size=2160x1350 fps=77.3 p50_ms=12.82 p95_ms=16.48 p99_ms=18.45
+workflow=17 scope=root nodes=18 links=20 groups=4
+ui=3.59/5.67 tessellate=1.04/1.80 raster=19.21/24.96 composite=0.00/0.00 present=4.31/6.38 copy_in_present=2.25/3.61 ms (p50/p95)
+probe: 246 frames in 7.02s size=2160x1350 fps=35.1 p50_ms=28.10 p95_ms=36.08 p99_ms=39.24
+tour files=17 graphs=28
+samples=10795 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digests=unchanged

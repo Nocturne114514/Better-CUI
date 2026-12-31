@@ -1,0 +1,59 @@
+2026-12-30   Windows x64   编译、校验与执行错误定位
+  测试服务 .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+  ComfyUI v0.45.0，前端 1.58.5。仅提交合成图和会主动报错的声明节点。
+  Rust 与原版分别运行请求，独立检查应答。浏览器只访问 127.0.0.1:18189。
+
+原版对照
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/failures.py
+  先比较两侧的正确执行图，序列化后向浏览器请求注入无效宽度，与 Rust 错误图比较。
+  核对浏览器 app.lastNodeErrors 与真实响应中的 node_errors。
+  browser_validation status=200 node=2 input=width prompt=match errors=match outputs_ignored=2
+  browser_validation status=400 node=1 input=width prompt=match errors=match outputs_ignored=4
+
+最后一轮错误专项
+  cargo test --release --locked --features metrics failure_ -- --include-ignored --nocapture --test-threads=1
+  设置 BETTER_CUI_TEXT_WORKFLOWS 与 BETTER_CUI_TEST_SERVER。所有用户文件只读，不提交。
+  编译、缺少必填参数、后端部分和全部拒绝、执行异常、历史恢复编号冲突、
+  后台标签、迟到消息、控件标记、错误输入和双实例定位均在此轮复测。
+  failure_local files=17 full=12 located=4 no_output=1 submitted=0
+  failure_validation accepted=true queued=1 input=width valid_preview=true
+  failure_validation accepted=false queued=0 input=width valid_preview=false
+  failure_runtime node=41 history=match posted=1
+  failure_api_history_remaps_runtime_and_unknown ... ok
+  failure_exact=68 partial=51
+  test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 460 filtered out; finished in 2.26s
+
+历史编号映射和输出列表改动后的离线测试（菜单分行之前）
+  test result: ok. 420 passed; 0 failed; 52 ignored; 0 measured; 0 filtered out; finished in 23.14s
+
+原生窗口
+  cargo build --release --locked --features metrics
+  --failure-probe-hidden
+  内置双实例示例，向隐藏窗口注入鼠标输入，点击底栏、两个错误项并按 Esc 返回。
+  只采样前端进程。此项目标不包含操作系统桌面和后端显存。
+  failure_cycles=324 paths=10:7,11:8 input=image restored=1 submitted=0
+  probe: 10385 frames in 12.00s size=2160x1350 fps=865.4 p50_ms=0.83 p95_ms=3.02 p99_ms=4.26
+  samples=10385 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+原生光栅与计量校准
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  failure_exact=68 partial=51
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 441 filtered out; finished in 27.65s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归（随后添加了历史编号映射、受影响的输出列表和菜单分行，见上方最后一轮专项）
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -MMAudio -Impact -VideoSR -PaintBrowser
+  test result: ok. 464 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 234.84s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，17 份用户工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  failure-input.png SHA-256 d5d3e5891d02ccefbb99ab40a6dd5d791db1ac25ba0b1d6064a2680e7143578e
+  failure-partial.png SHA-256 30ef52fe7bff47cd30abab976256149e4bf12b8cafea2ef3c8323de84367d408
+  普通发行版 SHA-256 b7555c02d472226505a8f60a1cad91892ff305eff590d7c361b5cfaa8309ae30
+  清理前后主图截图 SHA-256 4abaeab01e556a1b1fc9c7817ccbd525afbc4e050b525a975dd048d41d72ddb9

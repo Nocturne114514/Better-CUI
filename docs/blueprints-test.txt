@@ -1,0 +1,56 @@
+Better-CUI 子工作流蓝图  Windows x64  2026-12-31
+scripts/compat/blueprints.py
+临时多用户服务 127.0.0.1:18199，ComfyUI v0.45.0，前端 1.58.5。Edge 无头，禁用 GPU、外站和提交。
+原版发布后由 Rust 读取、拖入并保存新名称。原版重新读取 Rust 文件并放置两次。
+另取七份结构异常的全局蓝图，比较原版放置后与 Rust 加载后的边。按定义、类型、坐标和端口核对两端，
+忽略重排的节点号和边号。四份原版提升控件的样本额外比较根节点 widgets_values 的全部位置值。
+original_publish ok
+blueprint_edges cases=7 links=368 endpoints=exact promoted_values=4
+blueprint_server global=116 original_drag=ok rust_publish=ok duplicate=blocked users=isolated submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.65s
+original_reopen {'title': '合成 A+#1', 'independent': True, 'pos': [400, 180], 'nodes': 2, 'links': 5, 'inputs': 3, 'outputs': 1}
+blueprint_roundtrip nodes=match links=match ports=match original=unchanged submitted=0
+
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --offline --release --locked --features metrics blueprint_ -- --nocapture --test-threads=1
+running 7 tests
+test app::picker::blueprints::tests::blueprint_detach_and_wire ... ok
+test app::picker::blueprints::tests::blueprint_installed_documents ... legacy_blueprint Some("Pose to Video (LTX 2.0).json") 共享代理控件的默认值不一致
+legacy_blueprint Some("Text to Audio (ACE-Step 1.5).json") 暂不支持代理 PrimitiveNode
+blueprint_installed files=116 nested=13 definitions=131 links=3947 warnings=2 failed=0 submitted=0
+ok
+test app::picker::blueprints::tests::blueprint_local_graphs ... blueprint_local files=17 graphs=28 old_links=541 undo=match redo=match submitted=0
+ok
+test app::picker::blueprints::tests::blueprint_mixed_proxy_order ... ok
+test app::picker::blueprints::tests::blueprint_offline_picker ... ok
+test app::picker::blueprints::tests::blueprint_server ... ignored, 由 scripts/compat/blueprints.py 创建临时多用户环境
+test native::checks::blueprint_frames ... library_cycles=2 click=match drag=match cancel=match undo=match redo=match stars=match submitted=0
+library_cycles=2 click=match drag=match cancel=match undo=match redo=match stars=match submitted=0
+blueprint_exact=68 partial=48
+ok
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 781 filtered out; finished in 1.02s
+同一 release + metrics 测试程序 --test-threads=1
+test result: ok. 684 passed; 0 failed; 104 ignored; 0 measured; 0 filtered out; finished in 40.72s
+全局蓝图测试逐份放置并撤销重做，核对子图内部链接和原图。两份有边界类型警告，两份保留旧代理表，重叠一份。
+17 份本机工作流只做内存编辑和审计。新旧离线审计输出逐字节一致，未提交执行。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+examples PASS files=79 graphs=90 nodes=465 links=412
+release_sha256=9A2AA6B85C7F313EE6EDFA9FF84DD524B12DB58EA343187FD3DC3E08417527AB
+metrics_sha256=C3451EFF52969FEF1E43CF47A6366BCBDEF2E20483A9F6B023B924DC2B2FD9F9
+offline_panel_release_metrics=match sha256=84562FA37D3C17B510EDE6D18AC280BE03368CD7D6D0239F026975D224AE12BC
+
+诊断版 --node-library-probe target/filmqa-info.json --blueprints，1,176 类离线目录。
+隐藏窗口用项目示例回放放置、取消、撤销、重做和收藏。只测前端进程，未计桌面合成器、浏览器、后端和模型。
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+library_cycles=386 click=match drag=match cancel=match undo=match redo=match stars=match submitted=0
+retained=5020 partial=3860 rows_drawn=5694961 total_rows=16681950
+window_max_ms=3.38 over_16_67_ms=0 raster_max_ms=2.89 acquire_max_ms=0.07 submit_max_ms=1.24
+probe: 12357 frames in 12.00s size=2160x1350 fps=1029.7 p50_ms=0.99 p95_ms=1.68 p99_ms=1.89
+samples=12357 peak_local_bytes=0 peak_nonlocal_bytes=0

@@ -1,0 +1,59 @@
+Better-CUI / Windows x64 / isolated ComfyUI v0.45.0 CPU / synthetic local gallery
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=87862079685f035fbe7bf95ae5ad5c7cf70d5986c9476f89b91acd93113c5c2b
+metrics sha256=bc2d9906f1be5503c334b68fe64d0cd65f569e7466f1b31277dd18e51ac9e9ab
+gradient offline PNG, release and metrics sha256=22604bddab1c681b35e587e692d892750f09e1adb4c9ff9f7c45a4f7a597b51c
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 652 passed; 0 failed; 102 ignored; 0 measured; 0 filtered out; finished in 30.29s
+PASS files=79 graphs=90 nodes=465 links=412
+local read-only workflow audit bytewise equal to previous release
+PASS files=17 graphs=28 nodes=495 links=541
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+
+cargo test --release --offline --locked --features metrics -- gallery_branch gallery_run --include-ignored --nocapture --test-threads=1
+gallery_branch_local files=17 root_outputs=39 direct=28 awaiting_page=5 compiled_with_sample=5 affected_files=1 submitted=0
+gallery_branch_queue cold=offered targets=2 api=1,2 histories=2 extra_outputs=0 rgb=match next=44 unrelated_seed=42 submitted=2
+gallery_branch scope=match shared=one unrelated=skipped order=stable bulk=excluded cancel=clean stale=closed wired=blocked offline=blocked submitted=0
+gallery_run_guards cancel=ok disabled=ok stale=ok offline=ok submitted=0
+gallery_run_multiple confirmed=1 insufficient=blocked cancel=ok submitted=0
+gallery_run_batch cold=offered paused=ok front=true submitted=2 seed=42,43 next=44 selected=102,101 rgb=match prompts=match original=seed_only histories=2
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 748 filtered out; finished in 2.09s
+
+examples/board-branches.json / scripts/compat/board-branch-catalog.json
+--only-output 5 export=OK api=4,5 submitted=0
+--only-output 2 export=blocked output_file=absent submitted=0
+--check-branches screenshot sha256=a914e6701ec24f6bb5bc54401437687cb273c9a06c9ce6a7d84a0acece1e28ea
+--board-branch-probe screenshot sha256=29a2f8b627f33f710a7daa27508fb32dedcf0997d643fb506059fe3644c75ec8
+
+dialog hidden / front-end process only / DXGI
+branch_check_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+branch_check outputs=4 compilable=1 selected=0 frames=7211
+retained=0 partial=0 rows_drawn=9734850 total_rows=9734850
+window_max_ms=5.63 over_16_67_ms=0 raster_max_ms=2.87 acquire_max_ms=0.07 submit_max_ms=1.05
+slowest_1pct_mean_ms n=73 gap=2.535 ui=0.594 multiline=0.000 tessellate=0.245 raster=1.491 acquire=0.000 present=0.142 submit=0.130 query=0.009 outside=0.063
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.20/0.28 tessellate=0.13/0.29 raster=1.25/1.44 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.04 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 7211 frames in 12.00s size=2160x1350 fps=600.9 p50_ms=1.64 p95_ms=1.94 p99_ms=2.23
+samples=7211 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+picker hidden / front-end process only / DXGI
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+board_search visible_pair_frames=4200
+retained=0 partial=0 rows_drawn=5671350 total_rows=5671350
+window_max_ms=8.66 over_16_67_ms=0 raster_max_ms=4.65 acquire_max_ms=0.08 submit_max_ms=1.29
+slowest_1pct_mean_ms n=42 gap=4.076 ui=0.947 multiline=0.000 tessellate=0.175 raster=2.639 acquire=0.000 present=0.221 submit=0.207 query=0.012 outside=0.093
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.34/0.46 tessellate=0.14/0.17 raster=2.27/2.58 composite=0.00/0.00 present=0.03/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 4201 frames in 12.00s size=2160x1350 fps=350.1 p50_ms=2.81 p95_ms=3.26 p99_ms=3.61
+samples=4201 peak_local_bytes=0 peak_nonlocal_bytes=0

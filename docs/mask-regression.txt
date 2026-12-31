@@ -1,0 +1,15 @@
+PASS files=17 graphs=28 nodes=495 links=541
+     Running `target\release\Better-CUI.exe --probe --smoke --server http://127.0.0.1:18189`
+probe: 188 frames in 12.04s size=2160x1350 fps=15.6 p50_ms=45.23 p95_ms=129.47 p99_ms=175.73
+samples=188 peak_local_bytes=0 peak_nonlocal_bytes=0
+     Running `target\release\Better-CUI.exe --mask-demo --probe`
+mask_segments=381 width=1120 height=700
+probe: 381 frames in 12.01s size=2160x1350 fps=31.7 p50_ms=30.49 p95_ms=38.96 p99_ms=44.97
+samples=381 peak_local_bytes=0 peak_nonlocal_bytes=0
+     Running `target\release\Better-CUI.exe --batch-smoke --viewer --probe --server http://127.0.0.1:18189`
+probe: 374 frames in 12.09s size=2160x1350 fps=30.9 p50_ms=29.90 p95_ms=42.94 p99_ms=112.04
+samples=374 peak_local_bytes=0 peak_nonlocal_bytes=0
+     Running `target\release\Better-CUI.exe --queue-probe --server http://127.0.0.1:18189`
+queue_completed=3 latest_images=4 history_thumbnails=8
+probe: 327 frames in 12.00s size=2160x1350 fps=27.2 p50_ms=33.95 p95_ms=43.62 p99_ms=112.95
+samples=327 peak_local_bytes=0 peak_nonlocal_bytes=0

@@ -1,0 +1,17 @@
+[
+{"type":"ImageInvert","title":null,"display":"反转图像","width":230,"collapsed":108,"input":[0,-15],"output":[108,-15]},
+{"type":"ImageInvert","title":"A","display":"A","width":290,"collapsed":68.279296875,"input":[0,-15],"output":[68.279296875,-15]},
+{"type":"ImageInvert","title":"AVATAR","display":"AVATAR","width":255,"collapsed":104.90625,"input":[0,-15],"output":[104.90625,-15]},
+{"type":"ImageInvert","title":"Hello World","display":"Hello World","width":320,"collapsed":125.666015625,"input":[0,-15],"output":[125.666015625,-15]},
+{"type":"ImageInvert","title":"背景色","display":"背景色","width":230,"collapsed":96,"input":[0,-15],"output":[96,-15]},
+{"type":"ImageInvert","title":"预览 - XL","display":"预览 - XL","width":345,"collapsed":111.240234375,"input":[0,-15],"output":[111.240234375,-15]},
+{"type":"ImageInvert","title":"KSampler（高级）","display":"KSampler（高级）","width":340,"collapsed":162.662109375,"input":[0,-15],"output":[162.662109375,-15]},
+{"type":"ImageInvert","title":"① VAE · ② CLIP × 1.5","display":"① VAE · ② CLIP × 1.5","width":360,"collapsed":180.322265625,"input":[0,-15],"output":[180.322265625,-15]},
+{"type":"ImageInvert","title":"中英文混排 “Café”","display":"中英文混排 “Café”","width":400,"collapsed":160.2421875,"input":[0,-15],"output":[160.2421875,-15]},
+{"type":"ImageInvert","title":" ","display":" ","width":270,"collapsed":63.375,"input":[0,-15],"output":[63.375,-15]},
+{"type":"ImageInvert","title":"A very long title for a collapsed node","display":"A very long title for a collapsed node","width":440,"collapsed":267.8671875,"input":[0,-15],"output":[267.8671875,-15]},
+{"type":"ImageInvert","title":"A very long title for a collapsed node","display":"A very long title for a collapsed node","width":142,"collapsed":142,"input":[0,-15],"output":[142,-15]},
+{"type":"ImageInvert","title":"office → MASK","display":"office → MASK","width":200,"collapsed":145.998046875,"input":[0,-15],"output":[145.998046875,-15]},
+{"type":"ImageInvert","title":"✨ Layer 1","display":"✨ Layer 1","width":210,"collapsed":119.478515625,"input":[0,-15],"output":[119.478515625,-15]},
+{"type":"ImageInvert","title":"a\tb","display":"a\tb","width":260,"collapsed":77.4609375,"input":[0,-15],"output":[77.4609375,-15]}
+]

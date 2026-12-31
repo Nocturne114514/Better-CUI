@@ -1,0 +1,67 @@
+Better-CUI / Windows x64 / ComfyUI frontend 1.58.5
+cargo.build-dir=G:/Cache/Better-CUI/cargo
+release SHA256=856df93c0f856acc129dfce1d696f4dee428fb8d729ab3b9f1a8b8303c34a2fd
+meter SHA256=9c90530ed81fc77dc32656ad2bcaaf139f48311d383b90ef99ea4dc5f5ceb7a6
+release and meter PNG SHA256=ab020a74b4d36eb9e57dd9e15d2bcd99e328262f2fcda2dbea243a61ec2017b5
+
+running 1 test
+test app::sections::favorites::tests::favorite_browser_bridge ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 709 filtered out; finished in 0.02s
+
+Edge → Rust → Edge favorites=4 order=match api_graphs=2 api_nodes=8 root_height=320 inner_height=384 submitted=0
+original_search_widgets cases=17 fields=6 ordered=match
+original_group_search cases=8 groups=3 ordered=match
+test app::sections::favorites::tests::favorite_drag_locate_remove ... ok
+test app::sections::favorites::tests::favorite_edit_same_id_in_two_scopes ... ok
+test app::sections::favorites::tests::favorite_escaped_and_legacy_ids ... ok
+test app::sections::favorites::tests::favorite_invalid_container_is_read_only ... ok
+test app::sections::favorites::tests::favorite_local_scopes ... favorite_audit files=17 graphs=28 added=28 nested=11 undo=match untouched=true submitted=0
+test app::sections::favorites::tests::favorite_star_on_selected_and_all ... ok
+test app::sections::tests::section_local_all_graphs ... group_audit files=17 graphs=28 nodes=495 slots=1156 queries_per_graph=3 matching_groups=243 unchanged=true submitted=0
+test app::sections::tests::section_stable_viewport_at_multiple_dpi ... parameter_viewport dpi=4 scenes=3 frames=168 stable=true
+camera_frame_matrix cases=9 frames=90 undo=0
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 691 filtered out; finished in 1.96s
+test result: ok. 618 passed; 0 failed; 92 ignored; 0 measured; 0 filtered out; finished in 45.77s
+clippy release all-targets all-features -D warnings:     Finished `release` profile [optimized] target(s) in 1m 11s
+cargo fmt --all -- --check OK
+offline catalog=1176 audit unchanged before/after, original workflow hashes unchanged
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+compiled=12/17
+PASS files=17 graphs=28 nodes=495 links=541
+
+all
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4863 unchanged=true submitted=0
+favorite_parameters=4
+window_max_ms=11.27 over_16_67_ms=0 raster_max_ms=6.91 acquire_max_ms=0.10 submit_max_ms=1.23
+probe: 4863 frames in 12.00s size=2160x1350 fps=405.2 p50_ms=2.40 p95_ms=3.08 p99_ms=4.61
+samples=4863 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+height
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=6097 unchanged=true submitted=0
+favorite_parameters=2
+filtered_parameters=2
+window_max_ms=10.29 over_16_67_ms=0 raster_max_ms=5.83 acquire_max_ms=0.09 submit_max_ms=1.24
+probe: 6097 frames in 12.00s size=2160x1350 fps=508.1 p50_ms=1.90 p95_ms=2.81 p99_ms=4.41
+samples=6097 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+star
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=6171 unchanged=true submitted=0
+window_max_ms=9.20 over_16_67_ms=0 raster_max_ms=5.14 acquire_max_ms=0.13 submit_max_ms=1.62
+probe: 6171 frames in 12.00s size=2160x1350 fps=514.2 p50_ms=1.87 p95_ms=2.77 p99_ms=3.96
+samples=6171 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+windows=3 samples=17131 peak_local_bytes=0 peak_nonlocal_bytes=0 over_16_67_ms=0 submitted=0

@@ -1,0 +1,446 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "EmptyImage",
+      "pos": [
+        0,
+        60
+      ],
+      "size": [
+        235,
+        155
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "纯色底图",
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        512,
+        320,
+        1,
+        1443340
+      ],
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "3a605bb6-6adb-4eca-bd06-f4a5ca4dc90e",
+      "pos": [
+        342,
+        65
+      ],
+      "size": [
+        285,
+        152
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "测试子图",
+      "properties": {
+        "Node name for S&R": "3a605bb6-6adb-4eca-bd06-f4a5ca4dc90e"
+      },
+      "widgets_values": [
+        384
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PreviewImage",
+      "pos": [
+        727,
+        65
+      ],
+      "size": [
+        290,
+        270
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "预览",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": 4,
+      "type": "RandomNoise",
+      "pos": [
+        0,
+        330
+      ],
+      "size": [
+        235,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "title": "种子",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        314159,
+        "increment"
+      ],
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "noise_seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [],
+          "slot_index": 0
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        65,
+        140
+      ]
+    }
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "3a605bb6-6adb-4eca-bd06-f4a5ca4dc90e",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "state": {
+          "lastNodeId": 6,
+          "lastLinkId": 6,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        },
+        "name": "测试子图",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -256,
+            110,
+            120,
+            80
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            690,
+            110,
+            120,
+            60
+          ]
+        },
+        "inputs": [
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d83",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              3
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d85",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              5
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d86",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              6
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 5,
+            "type": "ImageInvert",
+            "pos": [
+              0,
+              110
+            ],
+            "size": [
+              240,
+              95
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 4,
+            "title": "反相 · 旁路",
+            "properties": {
+              "Node name for S&R": "ImageInvert"
+            },
+            "widgets_values": [],
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  4
+                ],
+                "slot_index": 0
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "type": "ImageScale",
+            "pos": [
+              336,
+              100
+            ],
+            "size": [
+              240,
+              196
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "title": "缩放",
+            "properties": {
+              "Node name for S&R": "ImageScale"
+            },
+            "widgets_values": [
+              "bilinear",
+              128,
+              256,
+              "disabled"
+            ],
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 4
+              },
+              {
+                "name": "upscale_method",
+                "type": "COMBO",
+                "link": null,
+                "widget": {
+                  "name": "upscale_method"
+                }
+              },
+              {
+                "name": "width",
+                "type": "INT",
+                "link": 5,
+                "widget": {
+                  "name": "width"
+                }
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "height"
+                }
+              },
+              {
+                "name": "crop",
+                "type": "COMBO",
+                "link": null,
+                "widget": {
+                  "name": "crop"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  6
+                ],
+                "slot_index": 0
+              }
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 5,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 6,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  }
+}

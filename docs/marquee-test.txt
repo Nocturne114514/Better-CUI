@@ -1,0 +1,51 @@
+2026-12-30 · Windows x64 · 隔离 ComfyUI 0.45.0 · 原版前端包 1.58.5
+普通发行版 SHA-256    EAEF2E476FC2BF86677E9108AC16A96FE6E072CB4E055C37202E3CA065BC0F49
+docs/marquee.png    DF13A3EA29A992BB182FEE2DFBE2B61AC1D50575F377AF0555540B2BA0A7D4CE
+
+一、独立原版基准
+用隔离 Python 运行 scripts/compat/marquee.py，不传 --capture。
+原版 Edge 对四种合成场景、四种显示状态和 14 个矩形调用 _handleMultiSelect，
+从原版 linkSelection 读取连线编号，并与 scripts/compat/marquee.json 逐项对照。
+原版是直接调用框选终点，未验证操作系统到浏览器的输入映射。另对共享路径
+执行原版 HideSelectedLinks 和 DeleteSelectedLinks，核对保留编号和标签。
+浏览器仅允许本地服务，禁止排队。
+marquee_commands actions= 4
+marquee_browser {'gradient': (56, 24), 'shared': (56, 24), 'stacked-reroutes': (56, 21), 'link-badges': (56, 6)}
+
+二、Rust 输入与编辑
+cargo test --release --locked --features metrics -- marquee link_badges wire_modes --test-threads=1 --nocapture
+Rust 测试以按下、拖动、松开三帧输入，核对原版每组编号。选择本身不写入文档。
+实际点击工具条，分别验证两支可见与一支隐藏的情况；另测 Esc、Delete、历史恢复、
+错误标签、目标端点已变化，以及普通输出索引中已有多余引用时保留其他分支。
+test app::link_tests::marquee_browser_events ... marquee_browser cases=224 positive=75 edits=0
+samples=8 peak_local_bytes=0 peak_nonlocal_bytes=0
+marquee_cpu samples=8 stale=reject invalid=reject undo=match
+test app::link_tests::marquee_toolbar_shared_and_hidden ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 565 filtered out; finished in 1.41s
+
+三、本机工作流内存副本
+BETTER_CUI_TEXT_WORKFLOWS 指向本机工作流目录。各画布查找远离节点和分线点的
+候选线段，以其为中心回放 24×24 的选框。只统计实际得到有效选择的画布。
+核对隐藏只改变显示字段、断开保留其余边及顺序、隐藏操作的一次撤销可恢复文档。
+已有反向索引问题仅在校验副本修正，比较先断线后校验与先校验后断线的结果。
+未选中或找不到空白区域的画布不计作批量编辑通过。
+test app::link_tests::marquee_local_edit_copies ... marquee_local files=17 scopes=28 selected_scopes=24 sub_selected=10 edges=27 existing_index_issues=2 submitted=0 written=0
+
+四、原生隐藏窗口
+cargo run --release --locked --features metrics -- --marquee-probe-hidden
+每轮 32 帧，程序内合成 Ctrl 框选共享段，检查正好选中 2 和 6，交替分发隐藏
+和断开动作，再通过键盘撤销、重做和撤销。可见工具条点击另由二中的事件测试覆盖。
+marquee_cycles=314 hide=157 detach=157 undo=match redo=match submitted=0
+window_max_ms=14.19 over_16_67_ms=0 raster_max_ms=3.93 acquire_max_ms=0.10 submit_max_ms=13.68
+probe: 10061 frames in 12.00s size=2160x1350 fps=838.2 p50_ms=0.73 p95_ms=3.20 p99_ms=3.74
+samples=10061 peak_local_bytes=0 peak_nonlocal_bytes=0
+另有 8 次离屏截图采样，两部分合计 10,069 次。只计前端进程在各适配器节点 0
+的本地、非本地显存，不包括桌面合成器或模型进程。帧间隔是隐藏窗口提交间隔。
+
+五、代码检查和回归
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+单线程 release + metrics，按需测试另跑后端目录快照。
+test result: ok. 507 passed; 0 failed; 73 ignored; 0 measured; 0 filtered out; finished in 53.75s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 579 filtered out; finished in 0.34s

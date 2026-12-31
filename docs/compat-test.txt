@@ -1,0 +1,96 @@
+Windows x64 · Rust release · ComfyUI 0.45.0 · frontend 1.58.5 · PyTorch CPU
+scripts/verify.ps1 -TestServer http://127.0.0.1:18189 -Compat -WorkflowDir <local>
+省略用户路径与未安装的类型清单。
+
+running 45 tests
+test app::tests::acknowledged_seed_and_edit_during_submission ... ok
+test app::tests::appended_defaults_are_visible_without_editing ... ok
+test app::tests::asynchronous_run_and_preview ... ok
+test app::tests::audio_waveform_and_export ... ok
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test app::tests::cancel_second_keeps_first_output ... ok
+test app::tests::compat_canvas_lora_and_fifth_prompt ... ok
+test app::tests::compat_upstream_fixture ... ordered_prompts=10
+subgraph_image=384x256 seed=314160
+text_to_list=3 switch_input=2
+active=true strength=0.75 model_output=1.7500 trigger=(calibration:1.25)
+active=false strength=0.75 model_output=1.0000 trigger=(calibration:1.25)
+active=true strength=-0.5 model_output=0.5000 trigger=(calibration:1.25)
+ok
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::group_drag_undo_keeps_other_nodes_in_place ... ok
+test app::tests::mask_editor_server_pixel_roundtrip ... node=2 max_channel_error=0
+node=4 max_channel_error=1
+ok
+test app::tests::mask_input_is_modal_and_respects_image_coordinates ... ok
+test app::tests::native_audio_seek_without_device ... ok
+test app::tests::pointer_rewire_and_open_widget ... ok
+test app::tests::pointer_select_drag_undo_and_redo ... ok
+test app::tests::save_video_dynamic_format ... ok
+test app::tests::stale_packets_cannot_repopulate_a_different_document ... ok
+test app::tests::submission_failure_does_not_hide_the_running_job ... ok
+test app::tests::text_output_does_not_modify_document ... ok
+test app::tests::video_seek_upload_and_history ... ok
+test blit::tests::alpha_is_applied_once ... ok
+test blit::tests::clip_pan_and_dpi ... ok
+test canvas::tests::cursor_anchor ... ok
+test clipboard::tests::clone_only_internal_wires ... ok
+test extensions::tests::legacy_and_current_layouts ... ok
+test extensions::tests::lora_text_roundtrip_and_invalid_drafts ... ok
+test extensions::tests::only_literal_arrays_are_wrapped ... ok
+test gallery::tests::original_bytes_survive_and_cache_is_released ... ok
+test gallery::tests::replacement_during_detail_decode ... ok
+test graph::tests::replace_and_delete_links ... ok
+test graph::tests::round_trip ... ok
+test jobs::tests::legacy_list_is_read_only_and_newest_first ... ok
+test jobs::tests::task_paths_are_single_segments ... ok
+test mask::tests::alpha_roundtrip_preserves_hidden_rgb_and_nonmultiple_edges ... ok
+test mask::tests::annotated_paths_use_the_backend_view_endpoint ... ok
+test mask::tests::fill_respects_barriers_and_uses_rgb_under_alpha ... ok
+test mask::tests::soft_stroke_is_continuous_and_independent_of_sampling_rate ... ok
+test mask::ui::tests::demo_selects_visible_sun_without_foreground ... ok
+test probe::tests::stress_links_stay_in_sync ... ok
+test prompt::tests::compressed_instance_uses_boundary_name_and_updates_named_values ... ok
+test prompt::tests::named_link_and_ambiguity ... ok
+test prompt::tests::nested_bypass ... ok
+test prompt::tests::seed_control_is_not_an_input ... ok
+test prompt::tests::seed_policy_wraps_and_respects_links ... ok
+test upload::tests::local_upload ... ok
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.98s
+compiled=6 · no submission
+compiled=1/17 missing=64
+PASS files=17 graphs=28 nodes=495 links=541
+
+scripts/compat/compare.py
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+
+脱敏工作流副本，无提交
+anon nodes=18 source=match browser_resaved=match
+
+examples/prompts.json --probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 528 frames in 12.01s size=2160x1350 fps=44.0 p50_ms=21.84 p95_ms=27.00 p99_ms=30.94
+samples=528 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+scripts/compat/adapters.json --probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 632 frames in 12.00s size=2160x1350 fps=52.7 p50_ms=18.60 p95_ms=21.27 p99_ms=23.30
+samples=632 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+examples/subgraph.json --probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 667 frames in 12.02s size=2160x1350 fps=55.5 p50_ms=17.59 p95_ms=20.47 p99_ms=23.68
+samples=667 peak_local_bytes=0 peak_nonlocal_bytes=0

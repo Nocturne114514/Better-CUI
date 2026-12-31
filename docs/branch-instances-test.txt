@@ -1,0 +1,158 @@
+Windows x64 / CPU frontend / 2026-12-31
+Release SHA-256     ECF9450CF1891EBDD7A79505C631D28A5DE791B9067B33EABE6F8985ADFB6A5F
+Metrics SHA-256     2174F40116D76F31949E4452E36DC1645A1652B1A461275E655E5686A15430C4
+Screenshot SHA-256  2EB8F81327195E167EFE2796742C5F8EBBFF1087C371E4C6214CED9BF517D299
+release_imports=23 direct_dxgi_d3d_mfplat_opengl_vulkan=none
+cargo fmt --check
+cargo clippy --release --offline --locked --all-features --all-targets -- -D warnings
+    Finished `release` profile [optimized] target(s) in 16.79s
+
+Release with metrics, default tests, single thread
+test result: ok. 592 passed; 0 failed; 86 ignored; 0 measured; 0 filtered out; finished in 56.45s
+
+Selected tests with isolated CPU server on 127.0.0.1:18189, synthetic workflows only for queue tests
+
+running 13 tests
+test app::branch_check::tests::partial_check_click_error_in_second_instance ... ok
+test app::branch_check::tests::partial_check_disabled_parent_ambiguous_id_and_cycle ... ok
+test app::branch_check::tests::partial_check_nested_instance_paths_and_scope ... ok
+test app::branch_check::tests::partial_check_offline_never_submits_or_reuses_a_stale_catalog ... ok
+test app::branch_check::tests::partial_check_respects_instance_mode_and_invalidates_on_edit ... ok
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+ok
+test app::output_tests::partial_check_offline_clicks ... ok
+test app::partial_tests::partial_check_cross_instance_queue ... branch_cross_instance targets=10:6,11:9 upstream=5,1 other_paths=pruned previews=2 history=complete
+ok
+test app::partial_tests::partial_checked_queue ... branch_check_queue targets=["6"] outputs=match
+branch_check_queue targets=["6", "9"] outputs=match
+ok
+test app::partial_tests::partial_local_audit ... branch_nested files=17 with_nested=1 nested_compilable=2 submitted=0
+branch_groups files=17 compiled=13 multiple=7 partial_multiple=1 submitted=0
+partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+ok
+test canvas::tests::show_font_tracks_physical_pixels ... ok
+test canvas::tests::show_idle_preview_atlas ... idle_preview (updates,pixels,largest) before=(600, 13224846, 4194304) after=(40, 687594, 262144)
+ok
+test canvas::tests::show_zoom_reduces_atlas_updates ... show_zoom atlas_updates=240=>24 pixels=214647=>67329
+ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 665 filtered out; finished in 2.95s
+
+One Windows proactor connection-close callback reported WinError 10054. Queue was empty before shutdown.
+Isolated backend session: received=24 completed=24
+
+Original frontend and Rust release, same output IDs, original full graph vs. pruned Rust API graph
+partial_browser targets=6 nodes=7 source=match resaved=match rgb_pixels=393216 changed=0
+partial_browser targets=9 nodes=7 source=match resaved=match rgb_pixels=393216 changed=0
+partial_browser targets=6,9 nodes=9 source=match resaved=match rgb_pixels=786432 changed=0
+partial_browser targets=10:6,11:9 nodes=9 source=match resaved=match rgb_pixels=786432 changed=0
+partial_browser targets=10:9,11:6 nodes=9 source=match resaved=match rgb_pixels=786432 changed=0
+partial_browser targets=10:6,10:9,11:6,11:9 nodes=13 source=match resaved=match rgb_pixels=1572864 changed=0
+
+Hidden native window, examples/instances.json, offline six-node catalog without ImageFlip, isolated run
+branch_check_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+branch_check outputs=4 compilable=2 selected=0 frames=4919
+retained=0 partial=0 rows_drawn=6640650 total_rows=6640650
+window_max_ms=9.76 over_16_67_ms=0 raster_max_ms=7.42 acquire_max_ms=0.10 submit_max_ms=1.20
+slowest_1pct_mean_ms n=50 gap=5.020 ui=0.846 multiline=0.000 tessellate=0.850 raster=3.240 acquire=0.000 present=0.072 submit=0.040 query=0.021 outside=0.012
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.32/0.47 tessellate=0.22/0.50 raster=1.71/2.44 composite=0.00/0.00 present=0.03/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.05 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 4919 frames in 12.00s size=2160x1350 fps=409.8 p50_ms=2.31 p95_ms=3.26 p99_ms=3.99
+samples=4919 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Baseline before adjusting idle preview text, hidden native window with two nested outputs and one root output
+Baseline metrics SHA-256 AD93D326210A79A9A64E3B991F3561C9985A5E5F35A9D3193A4B5E36B7BC81D7
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+timeline_audit invalid=1 distinct_drafts=1
+PASS files=17 graphs=28 nodes=495 links=541
+branch_check outputs=3 compilable=3 selected=0 frames=3022
+window_max_ms=182.16 over_16_67_ms=5 raster_max_ms=45.68 acquire_max_ms=0.08 submit_max_ms=1.41
+probe: 3022 frames in 12.00s size=2160x1350 fps=251.8 p50_ms=3.79 p95_ms=5.17 p99_ms=5.74
+samples=3022 peak_local_bytes=0 peak_nonlocal_bytes=0
+workflow_hashes_unchanged=17 submitted=0
+Same local workstation, two more runs, no simultaneous builds or regression tests
+branch_check outputs=3 compilable=3 selected=0 frames=3322
+window_max_ms=109.56 over_16_67_ms=6 raster_max_ms=34.88 acquire_max_ms=0.18 submit_max_ms=6.67
+slowest_1pct_mean_ms n=34 gap=14.159 ui=5.276 multiline=0.000 tessellate=0.667 raster=6.708 acquire=0.000 present=1.479 submit=0.225 query=1.251 outside=0.028
+ui=0.66/0.96 tessellate=0.20/0.26 raster=2.47/3.32 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3322 frames in 12.00s size=2160x1350 fps=276.8 p50_ms=3.41 p95_ms=4.54 p99_ms=6.77
+samples=3322 peak_local_bytes=0 peak_nonlocal_bytes=0
+branch_check outputs=3 compilable=3 selected=0 frames=3478
+window_max_ms=108.79 over_16_67_ms=6 raster_max_ms=34.03 acquire_max_ms=0.08 submit_max_ms=1.59
+slowest_1pct_mean_ms n=35 gap=14.091 ui=5.166 multiline=0.000 tessellate=0.788 raster=6.992 acquire=0.000 present=1.129 submit=0.032 query=1.093 outside=0.016
+ui=0.64/0.94 tessellate=0.20/0.26 raster=2.26/3.36 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3478 frames in 12.00s size=2160x1350 fps=289.8 p50_ms=3.20 p95_ms=4.61 p99_ms=7.28
+samples=3478 peak_local_bytes=0 peak_nonlocal_bytes=0
+workflow_hashes_unchanged=17 submitted=0
+Baseline with per-frame stage timing SHA-256 D57E222825F1BB49B728E494885AFBD7387505C8A0CD85ECC4C8A971FA34697F
+branch_check outputs=3 compilable=3 selected=0 frames=4897
+window_max_ms=48.88 over_16_67_ms=4 raster_max_ms=23.66 acquire_max_ms=0.06 submit_max_ms=1.19
+slowest_1pct_mean_ms n=49 gap=7.008 ui=2.896 multiline=0.000 tessellate=0.221 raster=3.782 acquire=0.000 present=0.087 submit=0.073 query=0.011 outside=0.022
+slow_frame index=4107 elapsed_ms=10017.20 gap_ms=48.876 ui=24.906 tessellate=0.203 raster=23.658 acquire=0.000 present=0.100 submit=0.086 query=0.012 outside=0.009
+slow_frame index=1548 elapsed_ms=3675.57 gap_ms=43.514 ui=22.546 tessellate=0.183 raster=20.743 acquire=0.000 present=0.037 submit=0.022 query=0.013 outside=0.005
+slow_frame index=3406 elapsed_ms=8143.55 gap_ms=25.655 ui=12.585 tessellate=0.201 raster=12.832 acquire=0.000 present=0.032 submit=0.019 query=0.011 outside=0.005
+ui=0.48/0.62 tessellate=0.16/0.20 raster=1.68/1.99 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4897 frames in 12.00s size=2160x1350 fps=408.1 p50_ms=2.38 p95_ms=2.83 p99_ms=3.22
+samples=4897 peak_local_bytes=0 peak_nonlocal_bytes=0
+branch_check outputs=3 compilable=3 selected=0 frames=4682
+window_max_ms=107.32 over_16_67_ms=4 raster_max_ms=26.12 acquire_max_ms=0.07 submit_max_ms=1.25
+slowest_1pct_mean_ms n=47 gap=8.774 ui=3.151 multiline=0.000 tessellate=0.236 raster=4.082 acquire=0.000 present=1.269 submit=0.073 query=1.193 outside=0.037
+slow_frame index=1614 elapsed_ms=4315.46 gap_ms=107.321 ui=25.316 tessellate=0.226 raster=26.119 acquire=0.000 present=55.581 submit=0.019 query=55.559 outside=0.079
+slow_frame index=4067 elapsed_ms=10538.32 gap_ms=48.619 ui=25.863 tessellate=0.205 raster=22.501 acquire=0.000 present=0.040 submit=0.024 query=0.013 outside=0.010
+slow_frame index=647 elapsed_ms=1703.93 gap_ms=27.209 ui=13.377 tessellate=0.197 raster=13.588 acquire=0.000 present=0.038 submit=0.022 query=0.013 outside=0.009
+ui=0.51/0.65 tessellate=0.17/0.20 raster=1.74/2.12 composite=0.00/0.00 present=0.03/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4682 frames in 12.00s size=2160x1350 fps=390.1 p50_ms=2.48 p95_ms=3.00 p99_ms=3.44
+samples=4682 peak_local_bytes=0 peak_nonlocal_bytes=0
+workflow_hashes_unchanged=17 submitted=0
+Paired runs. diagnose=baseline with frame timings, snapped=quarter physical pixel font sizes. Same local workflow.
+case=snapped
+branch_check outputs=3 compilable=3 selected=0 frames=3788
+window_max_ms=13.18 over_16_67_ms=0 raster_max_ms=8.23 acquire_max_ms=0.07 submit_max_ms=1.78
+slowest_1pct_mean_ms n=38 gap=7.498 ui=1.110 multiline=0.000 tessellate=0.461 raster=5.859 acquire=0.000 present=0.061 submit=0.044 query=0.014 outside=0.008
+ui=0.31/0.57 tessellate=0.19/0.31 raster=2.33/3.72 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3788 frames in 12.00s size=2160x1350 fps=315.6 p50_ms=2.94 p95_ms=4.57 p99_ms=6.36
+samples=3788 peak_local_bytes=0 peak_nonlocal_bytes=0
+case=diagnose
+branch_check outputs=3 compilable=3 selected=0 frames=3711
+window_max_ms=108.99 over_16_67_ms=6 raster_max_ms=27.87 acquire_max_ms=0.08 submit_max_ms=1.20
+slowest_1pct_mean_ms n=38 gap=12.933 ui=4.298 multiline=0.000 tessellate=0.766 raster=6.374 acquire=0.000 present=1.470 submit=0.043 query=1.423 outside=0.025
+slow_frame index=1578 elapsed_ms=5788.72 gap_ms=108.986 ui=27.674 tessellate=0.220 raster=27.871 acquire=0.000 present=53.213 submit=0.020 query=53.190 outside=0.008
+slow_frame index=623 elapsed_ms=2471.67 gap_ms=32.289 ui=15.589 tessellate=0.244 raster=16.408 acquire=0.000 present=0.039 submit=0.023 query=0.013 outside=0.009
+slow_frame index=3255 elapsed_ms=10768.44 gap_ms=25.822 ui=12.754 tessellate=0.197 raster=12.828 acquire=0.000 present=0.036 submit=0.021 query=0.012 outside=0.007
+ui=0.59/0.98 tessellate=0.19/0.28 raster=2.02/3.51 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3711 frames in 12.00s size=2160x1350 fps=309.2 p50_ms=2.89 p95_ms=4.85 p99_ms=6.65
+samples=3711 peak_local_bytes=0 peak_nonlocal_bytes=0
+case=diagnose
+branch_check outputs=3 compilable=3 selected=0 frames=3223
+window_max_ms=109.86 over_16_67_ms=4 raster_max_ms=34.82 acquire_max_ms=0.07 submit_max_ms=2.41
+slowest_1pct_mean_ms n=33 gap=11.750 ui=3.754 multiline=0.000 tessellate=0.372 raster=6.063 acquire=0.000 present=1.525 submit=0.164 query=1.357 outside=0.037
+slow_frame index=1553 elapsed_ms=5682.62 gap_ms=109.856 ui=30.647 tessellate=0.235 raster=34.817 acquire=0.000 present=44.147 submit=0.025 query=44.119 outside=0.010
+slow_frame index=639 elapsed_ms=1916.78 gap_ms=33.599 ui=15.509 tessellate=0.257 raster=17.780 acquire=0.000 present=0.043 submit=0.024 query=0.016 outside=0.010
+slow_frame index=2605 elapsed_ms=9811.79 gap_ms=20.355 ui=13.332 tessellate=0.643 raster=6.323 acquire=0.000 present=0.046 submit=0.028 query=0.015 outside=0.011
+ui=0.71/1.03 tessellate=0.21/0.31 raster=2.64/3.54 composite=0.00/0.00 present=0.04/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3223 frames in 12.00s size=2160x1350 fps=268.6 p50_ms=3.66 p95_ms=4.75 p99_ms=5.56
+samples=3223 peak_local_bytes=0 peak_nonlocal_bytes=0
+case=snapped
+branch_check outputs=3 compilable=3 selected=0 frames=3845
+window_max_ms=11.42 over_16_67_ms=0 raster_max_ms=8.51 acquire_max_ms=0.09 submit_max_ms=2.46
+slowest_1pct_mean_ms n=39 gap=6.992 ui=1.182 multiline=0.000 tessellate=0.624 raster=5.099 acquire=0.000 present=0.060 submit=0.035 query=0.021 outside=0.028
+ui=0.33/0.51 tessellate=0.20/0.25 raster=2.36/3.21 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3845 frames in 12.00s size=2160x1350 fps=320.4 p50_ms=2.98 p95_ms=4.11 p99_ms=5.90
+samples=3845 peak_local_bytes=0 peak_nonlocal_bytes=0
+workflow_hashes_unchanged=17 submitted=0
+Read-only final release check and final instrumented build
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+timeline_audit invalid=1 distinct_drafts=1
+PASS files=17 graphs=28 nodes=495 links=541
+branch_check outputs=3 compilable=3 selected=0 frames=3213
+window_max_ms=14.36 over_16_67_ms=0 raster_max_ms=10.04 acquire_max_ms=0.09 submit_max_ms=0.76
+probe: 3213 frames in 12.00s size=2160x1350 fps=267.7 p50_ms=3.68 p95_ms=4.75 p99_ms=5.65
+samples=3213 peak_local_bytes=0 peak_nonlocal_bytes=0
+workflow_hashes_unchanged=17 submitted=0

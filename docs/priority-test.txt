@@ -1,0 +1,43 @@
+--- isolated CPU service and offline audit ---
+test app::tests::acknowledged_seed_and_edit_during_submission ... ok
+test app::tests::cancel_second_keeps_first_output ... ok
+inline_submit latest_match=true lines=10 saved=match
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::front_queue_uses_execution_order_for_previews ... ok
+test app::tests::priority_upstream_batch_interrupt_and_preview ... queue_order=1,4,3,2 interrupted=1 priority_batch=2 last_preview=2 foreign_cancel=refused
+test app::tests::stale_packets_cannot_repopulate_a_different_document ... ok
+test app::tests::submission_failure_does_not_hide_the_running_job ... ok
+test jobs::tests::legacy_list_is_read_only_and_newest_first ... ok
+test jobs::tests::queue_filter_sorts_all_rows_before_paging ... ok
+test jobs::tests::task_paths_are_single_segments ... ok
+test result: ok. 169 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 77.56s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=45 inactive_only_types=11
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- original frontend, isolated browser ---
+browser_default=tail browser_front_batch=2 browser_ctrl_shift_enter=front posted_to_backend=0
+--- three four-image jobs in native CPU window ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+queue_completed=3 latest_images=4 history_thumbnails=5
+retained=0 partial=0 rows_drawn=1771200 total_rows=1771200
+ui=0.85/1.29 tessellate=0.39/0.60 raster=3.32/4.48 composite=0.00/0.00 present=2.87/10.01 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=2.83/9.98 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 1312 frames in 12.01s size=2160x1350 fps=109.2 p50_ms=8.07 p95_ms=15.40 p99_ms=19.33
+samples=1312 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA test model with CPU client ---
+sampling_frames=2951 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2998 frames in 18.92s size=2160x1350 fps=158.5 p50_ms=5.57 p95_ms=10.66 p99_ms=13.41
+samples=2998 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.98s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- release after build cache cleanup ---
+exe_sha256=80D4C0213347C9A718EC73D6A8BC1FB9252160DC108105BEB594D3FD6E7A2A00
+before_after_png=match sha256=3EEFFD03DB548FD6662FE39FE2585751625C26A765D605922742D60A983CA290

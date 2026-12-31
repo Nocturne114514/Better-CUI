@@ -1,0 +1,39 @@
+--- isolated CPU backend, offline audit and ComfyUI frontend ---
+test app::tests::mask_editor_server_pixel_roundtrip ... node=2 max_channel_error=0
+browser_orientations=6 pixels=196608 max_delta<=1 three_layers_restored=yes
+browser_to_rust pixels=32768 max_error=1 erase=restored
+layer_png=4 pixels=32768 reopen=match erase=restored
+test app::tests::mask_flip_button_and_disable_pressure ... ok
+test app::tests::mask_input_is_modal_and_respects_image_coordinates ... ok
+test app::tests::mask_layers_shortcuts_sampling_visibility_and_history ... ok
+test app::tests::mask_pen_pressure_and_rotated_canvas ... ok
+test mask::orientation::tests::all_orientations_preserve_tiles_and_history ... ok
+test result: ok. 166 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 72.14s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=45 inactive_only_types=11
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- CPU editor with variable pressure and orientation changes ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mask_segments=671 paint_segments=719 width=1120 height=700 orientations=6 variable_pressure=true
+retained=0 partial=0 rows_drawn=1876500 total_rows=1876500
+ui=0.54/0.79 tessellate=0.13/0.23 raster=1.15/1.50 composite=2.41/4.01 present=3.40/5.97 pack_after_blit=1.30/2.31 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.95/4.32 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 1390 frames in 12.00s size=2160x1350 fps=115.8 p50_ms=8.34 p95_ms=12.04 p99_ms=14.62
+samples=1390 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- GPU model with CPU frontend ---
+sampling_frames=2487 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2534 frames in 22.28s size=2160x1350 fps=113.8 p50_ms=7.30 p95_ms=15.69 p99_ms=21.11
+samples=2534 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 166 filtered out; finished in 1.79s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- release after build cache cleanup ---
+exe_sha256=06D3BDAF8A554C50D3D0DD6909B6C44EE3C689D8F3ACFC453FFBF44E4B4EDA15
+before_after_png=match sha256=591F107F9F439E56FDF2CDFC4B3D98A030411A99E94F0F506496B089724C413E

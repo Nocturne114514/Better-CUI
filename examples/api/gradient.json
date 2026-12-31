@@ -1,0 +1,88 @@
+{
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": 768,
+      "height": 512,
+      "batch_size": 1,
+      "color": 1645127
+    },
+    "_meta": {
+      "title": "背景色 · Empty Image"
+    }
+  },
+  "2": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": 768,
+      "height": 512,
+      "batch_size": 1,
+      "color": 3925195
+    },
+    "_meta": {
+      "title": "前景色 · Empty Image"
+    }
+  },
+  "3": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 768,
+      "height": 512
+    },
+    "_meta": {
+      "title": "创建遮罩 · Solid Mask"
+    }
+  },
+  "4": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "left": 768,
+      "top": 512,
+      "right": 0,
+      "bottom": 0,
+      "mask": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "羽化 · Feather Mask"
+    }
+  },
+  "5": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "destination": [
+        "1",
+        0
+      ],
+      "source": [
+        "2",
+        0
+      ],
+      "mask": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "遮罩合成 · Composite"
+    }
+  },
+  "6": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "预览图像 · Preview Image"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+--- 原版无头 Edge，合成图，无提交 ---
+reroute_browser cases=37 pointer=match topology=match reopen=match api=match
+--- Rust 手势与像素对照 ---
+test app::tests::reroute::reroute_branch_previews ... reroute_preview independent_source=1 node=6 pixels=393216 max_channel_delta=1
+reroute_preview independent_source=1 node=7 pixels=393216 max_channel_delta=0
+reroute_preview independent_source=1 node=8 pixels=393216 max_channel_delta=0
+reroute_preview independent_source=2 node=6 pixels=393216 max_channel_delta=1
+reroute_preview independent_source=2 node=7 pixels=393216 max_channel_delta=0
+reroute_preview independent_source=2 node=8 pixels=393216 max_channel_delta=0
+test app::tests::reroute::reroute_handles ... reroute_handles cases=37 undo=match redo=match siblings=match
+test app::tests::reroute::reroute_metadata_and_atomic_rejection ... ok
+test native::checks::reroute_full_and_retained_frames ... reroute_cycles=2 left=1 right=1 undo=match
+reroute_cycles=2 left=1 right=1 undo=match
+reroute_exact=68 partial=56
+test native::checks::reroute_hover_appears_and_clears ... reroute_hover directions=2 idle=match outline=match active=match cleared=match
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 327 filtered out; finished in 1.34s
+--- 合成图鼠标接线与撤销，隐藏窗口 ---
+reroute_hidden=true
+reroute_cycles=306 left=153 right=153 undo=match
+retained=2756 partial=5832 rows_drawn=3167242 total_rows=13254300
+ui=0.15/0.33 tessellate=0.13/0.26 raster=0.80/1.87 composite=0.00/0.00 present=0.03/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 9818 frames in 12.00s size=2160x1350 fps=818.1 p50_ms=1.15 p95_ms=2.45 p99_ms=3.46
+samples=9818 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 节点最多的真实主画布，隐藏窗口 ---
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+ui=0.19/0.29 tessellate=0.15/0.39 raster=1.15/1.62 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4264 frames in 7.00s size=2160x1350 fps=609.1 p50_ms=1.57 p95_ms=2.15 p99_ms=2.66
+single_scene=complete
+samples=4264 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 独立进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 1.72s
+--- 原生绘制对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 308 filtered out; finished in 14.25s
+--- 隔离服务回归、原文件结构、依赖和编译检查 ---
+test result: ok. 326 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 75.43s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+output_index_audit repaired_copies=2 ports=4
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 清理缓存前后普通发行版 ---
+exe_sha256=6943B24D8640A8D86C42FB05FF91FA6F097B892914980271EAB6D534558BA63A
+before_after_png=match sha256=F4871512359A82047191938364F9B96B1391214CF5CAA9C585A35E05EC25B321

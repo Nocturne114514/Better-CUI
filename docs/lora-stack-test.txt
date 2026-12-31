@@ -1,0 +1,57 @@
+2026-12-30   Windows x64   外接 LoRA 栈和触发词
+隔离服务 ComfyUI v0.45.0，前端 1.58.5，LoRA Manager 6d3f82976fd140499bcb000a3c078dbd31d98898
+启动与复现步骤见 lora-stack.md。无真实用户图排队，无用户模型加载。服务结束后已关闭。
+阶段回归在最后一轮触发词回调修改前运行，不含独立的 18190 CUDA 测试。
+  cargo test --release --locked --no-run
+  测试程序 --include-ignored --test-threads=1 --nocapture --skip tiny_live_inference_roundtrip
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  test result: ok. 475 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 180.87s
+最终功能与光栅回归（两组测试有重叠）
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  cargo test --release --locked --features metrics -- lora trigger model_library compat_upstream_fixture api_import native::checks --include-ignored --test-threads=1 --nocapture
+  两个测试服务变量使用 http://127.0.0.1:18189，BETTER_CUI_WORKFLOW_TRACE 与 BETTER_CUI_TEXT_WORKFLOWS 指向本机工作流。
+  BETTER_CUI_TEST_LORA_NAMES 指向归档 LoRA 文件夹，只枚举名称。BETTER_CUI_RASTER_GROUPS、BETTER_CUI_INTERNAL_ONLY、BETTER_CUI_PAINT_BROWSER、BETTER_CUI_SHOT_DETECT 均为 1。
+  test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+  library_entries=8 previews=7 strength_output=3.7500 trigger=(calibration:1.25), blue, mist
+  test app::trigger_tests::compat_upstream_fixture_lora_stack ... lora_stack model=8.7500 words=blue, sky, mist, warm, blue, sky, mist, (calibration:1.25) loaded=<lora:蓝色 #2:1.0> <lora:Amber:1.0> <lora:蓝色 #2:1.0> <lora:unit:0.75:0.5>
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 427 filtered out; finished in 64.99s
+  1×1 线性层基础值 1 + 2 + 3 + 2 + 0.75 = 8.75。保留重复来源和触发词，禁用行不参与。
+  API 恢复对照 Loader、Toggle、两个 Stacker 和 Combiner。三种输入为连续编号、第 2 与第 10 路、旧版 a/b。
+
+原版脚本对照
+  target/test-venv/Scripts/python.exe -B -X utf8 scripts/compat/lora_stack.py
+  本机 Edge 无头运行，限制为回环服务。合并器对照原版 LiteGraph。触发词使用上游回调、序列化和简化控件容器。
+  trigger_callbacks=6 widget_values_and_api=match
+  combiner=empty ports=2 inputs=0 slots_and_links=match
+  combiner=repeat ports=4 inputs=3 slots_and_links=match
+  combiner=detach ports=3 inputs=2 slots_and_links=match
+  combiner=rejoin ports=4 inputs=3 slots_and_links=match
+  combiner=ten ports=11 inputs=10 slots_and_links=match
+  combiner=reopen ports=11 inputs=10 slots_and_links=match
+
+真实图检查
+  --audit 目录 --check --server http://127.0.0.1:18189
+  model_audit files=13 bindings=91 changed=67 unavailable=24 rejected=0 via_parent=6
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，3 份缺插件、1 份没有输出、1 份随机图库版本不兼容。17 份 SHA-256 集合仍与复测前一致。
+
+窗口显存与帧间隔
+  cargo build --release --locked --features metrics
+  选中样例 Stacker，加载模型侧栏及属性面板
+  model_entries=8 previews=7
+  window_max_ms=16.79 over_16_67_ms=1 raster_max_ms=15.84 acquire_max_ms=0.08 submit_max_ms=1.41
+  probe: 3155 frames in 12.00s size=2160x1350 fps=262.8 p50_ms=3.02 p95_ms=5.96 p99_ms=6.49
+  samples=3155 peak_local_bytes=0 peak_nonlocal_bytes=0
+  打开本机含 TriggerWord Toggle 的工作流，加载同一个合成模型侧栏并定位触发词节点
+  model_entries=8 previews=7
+  window_max_ms=16.27 over_16_67_ms=0 raster_max_ms=15.53 acquire_max_ms=0.07 submit_max_ms=2.17
+  probe: 3238 frames in 12.00s size=2160x1350 fps=269.8 p50_ms=2.94 p95_ms=5.51 p99_ms=6.64
+  samples=3238 peak_local_bytes=0 peak_nonlocal_bytes=0
+  两轮共 6393 次采样。DXGI 仅覆盖 Rust 前端进程，不含桌面合成、其他进程或帧间瞬态。
+  cargo build --release --locked
+  普通版与计量版离线画面一致。SHA-256
+  Better-CUI.exe 701341451D8204B64EB652A9E7FAF5ED562A65EAC95F5A95474539AEC968A7FD
+  lora-stack.png CB43EF118A21752A9015AFBA452606820303AC269FD2A276724C21C0E62389B9

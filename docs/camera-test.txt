@@ -1,0 +1,30 @@
+2026-12-30 · Windows x64 · 本机隔离 ComfyUI 0.45.0 · 前端包 1.58.5
+
+一、浏览器与 Rust 动画轨迹
+scripts/compat/camera.py 用独立 Edge 加载项目内置 reroutes.json 和合成分组，
+只允许本机测试服务，拦截 prompt。原版使用 fitViewToSelectionAnimated，
+在同步函数内替换 requestAnimationFrame 和时钟，传入 Rust 实测可用区域尺寸。
+在第 0、35、87、140、175、220、275、315、350、410 毫秒核对世界中心与倍率。
+九组为无选区、单选、纵向双选、横向双选、圆点、混选、旧式分线节点、分组、侧栏。
+中心各轴绝对误差阈值 0.001 画布单位，倍率误差阈值 0.00001。
+camera_browser cases=9 frames=90 max_center=0.0001587 max_zoom=0.00000012
+
+二、实际 egui 事件与 CPU 光栅化
+按句号键后逐帧绘制，结束后不漂移。另检查 Alt 加减号、倍率上限、快捷键接管、
+底栏菜单定位和 F 恢复整图。本机文件只在内存检查，每个非空作用域选择中间节点。
+samples=90 peak_local_bytes=0 peak_nonlocal_bytes=0
+camera_frame_matrix cases=9 frames=90 undo=0
+test app::tests::camera::camera_keyboard_clamps_interrupt_and_menu ... ok
+test app::tests::camera::camera_local_scopes ... camera_local files=17 scopes=28 submitted=0 written=0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 557 filtered out; finished in 10.04s
+
+三、独立原生隐藏窗口
+--layout-probe-hidden 覆盖对齐、吸附和撤销重做，检查底栏改动后的窗口渲染。
+此场景不执行句号键动画。仅计前端进程显存，系统桌面合成、浏览器和后端另计。
+layout_cycles=260 align=130 snap=130 undo=match redo=match submitted=0
+samples=8325 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+四、release + metrics 单线程完整回归与本机后端目录快照
+test result: ok. 489 passed; 0 failed; 72 ignored; 0 measured; 0 filtered out; finished in 106.74s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.45s

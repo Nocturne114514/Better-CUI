@@ -1,0 +1,592 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PrimitiveString",
+      "title": "输入目录",
+      "pos": [
+        0,
+        108
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "target/batch-in"
+      ],
+      "widgets_values_named": {
+        "value": "target/batch-in"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Load Image Batch",
+      "title": "批量读图",
+      "pos": [
+        278,
+        35
+      ],
+      "size": [
+        316,
+        285
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "index"
+          }
+        },
+        {
+          "name": "label",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "label"
+          }
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "path"
+          }
+        },
+        {
+          "name": "pattern",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pattern"
+          }
+        },
+        {
+          "name": "allow_RGBA_output",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "allow_RGBA_output"
+          }
+        },
+        {
+          "name": "filename_text_extension",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "filename_text_extension"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "filename_text",
+          "type": "STRING",
+          "links": [
+            3,
+            8
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Load Image Batch"
+      },
+      "widgets_values": [
+        "single_image",
+        17,
+        "fixed",
+        0,
+        "BCUI",
+        "",
+        "*.png",
+        "false",
+        "false"
+      ],
+      "widgets_values_named": {
+        "mode": "single_image",
+        "seed": 17,
+        "control_after_generate": "fixed",
+        "index": 0,
+        "label": "BCUI",
+        "path": "",
+        "pattern": "*.png",
+        "allow_RGBA_output": "false",
+        "filename_text_extension": "false"
+      }
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveString",
+      "title": "附加说明",
+      "pos": [
+        322,
+        397
+      ],
+      "size": [
+        272,
+        78
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "  蓝调样张  "
+      ],
+      "widgets_values_named": {
+        "value": "  蓝调样张  "
+      }
+    },
+    {
+      "id": 4,
+      "type": "Text Concatenate",
+      "title": "拼接文件名与说明",
+      "pos": [
+        687,
+        298
+      ],
+      "size": [
+        266,
+        165
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "text_b",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text_c",
+          "type": "STRING",
+          "link": 4
+        },
+        {
+          "name": "text_d",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "delimiter",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "delimiter"
+          }
+        },
+        {
+          "name": "clean_whitespace",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "clean_whitespace"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            5,
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Text Concatenate"
+      },
+      "widgets_values": [
+        " · ",
+        "true"
+      ],
+      "widgets_values_named": {
+        "delimiter": " · ",
+        "clean_whitespace": "true"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveString",
+      "title": "保存目录",
+      "pos": [
+        687,
+        523
+      ],
+      "size": [
+        266,
+        82
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "target/batch-out"
+      ],
+      "widgets_values_named": {
+        "value": "target/batch-out"
+      }
+    },
+    {
+      "id": 6,
+      "type": "Save Text File",
+      "title": "保存同名文本",
+      "pos": [
+        1040,
+        296
+      ],
+      "size": [
+        330,
+        222
+      ],
+      "color": "#62503d",
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 5
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "link": 7,
+          "widget": {
+            "name": "path"
+          }
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 8,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "filename_delimiter",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_delimiter"
+          }
+        },
+        {
+          "name": "filename_number_padding",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "filename_number_padding"
+          }
+        },
+        {
+          "name": "file_extension",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "file_extension"
+          }
+        },
+        {
+          "name": "encoding",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "encoding"
+          }
+        },
+        {
+          "name": "filename_suffix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_suffix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Save Text File"
+      },
+      "widgets_values": [
+        "",
+        "sample",
+        "_",
+        0,
+        ".txt",
+        "utf-8",
+        "-note"
+      ],
+      "widgets_values_named": {
+        "path": "",
+        "filename_prefix": "sample",
+        "filename_delimiter": "_",
+        "filename_number_padding": 0,
+        "file_extension": ".txt",
+        "encoding": "utf-8",
+        "filename_suffix": "-note"
+      }
+    },
+    {
+      "id": 7,
+      "type": "PreviewImage",
+      "title": "输入预览",
+      "pos": [
+        687,
+        0
+      ],
+      "size": [
+        266,
+        223
+      ],
+      "color": "#394e73",
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "title": "写入内容",
+      "pos": [
+        1040,
+        130
+      ],
+      "size": [
+        330,
+        104
+      ],
+      "color": "#394e73",
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      4,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      2,
+      "STRING"
+    ],
+    [
+      5,
+      4,
+      0,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      4,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      8,
+      2,
+      1,
+      6,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

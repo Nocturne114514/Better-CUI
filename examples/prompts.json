@@ -1,0 +1,249 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "easy promptList",
+      "pos": [
+        10,
+        40
+      ],
+      "size": [
+        395,
+        510
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "第一组 · 材质",
+      "properties": {
+        "Node name for S&R": "easy promptList"
+      },
+      "widgets_values": [
+        "青瓷釉面",
+        "手工玻璃",
+        "拉丝铝板",
+        "磨砂陶土",
+        "棉麻织物"
+      ],
+      "inputs": [
+        {
+          "name": "optional_prompt_list",
+          "type": "LIST",
+          "link": null
+        },
+        {
+          "name": "prompt_1",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_1"
+          }
+        },
+        {
+          "name": "prompt_2",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_2"
+          }
+        },
+        {
+          "name": "prompt_3",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_3"
+          }
+        },
+        {
+          "name": "prompt_4",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_4"
+          }
+        },
+        {
+          "name": "prompt_5",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_5"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "LIST",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "prompt_strings",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "easy promptList",
+      "pos": [
+        485,
+        40
+      ],
+      "size": [
+        395,
+        510
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "第二组 · 光照",
+      "properties": {
+        "Node name for S&R": "easy promptList"
+      },
+      "widgets_values": [
+        "窗边的自然光",
+        "正午阳光",
+        "阴天，柔和的漫射光",
+        "日落前的暖色逆光",
+        "夜晚，街边的霓虹灯"
+      ],
+      "inputs": [
+        {
+          "name": "optional_prompt_list",
+          "type": "LIST",
+          "link": 1
+        },
+        {
+          "name": "prompt_1",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_1"
+          }
+        },
+        {
+          "name": "prompt_2",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_2"
+          }
+        },
+        {
+          "name": "prompt_3",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_3"
+          }
+        },
+        {
+          "name": "prompt_4",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_4"
+          }
+        },
+        {
+          "name": "prompt_5",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt_5"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "LIST",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "prompt_strings",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ShowText|pysssss",
+      "pos": [
+        965,
+        195
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "查看合并后的 10 条文本",
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "LIST"
+    ],
+    [
+      2,
+      2,
+      1,
+      3,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        65,
+        140
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,44 @@
+Better-CUI 节点收藏   Windows x64   2026-12-31
+
+隔离多用户服务 127.0.0.1:18199，ComfyUI v0.45.0 与前端 1.58.5。
+Edge 无头，禁用 GPU，阻止外站与排队。只读写本轮临时账号，未加载用户模型。
+scripts/compat/node_stars.py
+原版 store 新建分镜文件夹、根收藏和子收藏。Rust 侧使用合成节点目录和实际控件命中。
+先单击收藏再模拟另一客户端更新。旧窗口取消时检查冲突，刷新后重试。
+在分镜中新建补光，右键添加 EmptyImage。切换用户再返回，重新启动原版浏览器核对路径数组。
+original_bookmarks folder=ok nested=ok root=ok
+shelf_server_stars add=ok remove=ok refresh=ok conflict=protected profiles=isolated nested_menu=ok submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.19s
+original_reopen exact=true unknown_and_duplicate=kept customization=kept other_user=unchanged submitted=0
+
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --offline --release --locked --features metrics shelf_ -- --nocapture --test-threads=1
+test app::picker::shelf::tests::shelf_local_documents ... shelf_local files=17 graphs=28 links=541 undo=match redo=match submitted=0
+test app::picker::shelf::tests::shelf_original_positions ... shelf_reference cases=7 type=match position=match selected=match undo=match redo=match submitted=0
+shelf_exact=68 partial=48
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 771 filtered out; finished in 0.58s
+完整常规回归，使用同一 release + metrics 测试程序 --test-threads=1
+test result: ok. 675 passed; 0 failed; 103 ignored; 0 measured; 0 filtered out; finished in 46.32s
+
+原件离线审计与更新前逐字节相同，未提交执行。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+examples PASS files=79 graphs=90 nodes=465 links=412
+release_sha256=D64B88163D34DEB4FF5ECF87E2EEDF6D2338DF978015D852A93E30985E1CC564
+metrics_sha256=AA861B0FFEE02FFA9F7B2E472803D258BBBF36114E55C768481CA9BFD9778752
+offline_panel_release_metrics=match sha256=05E68AB975C476BB9DE6BF5B1A212660B3056E414BFCA16CE1904C0E13DF4464
+
+诊断版 --node-library-probe target/filmqa-info.json，1,176 类离线目录。
+隐藏窗口回放点击放置、拖放、取消、撤销重做及连续切换星标。此处不调用网络。
+只统计前端进程，未计桌面合成器、浏览器、后端和模型。
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+library_cycles=372 click=match drag=match cancel=match undo=match redo=match stars=match submitted=0
+window_max_ms=4.11 over_16_67_ms=0 raster_max_ms=2.22 acquire_max_ms=0.08 submit_max_ms=2.35
+probe: 11925 frames in 12.00s size=2160x1350 fps=993.6 p50_ms=0.80 p95_ms=1.87 p99_ms=2.15
+samples=11925 peak_local_bytes=0 peak_nonlocal_bytes=0

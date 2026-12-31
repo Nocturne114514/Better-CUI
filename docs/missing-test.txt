@@ -1,0 +1,62 @@
+Windows x64 · 调试版离线测试
+test result: ok. 94 passed; 0 failed; 14 ignored; 0 measured; 0 filtered out; finished in 5.20s
+
+发行版 · 隔离后端与本机只读工作流检查
+test app::tests::finder_missing_plugins_refresh_and_undo ... ok
+test compat::tests::catalog_snapshot_rejects_workflows_and_accepts_utf8_bom ... ok
+test compat::tests::shared_paths_and_inactive_definitions_follow_compiler ... ok
+test result: ok. 108 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.32s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=50 inactive_only_types=11
+compiled=1/17 missing=61
+PASS files=17 graphs=28 nodes=495 links=541
+
+已对照 SHA-256 · 两套目录输入
+渐变示例 API JSON、编译日志、合成图缺失报告和本机目录审计日志完全相同。
+停止隔离后端后，快照模式的离屏 PNG 和目录审计报告复测仍相同。
+
+原版前端 · 合成图对照
+vhs-start nodes=12 source=match browser_resaved=match
+vhs-format-0 nodes=12 source=match browser_resaved=match
+vhs-format-1 nodes=12 source=match browser_resaved=match
+vhs-format-2 nodes=12 source=match browser_resaved=match
+vhs-format-3 nodes=12 source=match browser_resaved=match
+rust-switch-0 nodes=12 source=match browser_resaved=match
+rust-switch-1 nodes=12 source=match browser_resaved=match
+rust-switch-2 nodes=12 source=match browser_resaved=match
+rust-switch-3 nodes=12 source=match browser_resaved=match
+vhs-upload nodes=3 source=match browser_resaved=match
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route-packed nodes=6 source=match browser_resaved=match
+route-unpacked nodes=6 source=match browser_resaved=match
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+inline-edit nodes=3 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+missing_registry=4 required=2 original_and_resaved=match rejected_before_queue=true
+
+原生窗口 · scripts/compat/missing.json --missing --probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3789450 total_rows=3789450
+ui=0.29/0.51 tessellate=0.26/0.45 raster=2.02/3.10 composite=0.00/0.00 present=1.07/2.51 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2807 frames in 12.00s size=2160x1350 fps=233.9 p50_ms=4.04 p95_ms=6.24 p99_ms=7.35
+samples=2807 peak_local_bytes=0 peak_nonlocal_bytes=0

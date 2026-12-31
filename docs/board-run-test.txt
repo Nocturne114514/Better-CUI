@@ -1,0 +1,39 @@
+运行时临时图库抽取  2026-12-30
+Windows x64  Rust release  隔离 ComfyUI 0.45.0 CPU  127.0.0.1:18189
+使用内置合成图库的两张色卡。不读取账号，未访问图库站点，未提交用户工作流。
+复测步骤见 board.md，命令 --board-run-probe --hidden 只测窗口显示，不执行模型。
+
+常规回归与原件编译统计
+test result: ok. 515 passed; 0 failed; 74 ignored; 0 measured; 0 filtered out; finished in 63.78s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 0.26s
+
+专项测试与常规回归有重叠。原件仅在内存中模拟加入候选再编译。
+test app::board_tests::boardfix_local_compile ... boardfix_local eligible=1 query_roundtrip=1 compiled=1 list_draw_compiled=1 temporary=1 submitted=0 files_written=0
+test app::board_tests::gallery_run_guards ... gallery_run_guards cancel=ok disabled=ok stale=ok offline=ok submitted=0
+test app::board_tests::gallery_run_multiple_cancel_and_incomplete ... gallery_run_multiple confirmed=1 insufficient=blocked cancel=ok submitted=0
+test result: ok. 60 passed; 0 failed; 4 ignored; 0 measured; 525 filtered out; finished in 4.96s
+
+单独执行的三项合成队列测试
+test app::board_tests::board_draw_batch ... board_draw_batch submitted=2 sampled=2,1 seeds=42,43 next=44 rgb=match text=match history=match candidates=unchanged
+test app::board_tests::gallery_query_to_batch ... board_draw_batch submitted=2 sampled=2,1 seeds=42,43 next=44 rgb=match text=match history=match candidates=unchanged
+gallery_query_to_batch selected_guard=ok insufficient=blocked undo=ok restored=ok
+test app::board_tests::gallery_run_temporary_batch ... gallery_run_batch cold=offered paused=ok front=true submitted=2 seed=42,43 next=44 selected=102,101 rgb=match prompts=match original=seed_only histories=2
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 586 filtered out; finished in 3.06s
+
+窗口与编译、测试并行时
+board_search visible_pair_frames=1250
+window_max_ms=57.73 over_16_67_ms=102 raster_max_ms=49.06 acquire_max_ms=0.11 submit_max_ms=5.11
+probe: 1251 frames in 12.00s size=2160x1350 fps=104.2 p50_ms=7.67 p95_ms=20.86 p99_ms=35.21
+samples=1251 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+编译与测试结束后单独复测
+board_search visible_pair_frames=1730
+window_max_ms=110.51 over_16_67_ms=42 raster_max_ms=23.93 acquire_max_ms=0.17 submit_max_ms=4.25
+probe: 1731 frames in 12.03s size=2160x1350 fps=143.9 p50_ms=6.86 p95_ms=11.12 p99_ms=20.54
+samples=1731 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+采样仅覆盖 Better-CUI 进程。两轮窗口测量未计入系统合成器和模型后端。
+带 metrics 和普通构建离屏渲染的 PNG 完全一致。
+board-run.png SHA-256  18798EA941214E6848B13C137821B1141B21F6BD449A4B680792BB927422B3B1
+Better-CUI.exe SHA-256  B40FDE9639AE8D553BCA02818F978A11EC322B937012437E05909283FCA678D0

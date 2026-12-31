@@ -1,0 +1,58 @@
+2026-12-30    Windows x64    共享子图实例导航与分支
+本地隔离 ComfyUI v0.45.0，前端 1.58.5。仅提交项目合成示例，不执行用户工作流。
+  .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+
+原版对照
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/instances.py
+  比较原版打开实例前后、浏览器重存与 Rust 编译得到的全部执行参数。
+  针对 4 个输出分别导出执行图，检查上游和具体依赖集合。
+  instances nodes=13 source=match browser_resaved=match
+  instance=10 output=10:6 nodes=7 origin=5 api=match
+  instance=10 output=10:9 nodes=7 origin=5 api=match
+  instance=11 output=11:6 nodes=3 origin=1 api=match
+  instance=11 output=11:9 nodes=3 origin=1 api=match
+
+实例验证
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_TEST_SERVER=http://127.0.0.1:18189
+  cargo test --release --locked instance_ -- --include-ignored --test-threads=1 --nocapture
+  本地 11 个实例都在根图直接引用，嵌套、共享、实例已删除和循环引用另外构造样本。
+  隔离后端运行两个实例的反相输出，核对历史中实际排队的目标、上游、返回像素及预览缓存。
+  instance_local files=17 paths=11 nested=0 writes=0 submitted=0
+  instance_branch targets=10:6,11:6 upstream=5,1 pixels=distinct cached=2
+  test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 444 filtered out; finished in 2.12s
+
+原生窗口计量
+  cargo build --release --locked --features metrics
+  --instance-probe-hidden
+  --probe-dir 本地工作流目录 --scene 6 0 --hidden
+  菜单回放每 32 帧切换两次并返回主图。另在实际子图中回放平移和缩放。
+  仅采样前端进程，不统计桌面合成和后端。并行构建期间的帧间隔仅供参考。
+  instance_cycles=254 paths=10,11 restored=1 submitted=0
+  probe: 8147 frames in 12.00s size=2160x1350 fps=678.8 p50_ms=1.14 p95_ms=3.49 p99_ms=5.40
+  samples=8147 peak_local_bytes=0 peak_nonlocal_bytes=0
+  workflow=6 scope=0 nodes=23 links=54 groups=4
+  probe: 976 frames in 7.00s size=2160x1350 fps=139.4 p50_ms=7.00 p95_ms=8.71 p99_ms=9.50
+  samples=976 peak_local_bytes=0 peak_nonlocal_bytes=0
+  total_samples=9123 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+原生光栅与计量校准
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  instance_exact=68 partial=53
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 435 filtered out; finished in 44.59s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -MMAudio -Impact -VideoSR -PaintBrowser
+  test result: ok. 457 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 163.45s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，17 份用户工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  普通发行版 SHA-256 153843efa802844dd252debf49819280ef3fbd8f864d510a2e548d304cbecbf3
+  清理前后主图截图 SHA-256 4abaeab01e556a1b1fc9c7817ccbd525afbc4e050b525a975dd048d41d72ddb9
+  两次分支运行后的菜单截图 SHA-256 fd5f871cc77648c3249a1f8503cb25333d1621c0d70638ab7883e81814beea45

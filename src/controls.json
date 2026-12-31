@@ -1,0 +1,961 @@
+{
+  "MossJSONPage": {
+    "input": {
+      "required": {
+        "json_text": ["STRING", {"multiline": true}],
+        "layout_override": ["STRING", {}],
+        "seed_override": ["INT", {}]
+      }
+    }
+  },
+  "BatchImagesNode": {
+    "input": {
+      "required": {
+        "images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "image": [
+                    "IMAGE",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "image",
+              "min": 1,
+              "max": 50
+            }
+          }
+        ]
+      }
+    },
+    "output": [
+      "IMAGE"
+    ]
+  },
+  "BatchMasksNode": {
+    "input": {
+      "required": {
+        "masks": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "mask": [
+                    "MASK",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "mask",
+              "min": 1,
+              "max": 50
+            }
+          }
+        ]
+      }
+    },
+    "output": [
+      "MASK"
+    ]
+  },
+  "BatchLatentsNode": {
+    "input": {
+      "required": {
+        "latents": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "latent": [
+                    "LATENT",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "latent",
+              "min": 1,
+              "max": 50
+            }
+          }
+        ]
+      }
+    },
+    "output": [
+      "LATENT"
+    ]
+  },
+  "TextEncodeMOSSImageEdit": {
+    "input": {
+      "required": {
+        "clip": [
+          "CLIP",
+          {}
+        ],
+        "prompt": [
+          "STRING",
+          {
+            "multiline": true
+          }
+        ],
+        "edit_format": [
+          "COMBO",
+          {
+            "options": [
+              "ai-toolkit",
+              "ai-toolkit (kv_cache off)",
+              "Moss-Image-Edit"
+            ]
+          }
+        ],
+        "images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "image": [
+                    "IMAGE",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "image_",
+              "min": 1,
+              "max": 10
+            }
+          }
+        ],
+        "image_strength": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": 0,
+            "max": 100,
+            "step": 0.05
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {}
+        ]
+      }
+    },
+    "output": [
+      "CONDITIONING"
+    ]
+  },
+  "DaSiWa_NodeStatusSwitch": {
+    "input": {
+      "required": {
+        "enabled": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "trigger_on": [
+          [
+            "true → active",
+            "false → active"
+          ],
+          {
+            "default": "true → active"
+          }
+        ],
+        "action": [
+          [
+            "mute",
+            "bypass"
+          ],
+          {
+            "default": "bypass"
+          }
+        ]
+      }
+    },
+    "output": [
+      "BOOLEAN"
+    ],
+    "output_name": [
+      "enabled_out"
+    ]
+  },
+  "RTXVideoSuperResolution": {
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE",
+          {}
+        ],
+        "resize_type": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "options": [
+              {
+                "key": "scale by multiplier",
+                "inputs": {
+                  "required": {
+                    "scale": [
+                      "FLOAT",
+                      {
+                        "default": 2.0,
+                        "min": 1.0,
+                        "max": 4.0,
+                        "step": 0.01
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "target dimensions",
+                "inputs": {
+                  "required": {
+                    "width": [
+                      "INT",
+                      {
+                        "default": 1920,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ],
+                    "height": [
+                      "INT",
+                      {
+                        "default": 1080,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "quality": [
+          "COMBO",
+          {
+            "default": "ULTRA",
+            "options": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "ULTRA"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "easy seed": {
+    "input": {
+      "required": {
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 1125899906842624
+          }
+        ]
+      }
+    }
+  },
+  "Save Image (LoraManager)": {
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE"
+        ],
+        "filename_prefix": [
+          "STRING",
+          {
+            "default": "ComfyUI"
+          }
+        ],
+        "file_format": [
+          [
+            "png",
+            "jpeg",
+            "webp"
+          ],
+          {}
+        ]
+      },
+      "optional": {
+        "lossless_webp": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "quality": [
+          "INT",
+          {
+            "default": 100,
+            "min": 1,
+            "max": 100
+          }
+        ],
+        "webp_method": [
+          "INT",
+          {
+            "default": 6,
+            "min": 0,
+            "max": 6
+          }
+        ],
+        "jpeg_subsampling": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 2
+          }
+        ],
+        "embed_workflow": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "save_with_metadata": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "add_loras_to_prompt": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "add_counter_to_filename": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "save_as_recipe": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  "String": {
+    "input": {
+      "required": {
+        "String": [
+          "STRING",
+          {
+            "multiline": true
+          }
+        ]
+      }
+    }
+  },
+  "Int": {
+    "input": {
+      "required": {
+        "Number": [
+          "STRING",
+          {}
+        ]
+      }
+    }
+  },
+  "Float": {
+    "input": {
+      "required": {
+        "Number": [
+          "STRING",
+          {}
+        ]
+      }
+    }
+  },
+  "SystemNotification|pysssss": {
+    "input": {
+      "required": {
+        "message": [
+          "STRING",
+          {
+            "default": "Your notification has triggered."
+          }
+        ],
+        "any": [
+          "*",
+          {}
+        ],
+        "mode": [
+          [
+            "always",
+            "on empty queue"
+          ],
+          {}
+        ]
+      }
+    }
+  },
+  "ImageCaptionNode": {
+    "input": {
+      "required": {
+        "image": [
+          "IMAGE",
+          {}
+        ],
+        "rule": [
+          "COMBO",
+          {}
+        ],
+        "custom_rule": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "custom_rule_content": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "user_prompt": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "vlm_service": [
+          "COMBO",
+          {}
+        ],
+        "ollama_auto_unload": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615,
+            "control_after_generate": true
+          }
+        ]
+      }
+    }
+  },
+  "PromptExpand": {
+    "input": {
+      "required": {
+        "rule": [
+          "COMBO",
+          {}
+        ],
+        "custom_rule": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "custom_rule_content": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "user_prompt": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "llm_service": [
+          "COMBO",
+          {}
+        ],
+        "ollama_auto_unload": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615,
+            "control_after_generate": true
+          }
+        ]
+      },
+      "optional": {
+        "source_text": [
+          "STRING",
+          {
+            "default": "",
+            "forceInput": true,
+            "multiline": true
+          }
+        ]
+      }
+    }
+  },
+  "PixAITagger": {
+    "input": {
+      "required": {
+        "image": [
+          "IMAGE",
+          {}
+        ],
+        "model_file": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "config_file": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "threshold_mode": [
+          [
+            "custom",
+            "optimal_calibrated"
+          ],
+          {
+            "default": "custom"
+          }
+        ],
+        "general_threshold": [
+          "FLOAT",
+          {
+            "default": 0.17,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "character_threshold": [
+          "FLOAT",
+          {
+            "default": 0.27,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "copyright_threshold": [
+          "FLOAT",
+          {
+            "default": 0.24,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "style_threshold": [
+          "FLOAT",
+          {
+            "default": 0.15,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "meta_threshold": [
+          "FLOAT",
+          {
+            "default": 0.17,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "rating_threshold": [
+          "FLOAT",
+          {
+            "default": 0.41,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "sort_by_confidence": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "character_first": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "include_style": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "include_meta": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "include_rating": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "replace_underscore": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "exclude_tags": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ]
+      }
+    }
+  },
+  "TagCombiner": {
+    "input": {
+      "required": {
+        "only_unique_diff": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "texts": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "text": [
+                    "STRING",
+                    {
+                      "default": "",
+                      "forceInput": true,
+                      "multiline": false
+                    }
+                  ]
+                }
+              },
+              "prefix": "text_",
+              "min": 2,
+              "max": 50
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Load Image Batch": {
+    "input": {
+      "required": {
+        "mode": [
+          [
+            "single_image",
+            "incremental_image",
+            "random"
+          ]
+        ],
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615
+          }
+        ],
+        "index": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 150000,
+            "step": 1
+          }
+        ],
+        "label": [
+          "STRING",
+          {
+            "default": "Batch 001",
+            "multiline": false
+          }
+        ],
+        "path": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "pattern": [
+          "STRING",
+          {
+            "default": "*",
+            "multiline": false
+          }
+        ],
+        "allow_RGBA_output": [
+          [
+            "false",
+            "true"
+          ]
+        ]
+      },
+      "optional": {
+        "filename_text_extension": [
+          [
+            "true",
+            "false"
+          ]
+        ]
+      }
+    }
+  },
+  "Save Text File": {
+    "input": {
+      "required": {
+        "text": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ],
+        "path": [
+          "STRING",
+          {
+            "default": "./ComfyUI/output/[time(%Y-%m-%d)]",
+            "multiline": false
+          }
+        ],
+        "filename_prefix": [
+          "STRING",
+          {
+            "default": "ComfyUI"
+          }
+        ],
+        "filename_delimiter": [
+          "STRING",
+          {
+            "default": "_"
+          }
+        ],
+        "filename_number_padding": [
+          "INT",
+          {
+            "default": 4,
+            "min": 0,
+            "max": 9,
+            "step": 1
+          }
+        ]
+      },
+      "optional": {
+        "file_extension": [
+          "STRING",
+          {
+            "default": ".txt"
+          }
+        ],
+        "encoding": [
+          "STRING",
+          {
+            "default": "utf-8"
+          }
+        ],
+        "filename_suffix": [
+          "STRING",
+          {
+            "default": ""
+          }
+        ]
+      }
+    }
+  },
+  "Text Concatenate": {
+    "input": {
+      "required": {
+        "delimiter": [
+          "STRING",
+          {
+            "default": ", "
+          }
+        ],
+        "clean_whitespace": [
+          [
+            "true",
+            "false"
+          ]
+        ]
+      },
+      "optional": {
+        "text_a": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ],
+        "text_b": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ],
+        "text_c": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ],
+        "text_d": [
+          "STRING",
+          {
+            "forceInput": true
+          }
+        ]
+      }
+    }
+  },
+  "ColorMatchV2": {
+    "input": {
+      "required": {
+        "image_target": [
+          "IMAGE",
+          {}
+        ],
+        "image_ref": [
+          "IMAGE",
+          {}
+        ],
+        "method": [
+          "COMBO",
+          {
+            "default": "mkl",
+            "options": [
+              "mkl",
+              "hm",
+              "reinhard",
+              "mvgd",
+              "hm-mvgd-hm",
+              "hm-mkl-hm",
+              "reinhard_lab_gpu"
+            ]
+          }
+        ],
+        "strength": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.01
+          }
+        ],
+        "multithread": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    }
+  },
+  "SesquiLatentUpscale": {
+    "input": {
+      "required": {
+        "latent": [
+          "LATENT"
+        ],
+        "model_format": [
+          [
+            "SDXL",
+            "Flux",
+            "Flux2",
+            "Ideogram 4",
+            "Wan 2.1"
+          ],
+          {
+            "default": "SDXL"
+          }
+        ],
+        "scale": [
+          "FLOAT",
+          {
+            "default": 1.5,
+            "min": 1.0,
+            "max": 2.0,
+            "step": 0.05
+          }
+        ],
+        "half_precision": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    }
+  },
+  "LayerUtility: PurgeVRAM V2": {
+    "input": {
+      "required": {
+        "anything": [
+          "*",
+          {}
+        ],
+        "purge_cache": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "purge_models": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    }
+  }
+}

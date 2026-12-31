@@ -1,0 +1,52 @@
+--- 旧版打开仅含执行图的 PNG 和 WebP ---
+Error: PNG 不含 workflow 元数据
+Error: WebP 不含可读的 workflow 元数据
+--- 发行版与原版文件打开，未提交 ---
+embedded_browser type=png mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=png mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webp mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webp mode=both nodes=4 execution=match source=unchanged
+embedded_examples rgb_pixels=393216 canvas=byte_identical field_types=match source=unchanged
+--- 隔离服务与界面，同一合成图无画布历史和手动重跑 ---
+test app::original_tests::embedded_history_image_and_output ... embedded_history catalog=loaded outputs=matched api=matched viewer=matched auto_submission=0 explicit_rerun=1 pixels=393216 rgb=match
+test app::original_tests::embedded_png_viewer_drag_and_priority ... embedded_ui drag=match late_workflow=preferred disconnected=unchanged viewer=match save=match no_metadata=preview source=unchanged submitted=0
+test graph::webp::tests::embedded_webp_model_tag_and_later_canvas ... ok
+test jobs::embedded_tests::embedded_history_collision_and_precedence ... embedded_collision image=match text=match unknown=ignored workflow=preferred malformed=rejected
+--- 原图按钮点击后平移和缩放画布，隐藏窗口 PNG ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=6602 canvas_frames=3449 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=13570200 total_rows=13570200
+ui=0.04/0.80 tessellate=0.01/0.22 raster=0.55/1.88 composite=0.00/0.00 present=0.01/0.06 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.04 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 10052 frames in 12.00s size=2160x1350 fps=837.7 p50_ms=0.63 p95_ms=2.96 p99_ms=3.65
+samples=10052 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- WebP ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=3590 canvas_frames=3600 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=9707850 total_rows=9707850
+ui=0.33/0.78 tessellate=0.09/0.20 raster=1.12/1.88 composite=0.00/0.00 present=0.04/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.04 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 7191 frames in 12.00s size=2160x1350 fps=599.2 p50_ms=1.51 p95_ms=2.77 p99_ms=3.35
+samples=7191 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA 进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 343 filtered out; finished in 2.06s
+--- 原生绘制 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 321 filtered out; finished in 13.38s
+--- 全量回归和原始工作流本地检查 ---
+test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+test result: ok. 339 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 73.69s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 发行版清理前后，以仅含执行图的 PNG 为输入 ---
+exe_sha256=557C19DB893BEFE6914E2F9021B12B78A57036AE291D2FB7D4949FE96A20B744
+before_after_png=match sha256=C6F9B5C73C5A7CC9C25F7CE9ABC3ADDDFC64092EC89EC2565A03B24C5BC894DD

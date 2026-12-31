@@ -1,0 +1,75 @@
+2026-12-30    Windows x64    ComfyUI v0.45.0 / frontend 1.58.5
+旧代理表转子图输入，Rust CPU 界面和执行图复测
+  .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+  cargo build --locked --release
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/proxy_widgets.py
+
+原版浏览器对照
+  用本机隔离 Edge 加载旧格式。分别对照原版和 Rust 的完整执行图。
+  将 Rust 转换、展开后的两种工作流再交给原版，核对重新打开的执行图。
+  比较节点编号、类名、标题、端口和全部参数。未比较两端的像素风格与几何布局。
+  proxy_case=scale fields=2 packed=match unpacked=match reopen=match
+  proxy_case=routes fields=3 packed=match unpacked=match reopen=match
+  proxy_case=prefix fields=2 packed=match unpacked=match reopen=match
+  proxy_case=zeros fields=3 packed=match unpacked=match reopen=match
+  proxy_case=omitted fields=2 packed=match unpacked=match reopen=match
+  proxy_case=combo fields=3 packed=match unpacked=match reopen=match
+  proxy_case=missing fields=2 packed=match unpacked=match reopen=match
+  proxy_case=null fields=2 packed=match unpacked=match reopen=match
+  proxy_case=shared fields=2 packed=match unpacked=match reopen=match
+
+UI 操作和隔离执行
+  设置 BETTER_CUI_TEST_SERVER=http://127.0.0.1:18189
+  cargo test --release --locked proxy_ -- --include-ignored --test-threads=1 --nocapture
+  窗口操作检查两个共享实例的值、撤销与重做、复制后重编号和目录重试。
+  合成示例对比展开前后的 RGB，遮罩合成另对比直接修改原始节点的结果。
+  缺项、显式 null 和零值只校验执行图，不向后端提交这些异常输入。
+  proxy_pixels output=3 dimensions=448x320 rgb=match
+  proxy_pixels output=6 dimensions=768x512 rgb=match
+
+原生窗口，CPU 软件渲染
+  cargo build --locked --release --features metrics
+  --probe-dir examples --hidden --scene 42 root --inspect 2
+  --probe-dir examples --hidden --scene 41 root --inspect 7
+  --probe-dir examples --hidden --scene 41 0 --inspect 4
+  --probe-dir 本地工作流目录 --hidden --scene 6 0
+  编号按 JSON 文件名排序，从 1 开始。每张图单独回放平移缩放 7 秒。
+  显存按前端进程统计，未计入桌面合成器和后端。测试时存在并行构建与回归负载。
+  scale
+    workflow=42 scope=root nodes=3 links=2 groups=0
+    probe: 2857 frames in 7.00s size=2160x1350 fps=408.0 p50_ms=2.41 p95_ms=3.15 p99_ms=4.61
+    samples=2857 peak_local_bytes=0 peak_nonlocal_bytes=0
+  route
+    workflow=41 scope=root nodes=5 links=4 groups=0
+    probe: 2375 frames in 7.00s size=2160x1350 fps=339.2 p50_ms=2.87 p95_ms=3.72 p99_ms=4.74
+    samples=2375 peak_local_bytes=0 peak_nonlocal_bytes=0
+  inner
+    workflow=41 scope=0 nodes=2 links=8 groups=0
+    probe: 4186 frames in 7.00s size=2160x1350 fps=597.9 p50_ms=1.54 p95_ms=2.39 p99_ms=2.69
+    samples=4186 peak_local_bytes=0 peak_nonlocal_bytes=0
+  real
+    workflow=6 scope=0 nodes=23 links=54 groups=4
+    probe: 1419 frames in 7.00s size=2160x1350 fps=202.7 p50_ms=4.42 p95_ms=7.30 p99_ms=8.17
+    samples=1419 peak_local_bytes=0 peak_nonlocal_bytes=0
+  total_samples=10837 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+原生光栅与计量校准
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 430 filtered out; finished in 25.71s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -MMAudio -Impact -VideoSR -PaintBrowser
+  test result: ok. 451 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 123.58s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，17 份用户工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  本机 17 份文件不包含非空 proxyWidgets。本轮没有执行用户模型。
+  普通发行版 SHA-256 b0deff71d6031cf5d3b4b93bb06cbb94ae9eeb661572417dea7948439d060857
+  清理前后示例截图 SHA-256 f81d8aaa72aa1e461a20b35e2c1a1259e215be79272ba18500f73649e1dfe9b7

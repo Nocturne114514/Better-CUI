@@ -1,0 +1,77 @@
+Windows x64 · 隔离测试服务 · CPU 后端和 KJNodes 定义
+test app::tests::kj_button_click_and_undo ... ok
+test app::tests::kj_concat_first_port_drives_output_only ... ok
+test app::tests::kj_local_slot_roundtrip ... kj_local_slot_roundtrip nodes=2
+test app::tests::kj_shrink_reindexes_edges_and_boundary ... ok
+test app::tests::kj_upstream_dynamic_inputs ... kj=JoinStringMulti inputs=3 frames=0 text=1
+kj=JoinStringMulti inputs=2 frames=0 text=1
+kj=ImageBatchMulti inputs=3 frames=3 text=0
+kj=ImageBatchMulti inputs=2 frames=2 text=0
+kj=MaskBatchMulti inputs=3 frames=3 text=0
+kj=MaskBatchMulti inputs=2 frames=2 text=0
+kj=ImageAddMulti inputs=3 frames=1 text=0
+kj=ImageAddMulti inputs=2 frames=1 text=0
+kj=CrossFadeImagesMulti inputs=3 frames=7 text=0
+kj=CrossFadeImagesMulti inputs=2 frames=4 text=0
+kj=TransitionImagesMulti inputs=3 frames=7 text=0
+kj=TransitionImagesMulti inputs=2 frames=4 text=0
+kj=ImageConcatMulti inputs=3 frames=1 text=0
+kj=ImageConcatMulti inputs=2 frames=1 text=0
+kj=ConditioningMultiCombine inputs=3 frames=0 text=1
+kj=ConditioningMultiCombine inputs=2 frames=0 text=1
+test result: ok. 113 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 182.00s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+compiled=1/17 missing=58
+PASS files=17 graphs=28 nodes=495 links=541
+
+固定版本 PromptExpand 参数声明的本地副本 · 未执行语言模型服务
+schema_only=PromptExpand required ['rule', 'custom_rule', 'custom_rule_content', 'user_prompt', 'llm_service', 'ollama_auto_unload', 'seed'] optional ['source_text']
+catalog_audit blocked=14 no_output=1 other_errors=0 required_types=46 inactive_only_types=11
+compiled=2/17 missing=57
+PASS files=17 graphs=28 nodes=495 links=541
+
+原版浏览器与 Rust 合成图回读、增减端口
+JoinStringMulti-3 nodes=6 source=match browser_resaved=match
+JoinStringMulti-2 nodes=6 source=match browser_resaved=match
+JoinStringMulti add_slots=match shrink=match
+ImageBatchMulti-3 nodes=6 source=match browser_resaved=match
+ImageBatchMulti-2 nodes=6 source=match browser_resaved=match
+ImageBatchMulti add_slots=match shrink=match
+MaskBatchMulti-3 nodes=6 source=match browser_resaved=match
+MaskBatchMulti-2 nodes=6 source=match browser_resaved=match
+MaskBatchMulti add_slots=match shrink=match
+ImageAddMulti-3 nodes=5 source=match browser_resaved=match
+ImageAddMulti-2 nodes=5 source=match browser_resaved=match
+ImageAddMulti add_slots=match shrink=match
+CrossFadeImagesMulti-3 nodes=5 source=match browser_resaved=match
+CrossFadeImagesMulti-2 nodes=5 source=match browser_resaved=match
+CrossFadeImagesMulti add_slots=match shrink=match
+TransitionImagesMulti-3 nodes=5 source=match browser_resaved=match
+TransitionImagesMulti-2 nodes=5 source=match browser_resaved=match
+TransitionImagesMulti add_slots=match shrink=match
+ImageConcatMulti-3 nodes=5 source=match browser_resaved=match
+ImageConcatMulti-2 nodes=5 source=match browser_resaved=match
+ImageConcatMulti add_slots=match shrink=match
+ConditioningMultiCombine-3 nodes=5 source=match browser_resaved=match
+ConditioningMultiCombine-2 nodes=5 source=match browser_resaved=match
+ConditioningMultiCombine add_slots=match shrink=match
+
+examples/multi.json
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1502550 total_rows=1502550
+ui=1.10/1.60 tessellate=0.63/1.22 raster=5.86/6.89 composite=0.00/0.00 present=1.95/4.53 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1113 frames in 12.01s size=2160x1350 fps=92.7 p50_ms=10.18 p95_ms=13.83 p99_ms=16.94
+samples=1113 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+examples/multi-text.json
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1979100 total_rows=1979100
+ui=0.98/1.49 tessellate=0.51/1.07 raster=3.03/3.56 composite=0.00/0.00 present=1.91/4.84 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1466 frames in 12.01s size=2160x1350 fps=122.1 p50_ms=7.19 p95_ms=11.45 p99_ms=17.79
+samples=1466 peak_local_bytes=0 peak_nonlocal_bytes=0

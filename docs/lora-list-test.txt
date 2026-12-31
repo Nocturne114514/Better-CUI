@@ -1,0 +1,87 @@
+Better-CUI · LoRA 列表拖动、执行与 CUDA 子图预览
+2026-12-30，Windows x64。命令见 lora-stack.md、inference.md 和 timing.md。
+本机文件只用于读取、内存编辑和离线检查。仅内置示例与合成模型提交到对应的隔离服务。
+
+上游脚本对照
+  LoRA Manager 6d3f82976fd140499bcb000a3c078dbd31d98898
+  loras_widget_events.js SHA-256 7cab08309796e9e5dd48599084bf3aaefe52226e4d6b16d2710dd74e63d1dafe
+  脚本 scripts/compat/trigger_wheel.py 在 Edge 空白页内运行固定版本的原始事件代码。
+  简化容器接收鼠标指针捕获、移动和松开，整组开关使用上游回调。逐次比较完整列表。
+  lora_arrow_callbacks=7 rows=match
+  lora_list_dom=5 model=match clip=match scale=match reorder=match all=match
+  trigger_wheel_dom=7 consumed=6 member=1 tags_and_api=match
+  只对照上述交互的状态，未运行完整插件索引、远程搜索或 Vue 界面。原文空白和分隔符有意保留。
+  列表可滚动，行拖动支持当前可见范围内的排序，尚未实现拖到边缘自动翻页。
+
+加载器与执行图
+  通过 Rust 真正的画布指针事件，将 0.75 / 0.50 先调为 0.85 / 0.40，再整组乘以 1.10。
+  第一行结果为 0.94 / 0.44，第二行由 0.25 调成 0.28。交换顺序并全部启用，5 步可逐次撤销。
+  重开时将示例中的 muted 替换为隔离服务已安装的合成 Studio/Amber，另检查 API 导回。
+  1×1 线性层基值 1，加上 2 + 3 + 2 的栈，再加 0.28×3 和 0.94×1，得到 9.7800。
+  test app::trigger_tests::compat_upstream_fixture_lora_list ... lora_list_backend model=9.7800 loaded=<lora:蓝色 #2:1.0> <lora:Amber:1.0> <lora:蓝色 #2:1.0> <lora:Amber:0.28> <lora:unit:0.94:0.44>
+  test extensions::tests::lora_weight_local_workflows ... lora_weight_local files=6 nodes=12 reordered=3 rows=66
+  lora_list_exact=68 partial=60
+  实际文件中 3 个加载器的列表顺序不同于标签顺序。在内存检查整组倍率、更改顺序、全选和单条修改。
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份原文件 SHA-256 集合不变。原样编译 12/17。没有修改用户模型或运行原工作流。
+
+回归
+  cargo fmt --check 与 cargo clippy --release --locked --all-features --all-targets -- -D warnings 通过。
+  使用 metrics 版测试程序，单线程 --include-ignored。CUDA 正对照和实时推理两项在各自隔离环境单独运行。
+  test result: ok. 494 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 262.74s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 495 filtered out; finished in 2.11s
+  test app::tests::tiny_live_inference_roundtrip ... ok
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 495 filtered out; finished in 2.05s
+  上述为 496 个不同用例。隐藏窗口的系统焦点为假，首轮模拟拖动被正常保护取消。
+  内置回放现提供模拟焦点，交互窗口行为未改。新增失焦取消检查后，以普通 release 配置复测相关项。
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 477 filtered out; finished in 1.69s
+
+显存与采样
+  隐藏窗口 --lora-list-probe-hidden，拖动模型、CLIP、表头、手柄及全选开关
+  lora_list_cycles=371 model=0.85 clip=0.40 scale=1.10 reorder=match all=true undo=match submitted=0
+  window_max_ms=13.18 over_16_67_ms=0 raster_max_ms=12.66 acquire_max_ms=0.14 submit_max_ms=6.27
+  probe: 11894 frames in 12.00s size=2160x1350 fps=991.1 p50_ms=0.97 p95_ms=1.84 p99_ms=2.35
+  samples=11894 peak_local_bytes=0 peak_nonlocal_bytes=0
+  示例 --inspect 2 --models，加载器和模型侧栏
+  model_entries=8 previews=7
+  window_max_ms=24.11 over_16_67_ms=4 raster_max_ms=22.90 acquire_max_ms=0.07 submit_max_ms=3.76
+  probe: 2495 frames in 12.00s size=2160x1350 fps=207.9 p50_ms=4.64 p95_ms=8.75 p99_ms=11.39
+  samples=2495 peak_local_bytes=0 peak_nonlocal_bytes=0
+  实际工作流 --inspect 4 --models，加载器和模型侧栏，与编译及其他回归同时运行
+  model_entries=8 previews=7
+  window_max_ms=26.49 over_16_67_ms=45 raster_max_ms=23.10 acquire_max_ms=0.08 submit_max_ms=1.64
+  probe: 2466 frames in 12.02s size=2160x1350 fps=205.1 p50_ms=3.54 p95_ms=13.47 p99_ms=18.35
+  samples=2466 peak_local_bytes=0 peak_nonlocal_bytes=0
+  相同实际工作流，在编译和回归结束后复测
+  model_entries=8 previews=7
+  window_max_ms=11.47 over_16_67_ms=0 raster_max_ms=9.99 acquire_max_ms=0.09 submit_max_ms=1.39
+  probe: 2864 frames in 12.00s size=2160x1350 fps=238.6 p50_ms=3.31 p95_ms=6.15 p99_ms=6.88
+  samples=2864 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 子图采样与预览 --inference-probe cuda-subgraph
+  sampling_frames=2992 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+  preview_size=512x384
+  exposed_parent=7 live=7:3 final=7:5 both_presented=true progress_frames=0
+  backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+  window_max_ms=9.30 over_16_67_ms=0 raster_max_ms=6.36 acquire_max_ms=0.05 submit_max_ms=3.56
+  probe: 3399 frames in 12.00s size=2160x1350 fps=283.1 p50_ms=3.02 p95_ms=6.42 p99_ms=7.37
+  samples=3399 peak_local_bytes=0 peak_nonlocal_bytes=0
+  共 23,118 次前端进程采样。DXGI 两类峰值均为 0 B。包含隐藏窗口和推理窗口。
+  读数不包含 Windows 桌面合成、Python 推理或其他进程，也不能排除采样间隔内的瞬态分配。
+  帧率表示测试窗口的绘制吞吐。编译及回归并发运行时有 45 帧超过 16.67 ms。单独复测实际图，P95 从 13.47 ms 降至 6.15 ms，最大值为 11.47 ms。
+
+CUDA 子图独立对照
+  scripts/compat/inference.py cuda-subgraph 经回环端口 18190 加载原版 ComfyUI 前端。
+  原版单独构造子图，验证执行图与重开，独立提交相同合成任务，逐个对比解码后的 256×192 像素。
+  tiny-cuda-subgraph-native-pack nodes=6 source=match browser_resaved=match
+  tiny-cuda-subgraph-rust-pack nodes=6 source=match browser_resaved=match
+  native_preview=match
+  exposed_browser source=7:3,7:5 rust_reopened=match independent_api=match
+  device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+  本轮模型权重为小型随机夹具，未测用户实际模型。
+
+普通版与计量版静态截图文件相同。SHA-256
+  target/release/Better-CUI.exe  d4393f3357eebbee37343789dcb34f8a7c7d840b399c05773360acac4bf3a9f9
+  docs/lora-list.png  428617b6141dd3ae1dcb68f50017a192dfadb34090d58b9397405f527939ed98
+  docs/lora-move.png  89a00bb5a74958ec852f3ed10ee7dc63c683580856f8c51332aac0b3bebcf313

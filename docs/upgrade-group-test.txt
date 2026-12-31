@@ -1,0 +1,33 @@
+2026-12-30 · Windows x64 · ComfyUI 0.45.0 · 前端 1.58.5 · 隔离服务 18189
+
+一、Rust 窗口点击及本地只读检查
+涵盖跨图分组、仅选部分、定义顺序变化、同节点互斥映射、歧义输出拒绝、
+升级失败后修复索引并撤销、V1 连线和悬空线。17 份原件只在本机内存中检查。
+upgrade_local files=17 eligible=2 nodes=3 named=24 subgraphs=1 submitted=0
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 537 filtered out; finished in 0.25s
+snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+
+二、scripts/compat/upgrades.py
+Edge 加载合成图并重存回读。原始、仅升级 #2 和 #5、全部升级三种图分别
+在隔离 CPU 服务执行，逐字节比较两张 128×96 图像。文字分支只对照执行图。
+upgrade-original nodes=6 source=match browser_resaved=match
+upgrade-image nodes=6 source=match browser_resaved=match
+upgrade-mixed nodes=6 source=match browser_resaved=match
+upgrade-text-on nodes=4 source=match browser_resaved=match
+upgrade-text-off nodes=4 source=match browser_resaved=match
+upgrade_browser_resize mask=match restored=match
+upgrade_selected ids=2,5 unchanged=3 browser=match rgb_changed=0
+upgrade_output batch=2 rgb_pixels=24576 changed=0
+
+三、升级窗口的原生进程显存采样
+双图示例的副本只给 #2 和 #5 增加 properties.cnr_id = comfy-core。
+启用 metrics，参数 --server http://127.0.0.1:18189 --upgrades --probe --hidden。
+隐藏窗口保持升级列表打开，未点击升级。帧率不代表可见窗口的刷新率。
+只统计前端进程，未计入桌面合成、浏览器及后端。采样不能排除帧间瞬时分配。
+upgrades_hidden=true
+upgrade_dialog candidates=3
+probe: 4467 frames in 12.00s size=2160x1350 fps=372.2 p50_ms=2.56 p95_ms=3.27 p99_ms=4.09
+samples=4467 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+四、release + metrics 常规单线程回归
+test result: ok. 475 passed; 0 failed; 70 ignored; 0 measured; 0 filtered out; finished in 58.82s

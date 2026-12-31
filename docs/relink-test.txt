@@ -1,0 +1,53 @@
+--- verify ---
+test app::tests::relink_boundary_objects_and_atomic_failure ... ok
+test app::tests::relink_browser_and_fanout_preview ... relink_fanout_pixels=393216 max_channel_error=0
+test app::tests::relink_gestures_and_history ... ok
+test app::tests::relink_paths_shared_labels_and_rollback ... ok
+test app::tests::relink_picker_moves_existing_connections ... ok
+test app::tests::relink_priority_widget_and_mixed_targets ... ok
+test native::checks::relink_full_and_retained_frames ... relink_cycles=2 shift=1 body=1 undo=match
+relink_exact=68 partial=60
+test result: ok. 143 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 44.49s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser ---
+gesture=occupied edges=5 topology=match reopened=match
+relink-occupied nodes=6 source=match browser_resaved=match
+gesture=free edges=5 topology=match reopened=match
+relink-free nodes=6 source=match browser_resaved=match
+gesture=input edges=4 topology=match reopened=match
+gesture=to-out edges=5 topology=match reopened=match
+relink-to-out nodes=6 source=match browser_resaved=match
+gesture=reverse edges=5 topology=match reopened=match
+relink-reverse nodes=6 source=match browser_resaved=match
+gesture=shift edges=5 topology=match reopened=match
+relink-shift nodes=6 source=match browser_resaved=match
+gesture=shiftbody edges=5 topology=match reopened=match
+relink-shiftbody nodes=6 source=match browser_resaved=match
+gesture=fanout edges=5 topology=match reopened=match
+relink-fanout nodes=6 source=match browser_resaved=match
+--- picker ---
+forward links=6 endpoints=match reopened=match
+picker-browser nodes=7 source=match browser_resaved=match
+picker-forward nodes=7 source=match browser_resaved=match
+reverse links=5 endpoints=match reopened=match
+picker-run nodes=7 source=match browser_resaved=match
+--- trace ---
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=4280 p95_us=7129 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=1593 p95_us=2881 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=4293 p95_us=6970 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=2071 p95_us=3755 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=6103 p95_us=14580 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=6227 p95_us=13980 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 7.61s
+--- meter ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+relink_cycles=94 shift=47 body=47 undo=match
+retained=1224 partial=1551 rows_drawn=585381 total_rows=4066200
+ui=0.30/0.53 tessellate=0.39/0.66 raster=0.89/2.38 composite=0.00/0.00 present=1.58/5.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3012 frames in 12.00s size=2160x1350 fps=250.9 p50_ms=3.55 p95_ms=7.10 p99_ms=8.93
+samples=3012 peak_local_bytes=0 peak_nonlocal_bytes=0

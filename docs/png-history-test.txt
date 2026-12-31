@@ -1,0 +1,57 @@
+Windows x64, 2026-12-31. CPU frontend. Offline PNG history and isolated ComfyUI on loopback.
+release_sha256=5BCA26329BB0F1F59009ADD48EB5B3B73EA5F480B4C2A2000A19A842C5B7D3C2
+metrics_sha256=A792BACF1F92895FA812209B412B0393A0D09FB289AF6D8E3B4266E571BED08A
+Normal release has no direct DXGI, D3D or MFPlat import.
+
+Rust tests
+test result: ok. 585 passed; 0 failed; 84 ignored; 0 measured; 0 filtered out; finished in 88.67s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.85s
+
+Historical PNG files, no submissions or original changes
+test api_import::png_history::png_history_archive ... archive_png files=934 api=372 paired=266 invalid_canvas=2 restored_rendered=372 nodes=7043 links=8401 placeholders=833 show=83 uploads=29 submitted=0 written=0
+archive_target counts=[api,paired,editable_or_convertible,conflict,graph_restored,form_matches] {"DanbooruGalleryNode": [31, 31, 12, 4, 31, 31], "H3ConcatManifest": [6, 6, 6, 0, 6, 6], "MossJSONPage": [46, 46, 46, 0, 46, 46]}
+archive_errors {}
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 138.24s
+
+Workflow audit
+PASS files=17 graphs=28 nodes=495 links=541
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+
+Reference browser tests with synthetic media
+embedded_browser type=png mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=png mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webp mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webp mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mp4 mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=mp4 mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webm mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webm mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mkv original_input=api_json optional_defaults=match source=unchanged
+embedded_browser type=mp4 legacy_upload=canvas_only inputs=match
+embedded_browser type=png legacy_upload=canvas_only text_preview=ordered inputs=match source=unchanged
+embedded_browser switch_branches=1 ports=match inputs=match
+embedded_browser switch_branches=2 ports=match inputs=match
+embedded_examples rgb_pixels=393216 canvas=byte_identical field_types=match source=unchanged
+
+Native hidden window, examples/api/gradient.png, --execution
+poster_decoder=internal gpu_scope=frontend_process_only
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=3102 canvas_frames=3053 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=8310600 total_rows=8310600
+window_max_ms=110.58 over_16_67_ms=3 raster_max_ms=32.85 acquire_max_ms=0.10 submit_max_ms=1.24
+slowest_1pct_mean_ms n=62 gap=8.255 ui=2.582 multiline=0.000 tessellate=0.394 raster=4.451 acquire=0.000 present=0.808 submit=0.067 query=0.737 outside=0.020
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.24/0.89 tessellate=0.07/0.23 raster=1.24/2.08 composite=0.00/0.00 present=0.04/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.08 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 6156 frames in 12.00s size=2160x1350 fps=512.9 p50_ms=1.81 p95_ms=3.18 p99_ms=4.13
+samples=6156 peak_local_bytes=0 peak_nonlocal_bytes=0

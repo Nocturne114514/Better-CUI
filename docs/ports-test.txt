@@ -1,0 +1,41 @@
+test app::tests::nested_port_edits_keep_object_links_and_refuse_lossy_removal ... ok
+test app::tests::port_disconnect_leaves_parent_and_removal_detaches_every_branch ... ok
+test app::tests::port_editor_right_click_name_and_escape ... ok
+test app::tests::port_panel_reorder_and_confirm_removal ... ok
+test app::tests::shared_ports_move_and_remove_with_compressed_instance ... ok
+port_edits moved=393216 restored=393216 pixels matched
+test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.64s
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+output_index_audit repaired_copies=2 ports=4
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+原版加载与重存
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+Windows 端口面板测量
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+port_editor inputs=4 outputs=2
+ui=0.60/1.02 tessellate=0.48/0.92 raster=13.64/19.13 composite=0.00/0.00 present=4.97/7.68 ms (p50/p95)
+probe: 572 frames in 12.02s size=2160x1350 fps=47.6 p50_ms=20.39 p95_ms=28.45 p99_ms=35.55
+samples=572 peak_local_bytes=0 peak_nonlocal_bytes=0

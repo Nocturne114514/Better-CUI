@@ -1,0 +1,53 @@
+--- 相同声明下的旧程序 ---
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版浏览器与层号解析 ---
+h3_dense rows=950 invalid=70 upstream=match
+h3_defaults classes=6 widgets=47 upstream=match
+h3_base nodes=7 source=match browser_resaved=match
+h3_edited nodes=7 source=match browser_resaved=match
+h3_linked nodes=8 source=match browser_resaved=match
+h3_bypass nodes=6 source=match browser_resaved=match
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::h3_tests::h3_dense_ranges ... ok
+test app::h3_tests::h3_inspect_and_undo ... ok
+test app::h3_tests::h3_offline_guard_and_live_catalog ... ok
+test app::h3_tests::h3_upstream ... h3_local nodes=6 fields=47 wired=12 submitted=0
+test app::h3_tests::h3_wires_and_warnings ... ok
+test result: ok. 240 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 58.66s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 10.88s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 244 filtered out; finished in 1.87s
+--- 真实 H3 子图属性 ---
+ui=0.61/1.02 tessellate=0.53/0.96 raster=2.86/4.58 composite=0.00/0.00 present=1.03/1.98 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2077 frames in 12.00s size=2160x1350 fps=173.0 p50_ms=5.60 p95_ms=7.89 p99_ms=8.83
+samples=2077 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 合成 H3 属性 ---
+ui=0.51/0.89 tessellate=0.32/0.82 raster=2.08/2.96 composite=0.00/0.00 present=1.08/2.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2557 frames in 12.00s size=2160x1350 fps=213.1 p50_ms=4.44 p95_ms=6.42 p99_ms=7.44
+samples=2557 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=577 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.23/0.58 tessellate=0.12/0.17 raster=3.06/3.95 composite=0.00/0.00 present=0.87/1.76 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2694 frames in 12.00s size=2160x1350 fps=224.5 p50_ms=4.48 p95_ms=5.98 p99_ms=7.14
+samples=2694 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 240 filtered out; finished in 0.76s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=7328
+--- 清理后复核 ---
+exe_sha256=AB4ADD82E2DEEF430C87429107C0683E90E93648F256A93A4CF286F110FD04CC
+before_after_png=match sha256=42D23B8C83AB61BD04F2425DE6F2C600F998AB06531F16F99BBB75788121074D

@@ -1,0 +1,135 @@
+Better-CUI CPU 预览图批量采样测试   2026-12-31  Windows x64
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+test result: ok. 658 passed; 0 failed; 102 ignored; 0 measured; 0 filtered out; finished in 59.06s
+Reference hdrshot-egui-backend 0.3.0 RGBA byte equality
+preview_node=24 clip_flip_repeat=256 edges_updates=28 parallel_return=8
+workflow_trace files=17 graphs=28 frames=504 pixels=1469664000 exact=true submitted=0
+local_file_digest before_after=match sha256=93c5fecaf5ece68120f1724dc6645603af083c020a03e1266b919f386a4f5baa
+examples PASS files=79 graphs=90 nodes=465 links=412
+local audit before_after=match offline catalog
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+release_sha256=2B278CC6270CD4B9A75B4C5E1DF7E56551597197C12C262908CADB3FBFBEDA42
+metrics_sha256=57B6008B344B00FA82083CCD33684EB0C51C256135B9E37BCC7D8CCDC8686D81
+gradient_release_metrics=match sha256=22604BDDAB1C681B35E587E692D892750F09E1ADB4C9FF9F7C45A4F7A597B51C
+
+Standalone check-image-row.rs with std runtime dispatch on AVX2 and forced portable fallback
+Each path scanlines=78208 guarded=true exact=true
+A = previous per-pixel AVX2 sampler, B = eight pixels, frame P50/P95 in ms, isolated nine-row loop ns/pixel
+trace_tests A_sha256=6AE0FF41C3BD7F20F76DCCF7238379EA1FE537A0F4F917969A25EBA6D5FF2BAA
+trace_tests B_sha256=AC88C2CEDB55CCDDBE52F1B40F10EA54C61347054528C6589F93FC77EB48D326
+6 scenes x 28 full RGBA checks x 8 runs = 1344 exact frames, first 4 frames per scene excluded from timing
+A1
+up p50_ms=3.1064 p95_ms=3.5237 row_ns_px=7.514
+down p50_ms=0.9732 p95_ms=1.0813 row_ns_px=7.345
+alpha p50_ms=2.9402 p95_ms=3.2293 row_ns_px=17.556
+wide p50_ms=4.2560 p95_ms=4.6653 row_ns_px=7.342
+uhd p50_ms=7.2529 p95_ms=8.5464 row_ns_px=7.365
+portrait p50_ms=3.6730 p95_ms=4.7274 row_ns_px=21.131
+B1
+up p50_ms=2.8809 p95_ms=3.1966 row_ns_px=3.416
+down p50_ms=0.9213 p95_ms=1.1189 row_ns_px=3.417
+alpha p50_ms=2.5594 p95_ms=2.7851 row_ns_px=3.340
+wide p50_ms=3.8074 p95_ms=4.3796 row_ns_px=3.301
+uhd p50_ms=6.8022 p95_ms=7.9500 row_ns_px=3.307
+portrait p50_ms=3.0084 p95_ms=3.4340 row_ns_px=3.315
+B2
+up p50_ms=2.9867 p95_ms=3.3394 row_ns_px=3.381
+down p50_ms=0.9056 p95_ms=1.0437 row_ns_px=3.465
+alpha p50_ms=2.5853 p95_ms=3.0828 row_ns_px=3.268
+wide p50_ms=3.6991 p95_ms=4.2793 row_ns_px=3.446
+uhd p50_ms=6.7485 p95_ms=7.9924 row_ns_px=3.327
+portrait p50_ms=3.2880 p95_ms=3.9337 row_ns_px=3.294
+A2
+up p50_ms=3.2344 p95_ms=3.5872 row_ns_px=7.347
+down p50_ms=0.9546 p95_ms=1.1643 row_ns_px=7.657
+alpha p50_ms=3.0297 p95_ms=3.7229 row_ns_px=18.655
+wide p50_ms=4.1253 p95_ms=4.8122 row_ns_px=7.398
+uhd p50_ms=7.6362 p95_ms=9.7273 row_ns_px=7.653
+portrait p50_ms=3.9446 p95_ms=4.9676 row_ns_px=22.073
+B3
+up p50_ms=3.1920 p95_ms=3.6731 row_ns_px=3.586
+down p50_ms=0.9513 p95_ms=1.0430 row_ns_px=3.610
+alpha p50_ms=2.5791 p95_ms=2.8303 row_ns_px=3.581
+wide p50_ms=4.1066 p95_ms=5.3062 row_ns_px=3.550
+uhd p50_ms=6.9566 p95_ms=9.2677 row_ns_px=3.523
+portrait p50_ms=3.0182 p95_ms=3.6802 row_ns_px=3.554
+A3
+up p50_ms=3.1588 p95_ms=3.4438 row_ns_px=6.694
+down p50_ms=1.0057 p95_ms=1.0578 row_ns_px=6.638
+alpha p50_ms=3.1957 p95_ms=3.9204 row_ns_px=16.785
+wide p50_ms=4.2829 p95_ms=5.3301 row_ns_px=6.921
+uhd p50_ms=7.0858 p95_ms=8.0442 row_ns_px=7.109
+portrait p50_ms=3.6518 p95_ms=3.8793 row_ns_px=19.466
+A4
+up p50_ms=3.3738 p95_ms=3.8492 row_ns_px=6.729
+down p50_ms=1.0024 p95_ms=1.1736 row_ns_px=6.903
+alpha p50_ms=3.1097 p95_ms=3.9342 row_ns_px=17.644
+wide p50_ms=4.2240 p95_ms=4.6635 row_ns_px=7.400
+uhd p50_ms=7.6396 p95_ms=9.1578 row_ns_px=7.274
+portrait p50_ms=3.6953 p95_ms=4.1031 row_ns_px=20.275
+B4
+up p50_ms=2.9473 p95_ms=3.3461 row_ns_px=3.212
+down p50_ms=0.9449 p95_ms=1.1426 row_ns_px=3.297
+alpha p50_ms=2.5507 p95_ms=2.9017 row_ns_px=3.181
+wide p50_ms=3.8021 p95_ms=4.3183 row_ns_px=3.193
+uhd p50_ms=6.5185 p95_ms=7.2448 row_ns_px=3.266
+portrait p50_ms=3.0469 p95_ms=3.2551 row_ns_px=3.316
+
+--preview-probe-hidden
+preview_hidden=true texture=1024x576 submitted=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+exposed_probe depth=0 visible_mesh_frames=1467
+retained=0 partial=0 rows_drawn=1980450 total_rows=1980450
+window_max_ms=17.06 over_16_67_ms=1 raster_max_ms=16.66 acquire_max_ms=0.08 submit_max_ms=1.08
+slowest_1pct_mean_ms n=15 gap=14.992 ui=0.219 multiline=0.000 tessellate=0.053 raster=14.659 acquire=0.000 present=0.047 submit=0.030 query=0.012 outside=0.015
+slow_frame index=323 elapsed_ms=2895.35 gap_ms=17.063 ui=0.299 tessellate=0.053 raster=16.664 acquire=0.000 present=0.035 submit=0.020 query=0.012 outside=0.012
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.18/0.25 tessellate=0.05/0.07 raster=7.53/11.84 composite=0.00/0.00 present=0.04/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 1467 frames in 12.01s size=2160x1350 fps=122.2 p50_ms=7.82 p95_ms=12.14 p99_ms=14.20
+samples=1467 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--inference-probe checkpoint-1024 --reuse-input  isolated CUDA  reserve_vram=4  split_cfg=true
+stage begin
+sequential_copy bytes=6938047466 sha256=match seconds=73.06
+backend ready
+checkpoint_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=7523 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+backend={"device":"cuda:0","unet":16,"decoder":1,"cuda_allocated":2295740928,"split_cfg":true,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+preview_window_pixels exact_rgb=true live_frames=8 live_pixels=3368715 final_frames=1 final_pixels=305488 badge_excluded=740
+viewer_buffer_pixels=1048576 rgb_mismatches=0
+reuse_branch_nodes=2 submissions=2 reload_rgb_exact=1048576
+retained=1757 partial=4 rows_drawn=10341672 total_rows=12715650
+window_max_ms=26.80 over_16_67_ms=8 raster_max_ms=25.81 acquire_max_ms=0.08 submit_max_ms=1.33
+slowest_1pct_mean_ms n=95 gap=9.015 ui=0.702 multiline=0.039 tessellate=0.232 raster=7.808 acquire=0.000 present=0.061 submit=0.039 query=0.017 outside=0.212
+slow_frame index=6821 elapsed_ms=19973.41 gap_ms=26.795 ui=0.757 tessellate=0.180 raster=25.811 acquire=0.000 present=0.037 submit=0.020 query=0.014 outside=0.010
+slow_frame index=6199 elapsed_ms=16942.02 gap_ms=26.279 ui=0.904 tessellate=0.193 raster=25.133 acquire=0.000 present=0.035 submit=0.019 query=0.013 outside=0.014
+slow_frame index=5249 elapsed_ms=12985.91 gap_ms=24.253 ui=1.247 tessellate=0.195 raster=22.764 acquire=0.000 present=0.037 submit=0.022 query=0.012 outside=0.010
+multiline_ms p50=0.001 p95=0.070 p99=0.095
+ui=0.28/0.51 tessellate=0.17/0.27 raster=1.76/4.71 composite=0.00/0.00 present=0.04/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 9419 frames in 24.46s size=2160x1350 fps=385.1 p50_ms=2.29 p95_ms=5.42 p99_ms=6.88
+samples=9419 peak_local_bytes=0 peak_nonlocal_bytes=0
+checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 16, 'decoder': 1, 'cuda_allocated': 2250522624, 'split_cfg': True, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+device=cuda rgb_pixels=1048576 changed=0 max_delta=0 mean=0.000000
+isolated_upload=byte_match file_bytes=1563692
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2295740928, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2250522624, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+temporary_model=removed backend=stopped

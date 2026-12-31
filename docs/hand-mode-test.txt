@@ -1,0 +1,42 @@
+Better-CUI 手形工具 H/V   Windows x64   2026-12-31
+本机 ComfyUI v0.45.0 和前端 1.58.5，隔离端口 127.0.0.1:18189，禁用自定义节点。
+Edge 无头运行，关闭 GPU，阻止外站请求和任务提交，仅使用合成节点。
+scripts/compat/hand_mode.py --write 后重新启动浏览器运行 hand_mode.py
+hand cases=20 frames=64 submitted=0
+fixture_sha256=00E6772CB247AC44E226103C10F55B9D3A8EA4BBF5CF73285F5FF08738A4867F
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+test result: ok. 669 passed; 0 failed; 102 ignored; 0 measured; 0 filtered out; finished in 33.73s
+单独复测 BETTER_CUI_TEXT_WORKFLOWS 与 BETTER_CUI_WORKFLOW_TRACE 读取相同的原件目录
+hand_local files=17 graphs=28 gestures=84 unchanged=true submitted=0
+hand_mode cases=20 frames=64 copy=match motion=match delete=match pin=match mute=match history=match
+mixed_selection cases=24 frames=63 copy=match motion=match delete=match pin=match mute=match history=match
+hand_exact=68 partial=42
+pinch_exact=68 partial=38
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 763 filtered out; finished in 8.00s
+hdrshot-egui-backend 0.3.0 serial reference, workflow_graphs=28 frames=504 pixels=1469664000 exact=true submitted=0
+local_file_digest before_after=match sha256=93c5fecaf5ece68120f1724dc6645603af083c020a03e1266b919f386a4f5baa
+examples PASS files=79 graphs=90 nodes=465 links=412
+offline_catalog before_after=match
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+release_sha256=CFB3593C026BA17C2AA0D5EF676298E5D2D4DB97FF7535A283B80FCA9372CF4C
+metrics_sha256=CC19FCD08856EF4550BAA93CBE7C7A642FBF24963C23C8684AF33D2015B00526
+gradient_release_metrics=match sha256=22604BDDAB1C681B35E587E692D892750F09E1ADB4C9FF9F7C45A4F7A597B51C
+
+--hand-probe-hidden (metrics)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+hand_cycles=419 pan=match zoom=match select=match unlock=match submitted=0
+retained=4614 partial=3772 rows_drawn=7449181 total_rows=18122400
+window_max_ms=5.97 over_16_67_ms=0 raster_max_ms=2.13 acquire_max_ms=0.08 submit_max_ms=1.20
+slowest_1pct_mean_ms n=135 gap=2.211 ui=0.340 multiline=0.000 tessellate=0.300 raster=1.430 acquire=0.000 present=0.091 submit=0.070 query=0.011 outside=0.049
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.15/0.30 tessellate=0.12/0.30 raster=0.32/1.22 composite=0.00/0.00 present=0.02/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.04 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 13424 frames in 12.00s size=2160x1350 fps=1118.7 p50_ms=0.70 p95_ms=1.72 p99_ms=2.01
+samples=13424 peak_local_bytes=0 peak_nonlocal_bytes=0

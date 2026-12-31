@@ -1,0 +1,61 @@
+H3 自动分镜、等分与候选确认    Windows x64    2026-12-30
+普通发行版 SHA-256   D67B68A7F87213089354997E1D1C65042DD58D9B2583F8CE450E28D20BEF3235
+docs/director-shots.png   1E257CD53D0A51455154B786EE791DC5F325532B31A48A3073EF505B6504D5F9
+
+运行方式
+  .\target\release\Better-CUI.exe examples/director-shots.json --director --preview examples/shot-demo.mp4 --detect-shots
+  示例仅用于本地预览和编辑，视频来自仓库内合成测试片。未运行 MiniMax H3 权重。
+
+常规与隔离测试
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 384 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 88.32s
+  本轮未执行独立的 tiny_live_inference_roundtrip。
+  test app::tests::director_shots_pointer_preview_undo ... ok
+  鼠标依次执行等分、放弃候选、本地分镜、采用候选、应用到节点，最后撤销。
+  操作期间未改写原图，应用后的分段长度为 20、24、28。撤销后整份文档一致。
+
+实际工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  choice_local graphs=28 available=261 edited_undone=179 missing=81 guarded=1 linked_widgets_excluded=112 submitted=0
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  未向任何后端提交实际工作流。17 个原文件 SHA-256 集合保持不变。
+
+导演台与原版浏览器
+  .\scripts\serve-compat.ps1 -ShotDetect
+  .\scripts\director.ps1 -ShotDetect
+  test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 3.42s
+  test app::tests::director_shots_pointer_preview_undo ... ok
+  test director::reel::shots::tests::director_shots_detect_and_compare ... director_shots server=PySceneDetect response=0,20,44,72 native=match
+  director_shots local=0,20,44,72 cropped=0,16,40,68 frames=72 coverage=full
+  test director::reel::shots::tests::director_shots_seams_cancel_and_invalid ... ok
+  director-shots-0 nodes=3 source=match browser_resaved=match
+  director-shots-1 nodes=3 source=match browser_resaved=match
+  director-shots-2 nodes=3 source=match browser_resaved=match
+  director_shots upstream equal lengths [24, 24, 24] prompts=match refs=match map=unchanged
+  director_shots upstream smart lengths [20, 24, 28] prompts=match refs=match map=unchanged
+  仅上传 72 帧合成片和导演台测试套件中的既有样片。原版后端通过固定源码中的
+  minimax_detect_shots 与 detect_timeline_shot_cuts 调用 PySceneDetect 0.6.7.1。
+  替换视频文件定位函数以限制输入。Rust 的离线检测只使用进程内 OpenH264 和 CPU。
+  输入依次为蓝、橙、绿底。检测到的切点指向新镜头首帧，从 0 计数。
+  另去掉开头 4 帧，验证本地分析的切点位置随映射更新。
+  检测结果、等分结果及原图均通过原版执行图与浏览器重存对照。原版强制同步后
+  在两个 videoClips[0] 记录里补齐空 frames 数组，其余时间线字段相等。
+  分镜调用只比较边界、提示词、任务类型、引用、运行选择和视频映射，随机 ID 不参与。
+
+渲染和显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 365 filtered out; finished in 12.81s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/director-shots.json --director --preview examples/shot-demo.mp4 --detect-shots --probe --hidden
+  director_shots pending_confirmation=true lengths=[20, 24, 28]
+  director_reel frames=145 loops=2 gap_seeks=0 source_switches=0 logical_frames=72
+  retained=59497 partial=2 rows_drawn=205194 total_rows=80527500
+  probe: 59650 frames in 12.00s size=2160x1350 fps=4970.1 p50_ms=0.16 p95_ms=0.33 p99_ms=0.57
+  samples=59650 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  前端播放隐藏窗口采用进程内解码，静音。UI 的重绘与显存采样次数不同于视频画面数。
+  DXGI 只测本次前端进程，未包含桌面合成器、后端和模型，不能排除两次采样间的瞬时分配。
+  清理 release 编译缓存后再次启动。发行版和重新渲染的 PNG 哈希均与清理前相同。

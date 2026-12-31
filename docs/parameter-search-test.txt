@@ -1,0 +1,108 @@
+Better-CUI / Windows x64 / ComfyUI frontend 1.58.5 / Fuse.js 7.0.0
+Cargo build directory G:/Cache/Better-CUI/cargo
+release SHA256=e0ab023c3ba3f9c585fe8aeade34948b33cedd773a09da86155331d7e8a07567
+metrics SHA256=849baa057df83dfd50907654379fed63877c47235b9a7a59a2bb0a477817ad59
+synthetic PNG (both builds) SHA256=c0384766eebda803985e41809dbfc0c5cf99b3b0a04fa7f20ba3ab0ab8382eb5
+
+original_search_widgets cases=17 fields=6 ordered=match
+running 5 tests
+test app::params::checks::parameter_query_local_workflows ... form=DanbooruGalleryNode before=6 filtered=1
+form=H3ConcatManifest before=8 filtered=1
+form=MMAudioMuxToSource before=3 filtered=1
+form=MMAudioTimelineSampler before=6 filtered=1
+form=MossJSONPage before=3 filtered=1
+local_files=17 filtered_forms=5 unchanged=true submitted=0
+ok
+test app::params::checks::parameter_query_original_frontend_cases ... rust_search_widgets cases=17 fields=6 ordered=match
+ok
+test app::params::checks::parameter_query_threshold_and_scalar_kinds ... ok
+test app::params::checks::parameter_query_title_escape_and_owner ... ok
+test app::params::checks::parameter_query_visible_edit_and_undo ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 691 filtered out; finished in 0.05s
+
+release tests with metrics
+test result: ok. 607 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 28.61s
+Error: --inspect-filter 需要 --inspect 节点编号和 1 至 256 个字符的参数关键词
+
+offline audit / 1176 node types / before and after identical
+model_audit files=13 bindings=91 changed=67 unavailable=24 rejected=0 via_parent=6
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+
+hidden window / current process DXGI sampling / synthetic input disabled
+
+DanbooruGalleryNode / random_count
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4125 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=11.73 over_16_67_ms=0 raster_max_ms=8.61 acquire_max_ms=0.10 submit_max_ms=1.39
+probe: 4125 frames in 12.00s size=2160x1350 fps=343.7 p50_ms=2.82 p95_ms=4.51 p99_ms=5.95
+samples=4125 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+H3ConcatManifest / delete_sources
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=5007 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=19.94 over_16_67_ms=1 raster_max_ms=10.43 acquire_max_ms=0.09 submit_max_ms=1.94
+probe: 5007 frames in 12.00s size=2160x1350 fps=417.2 p50_ms=2.02 p95_ms=4.08 p99_ms=6.58
+samples=5007 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+MMAudioMuxToSource / audio_bitrate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=2270 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=39.13 over_16_67_ms=10 raster_max_ms=36.70 acquire_max_ms=0.18 submit_max_ms=6.35
+probe: 2270 frames in 12.00s size=2160x1350 fps=189.1 p50_ms=5.22 p95_ms=9.37 p99_ms=14.85
+samples=2270 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+MMAudioTimelineSampler / steps
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=2339 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=112.69 over_16_67_ms=10 raster_max_ms=33.22 acquire_max_ms=0.20 submit_max_ms=11.01
+probe: 2339 frames in 12.00s size=2160x1350 fps=194.9 p50_ms=4.71 p95_ms=7.66 p99_ms=13.45
+samples=2339 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+MossJSONPage / layout_override
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3157 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=18.40 over_16_67_ms=1 raster_max_ms=9.27 acquire_max_ms=0.09 submit_max_ms=1.12
+probe: 3157 frames in 12.00s size=2160x1350 fps=263.1 p50_ms=3.66 p95_ms=5.03 p99_ms=6.45
+samples=3157 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+windows=5 samples=16898 peak_local_bytes=0 peak_nonlocal_bytes=0 over_16_67_ms=22 submitted=0
+
+Repeat after release build and workflow audit
+MMAudioMuxToSource
+offline_inspector paints=4026 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=9.71 over_16_67_ms=0 raster_max_ms=3.81 acquire_max_ms=0.09 submit_max_ms=1.11
+probe: 4026 frames in 12.00s size=2160x1350 fps=335.4 p50_ms=2.88 p95_ms=4.26 p99_ms=4.94
+samples=4026 peak_local_bytes=0 peak_nonlocal_bytes=0
+MMAudioTimelineSampler
+offline_inspector paints=3393 unchanged=true submitted=0
+filtered_parameters=1
+window_max_ms=13.89 over_16_67_ms=0 raster_max_ms=8.77 acquire_max_ms=0.18 submit_max_ms=0.92
+probe: 3393 frames in 12.00s size=2160x1350 fps=282.7 p50_ms=3.33 p95_ms=5.06 p99_ms=7.01
+samples=3393 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+First pass, longest frame (timings in ms)
+slow_frame index=113 elapsed_ms=957.11 gap_ms=112.693 ui=39.361 tessellate=1.140 raster=12.419 acquire=0.000 present=59.754 submit=0.029 query=59.720 outside=0.019

@@ -1,0 +1,60 @@
+2026-12-30 Windows x64 / CPU renderer / gesture replay
+examples/gradient.json SHA256 CDEC804AE1BB2B9A6B00A5A6FB3A60D36D062E8DCA6E8D2AD2F0BAE0B71DD859
+
+ComfyUI v0.45.0 / frontend 1.58.5 / scripts/compat/pinch.py
+Edge 159.0.4402.78
+open steps= 4 view= [1.5, -67.49999999999983, 180.00000000000017] node= [0, 0]
+header steps= 2 view= [1.5, 114.99999999999999, 247.5] node= [-40, 0]
+tiny steps= 2 view= [2, -300, -50] node= [0, 0]
+snap steps= 2 view= [1.3, 56.14676616915428, 153] node= [0, 0]
+wheel_cases=18 limits=5 anchor=match
+
+cargo test --release --locked --features metrics -- pinch_ camera_ viewport_drag_keyboard_and_zoom minimap_navigation_matches_browser trigger_wheel_pointer_roundtrip inline_multiline_scroll_switch --test-threads=1 --nocapture
+test app::relink_probe::pinch::tests::pinch_cancel_recovery_and_single_finger ... ok
+test app::relink_probe::pinch::tests::pinch_intermediate_and_limits ... ok
+test app::relink_probe::pinch::tests::pinch_local_scopes ... pinch_local files=17 scopes=28 ports=27 written=0 submitted=0
+test app::relink_probe::pinch::tests::pinch_native_zoom_and_guards ... ok
+test app::relink_probe::pinch::tests::pinch_wheel_matrix ... pinch_wheel cases=18 limits=5 reversed_same_frame=true
+test native::checks::pinch_full_and_retained_frames ... pinch_cycles=2 open=match header=protected tiny=match snap=match wheel=match submitted=0
+pinch_cycles=2 open=match header=protected tiny=match snap=match wheel=match submitted=0
+pinch_exact=68 partial=38
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 625 filtered out; finished in 2.11s
+
+Metrics build SHA256 75CED33577EE4CA34A6AB671201D16A2B6A42C808BE7E567B0C0E38DB06C8546
+--pinch-probe-hidden
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+pinch_cycles=288 open=match header=protected tiny=match snap=match wheel=match submitted=0
+retained=5203 partial=0 rows_drawn=5464800 total_rows=12488850
+probe: 9251 frames in 12.00s size=2160x1350 fps=770.9 p50_ms=0.81 p95_ms=2.69 p99_ms=3.16
+samples=9251 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--probe-dir <local> --hidden --scene 6 0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1503900 total_rows=1503900
+probe: 1114 frames in 7.00s size=2160x1350 fps=159.1 p50_ms=5.91 p95_ms=8.36 p99_ms=10.41
+samples=1114 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+DXGI samples (two metrics runs only) = 10365. Frontend process only. No physical touch device used.
+The browser moved the first node by -40 on title pinch. Rust protected the document and checked the same camera.
+
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+test result: ok. 560 passed; 0 failed; 79 ignored; 0 measured; 0 filtered out; finished in 75.27s
+
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.48s
+
+Ordinary release SHA256 BE74B3F7CFF625E912B7949A3E45119754C0C15610F29F1EB18380C2E7386002
+--pinch-probe-hidden
+pinch_cycles=266 open=match header=protected tiny=match snap=match wheel=match submitted=0
+probe: 8543 frames in 12.00s size=2160x1350 fps=711.8 p50_ms=1.02 p95_ms=3.30 p99_ms=3.99
+
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+Input hashes matched before and after offline audit. No user workflow executed.

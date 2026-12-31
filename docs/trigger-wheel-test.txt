@@ -1,0 +1,65 @@
+Better-CUI 画布调权与分组测试
+2026-12-30 本机，Windows x64，Rust release，隔离服务 http://127.0.0.1:18189。
+仅提交仓库中的合成夹具。原始工作流用内存副本检查，未提交原图。脚本及启动参数见 lora-stack.md。
+
+原版行为对照
+  LoRA Manager 6d3f82976fd140499bcb000a3c078dbd31d98898
+  scripts/compat/stage.py 校验 JS 的 SHA-256。trigger_wheel.py 使用无头 Edge，禁用 GPU 并拦截外部请求。
+  标签测试用简化的 addDOMWidget 容器运行实际 DOM 事件，比较每次操作后的标签数组及序列化参数。
+  模型测试单独执行原版五个按钮的回调，与 Rust 画布鼠标事件生成的完整列表比较。
+  lora_arrow_callbacks=7 rows=match
+  trigger_wheel_dom=7 consumed=6 member=1 tags_and_api=match
+  从 0.75/0.50 开始，模型加、CLIP 减、收起、联动加、展开、模型减、CLIP 加，最后为 0.80/0.90。
+  连续撤销 7 次后与初始文档完全一致。负权重、重名、未完成标签、上游接线另有单测。
+  触发词测试覆盖连续滚轮、下限、移开后的平滑滚动余量、禁用、遮挡、成员切换、撤销和重做。
+  未运行完整浏览器前端、索引服务或用户模型，未检查所有插件、所有数值取整边界和系统输入设备。
+
+隔离执行与本机文档
+  单元模型基础值 1，三路 LoRA 栈贡献 2 + 3 + 2。加载器权重从 0.75 增至 0.80 后再次提交。
+  test app::trigger_tests::compat_upstream_fixture_lora_stack ... lora_stack model=8.7500 words=blue, sky, mist, warm, blue, sky, mist, (calibration:1.25) loaded=<lora:蓝色 #2:1.0> <lora:Amber:1.0> <lora:蓝色 #2:1.0> <lora:unit:0.75:0.5>
+  lora_weight_after_edit=8.8000
+  test extensions::tests::lora_weight_local_workflows ... lora_weight_local files=6 nodes=12 reordered=3 rows=66
+  6 份工作流的 12 个节点中，3 个的行顺序与标签不同。逐行检查同名更新、其他行与标签左右文字不变及具名字段同步。
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  只读审查 17 份文件，12 份可原样编译。另 3 份缺依赖，1 份无可用输出，1 份随机图库版本不兼容。
+  17 份原件复核，逐文件 SHA-256 集合与测试前一致。
+
+回归与绘制
+  cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings 均通过。
+  测试二进制使用 --release --locked --features metrics，执行 --include-ignored --test-threads=1 --nocapture --skip tiny_live_inference_roundtrip。
+  跳过的单独模型推理用例需要额外环境。兼容性测试使用 scripts/serve-compat.ps1 -ShotDetect -MMAudio。
+  test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  retained_workflow_exact=644 pixels=1877904000
+  trigger_exact=68 partial=62
+  test result: FAILED. 489 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 202.06s
+  唯一失败项为 metrics::decoder_memory_positive_control，默认 Python 未装 torch。切换到 docs/inference.md 的 CUDA 层，使用测试环境的 Python 3.12 基础解释器，单独重跑该项。
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 490 filtered out; finished in 1.98s
+  共 490 个不同用例通过，包含单独复测的 1 项。正对照测量独立子进程，读数包含 CUDA 上下文，不能用来推算物理占用。
+
+窗口测量
+  独立触发词输入回放，--trigger-probe-hidden
+  trigger_cycles=348 wheel=1.02 child=off undo=match submitted=0
+  window_max_ms=10.84 over_16_67_ms=0 raster_max_ms=10.16 acquire_max_ms=0.08 submit_max_ms=3.51
+  probe: 11149 frames in 12.00s size=2160x1350 fps=928.8 p50_ms=1.04 p95_ms=2.00 p99_ms=2.74
+  samples=11149 peak_local_bytes=0 peak_nonlocal_bytes=0
+  示例 --inspect 2 --models，模型列表及属性
+  model_entries=8 previews=7
+  window_max_ms=9.16 over_16_67_ms=0 raster_max_ms=5.09 acquire_max_ms=0.18 submit_max_ms=2.20
+  probe: 3769 frames in 12.00s size=2160x1350 fps=314.0 p50_ms=3.12 p95_ms=4.31 p99_ms=5.06
+  samples=3769 peak_local_bytes=0 peak_nonlocal_bytes=0
+  实际图 --inspect 4 --models，含 8 条记录的 Loader，模型侧栏使用隔离夹具
+  model_entries=8 previews=7
+  window_max_ms=13.69 over_16_67_ms=0 raster_max_ms=12.28 acquire_max_ms=0.09 submit_max_ms=2.16
+  probe: 2972 frames in 12.00s size=2160x1350 fps=247.6 p50_ms=3.35 p95_ms=6.11 p99_ms=6.84
+  samples=2972 peak_local_bytes=0 peak_nonlocal_bytes=0
+  三轮共 17,890 次采样，2160×1350 隐藏窗口。与回归测试同时运行，帧率仅描述本次条件下的绘制吞吐。
+  按帧采样 DXGI 的本进程本地和非本地显存。数据不包含 Windows 合成器、推理后端、其他进程或采样间隔内的瞬态。
+  实际图的 TriggerWord Toggle 为空且未开启权重，滚轮与组内操作用合成示例另测。
+  普通版与 metrics 版渲染 examples/lora-stack.json --inspect 2 的 PNG 文件完全一致。
+  SHA-256
+  target/release/Better-CUI.exe  61f42a56f30f7abf1a5359f536eb6b74169a88ecc47f5a8d08e706348c5d27db
+  docs/lora-weight.png  3002141dcc216d689ca9aaf4c6e26927dbc3d5deadc5eac930df7c731791eee6
+  docs/trigger-wheel.png  b51a318be30409d691667b5f77d721a2d77cccf7437c6aae99a766c9a2411ba8

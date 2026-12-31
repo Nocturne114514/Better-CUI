@@ -1,0 +1,325 @@
+{
+  "input": {
+    "required": {
+      "model": [
+        "MODEL",
+        {}
+      ],
+      "video_vae": [
+        "VAE",
+        {}
+      ],
+      "audio_vae": [
+        "VAE",
+        {}
+      ],
+      "clip": [
+        "CLIP",
+        {}
+      ],
+      "task_type": [
+        [
+          "t2v — 文生视频(Text to Video)",
+          "i2v — 图生视频(Image to Video)",
+          "fl2v — 首尾帧生视频(First-Last Frame)",
+          "r2v — 参考主体生视频(Reference to Video)",
+          "v2v — 视频转视频(Video to Video)",
+          "rv2v — 参考素材改视频(Reference Video Edit)",
+          "mixed — 混合模式(Mixed Segments)"
+        ],
+        {
+          "default": "t2v — 文生视频(Text to Video)"
+        }
+      ],
+      "global_prompt": [
+        "STRING",
+        {
+          "default": "A cinematic scene with natural motion and synchronized ambience",
+          "multiline": true
+        }
+      ],
+      "bd_grp_sample": [
+        "BDGROUP",
+        {
+          "default": "采样设置"
+        }
+      ],
+      "cfg": [
+        "FLOAT",
+        {
+          "default": 1.0,
+          "min": 0.0,
+          "max": 30.0,
+          "step": 0.01
+        }
+      ],
+      "seed": [
+        "INT",
+        {
+          "default": 0,
+          "min": 0,
+          "max": 18446744073709551615,
+          "control_after_generate": true
+        }
+      ],
+      "frame_rate": [
+        "FLOAT",
+        {
+          "default": 24.0,
+          "min": 1.0,
+          "max": 240.0,
+          "step": 0.01
+        }
+      ],
+      "width": [
+        "INT",
+        {
+          "default": 864,
+          "min": 32,
+          "max": 8192,
+          "step": 32
+        }
+      ],
+      "height": [
+        "INT",
+        {
+          "default": 480,
+          "min": 32,
+          "max": 8192,
+          "step": 32
+        }
+      ],
+      "ref_max_size": [
+        "INT",
+        {
+          "default": 864,
+          "min": 32,
+          "max": 8192,
+          "step": 32
+        }
+      ],
+      "total_frames": [
+        "INT",
+        {
+          "default": 124,
+          "min": 5,
+          "max": 100000
+        }
+      ],
+      "timeline_data": [
+        "STRING",
+        {
+          "default": "",
+          "multiline": true
+        }
+      ]
+    },
+    "optional": {
+      "i2v_groups": [
+        "MMX_DIR_GROUP",
+        {}
+      ],
+      "r2v_groups": [
+        "MMX_DIR_GROUP",
+        {}
+      ],
+      "refine": [
+        "MMX_DIR_REFINE",
+        {}
+      ],
+      "bd_grp_advanced": [
+        "BDGROUP",
+        {
+          "default": "高级采样"
+        }
+      ],
+      "steps": [
+        "INT",
+        {
+          "default": 25,
+          "min": 1,
+          "max": 200
+        }
+      ],
+      "sampler": [
+        [
+          "euler",
+          "euler_cfg_pp",
+          "euler_ancestral",
+          "euler_ancestral_cfg_pp",
+          "heun",
+          "heunpp2",
+          "exp_heun_2_x0",
+          "exp_heun_2_x0_sde",
+          "dpm_2",
+          "dpm_2_ancestral",
+          "lms",
+          "dpm_fast",
+          "dpm_adaptive",
+          "dpmpp_2s_ancestral",
+          "dpmpp_2s_ancestral_cfg_pp",
+          "dpmpp_sde",
+          "dpmpp_sde_gpu",
+          "dpmpp_2m",
+          "dpmpp_2m_cfg_pp",
+          "dpmpp_2m_sde",
+          "dpmpp_2m_sde_gpu",
+          "dpmpp_2m_sde_heun",
+          "dpmpp_2m_sde_heun_gpu",
+          "dpmpp_3m_sde",
+          "dpmpp_3m_sde_gpu",
+          "ddpm",
+          "lcm",
+          "ipndm",
+          "ipndm_v",
+          "deis",
+          "cfgpp_ud10_ab",
+          "res_multistep",
+          "res_multistep_cfg_pp",
+          "res_multistep_ancestral",
+          "res_multistep_ancestral_cfg_pp",
+          "gradient_estimation",
+          "gradient_estimation_cfg_pp",
+          "er_sde",
+          "seeds_2",
+          "seeds_3",
+          "sa_solver",
+          "sa_solver_pece",
+          "ddim",
+          "uni_pc",
+          "uni_pc_bh2"
+        ],
+        {
+          "default": "res_multistep"
+        }
+      ],
+      "scheduler": [
+        [
+          "simple",
+          "sgm_uniform",
+          "karras",
+          "exponential",
+          "ddim_uniform",
+          "beta",
+          "normal",
+          "linear_quadratic",
+          "kl_optimal"
+        ],
+        {
+          "default": "simple"
+        }
+      ],
+      "shift_video": [
+        "FLOAT",
+        {
+          "default": 12.0,
+          "min": 0.01,
+          "max": 100.0,
+          "step": 0.01
+        }
+      ],
+      "shift_audio": [
+        "FLOAT",
+        {
+          "default": 3.0,
+          "min": 0.01,
+          "max": 100.0,
+          "step": 0.01
+        }
+      ],
+      "bd_grp_perf": [
+        "BDGROUP",
+        {
+          "default": "性能"
+        }
+      ],
+      "clear_vram_between_segments": [
+        "BOOLEAN",
+        {
+          "default": true
+        }
+      ],
+      "export_source_images": [
+        "BOOLEAN",
+        {
+          "default": false
+        }
+      ],
+      "sigmas": [
+        "SIGMAS",
+        {
+          "forceInput": true
+        }
+      ]
+    },
+    "hidden": {
+      "unique_id": "UNIQUE_ID"
+    }
+  },
+  "keys": [
+    "task_type",
+    "global_prompt",
+    "bd_grp_sample",
+    "cfg",
+    "seed",
+    "control_after_generate",
+    "frame_rate",
+    "width",
+    "height",
+    "ref_max_size",
+    "total_frames",
+    "timeline_data",
+    "bd_grp_advanced",
+    "steps",
+    "sampler",
+    "scheduler",
+    "shift_video",
+    "shift_audio",
+    "export_source_images",
+    "bd_grp_perf",
+    "clear_vram_between_segments",
+    "minimax_director_ui"
+  ],
+  "default": [
+    "t2v — 文生视频(Text to Video)",
+    "",
+    "采样设置",
+    1,
+    0,
+    "randomize",
+    24,
+    864,
+    480,
+    864,
+    124,
+    "{\"version\":5,\"editMode\":\"segment\",\"totalFrames\":124,\"frameRate\":24,\"video\":{\"fileName\":\"\",\"videoFile\":\"\",\"subfolder\":\"\",\"type\":\"input\",\"frames\":[],\"frameMap\":[]},\"videoClips\":[],\"global\":{\"taskType\":\"t2v — 文生视频(Text to Video)\",\"prompt\":\"\",\"refs\":[],\"refAudios\":[],\"referenceVideo\":{},\"continuousReference\":false,\"commonEnabled\":false,\"commonCollapsed\":false},\"output\":{\"mode\":\"fixed\",\"aspectRatio\":\"16:9 (宽屏)\",\"megapixels\":0.4,\"multiple\":32,\"longEdge\":864,\"width\":864,\"height\":480,\"maxExportFrames\":0,\"exportMode\":\"all\",\"audioMode\":\"generate\",\"exportSourceImages\":false,\"refImageSize\":\"match\",\"continuityEnabled\":false,\"continuityOverlapFrames\":22,\"continuityMode\":\"guide\",\"continuityRedraw\":0.1,\"continuityKeepTail\":true},\"runSelectEnabled\":false,\"runSelection\":[],\"liveTaePreview\":false,\"batchDetailMode\":\"solo\",\"segments\":[{\"id\":\"template\",\"start\":0,\"length\":124,\"frameCount\":124,\"durationSec\":5,\"prompt\":\"\",\"negativePrompt\":\"\",\"taskType\":\"\",\"refs\":[],\"refAudios\":[],\"refVideos\":[],\"genImage\":{\"imageFile\":\"\",\"fileName\":\"\"},\"startImage\":null,\"endImage\":null,\"continuityFromPrev\":false,\"refImageSize\":\"match\"}],\"timelineMode\":\"prompt_batch\",\"width\":864,\"height\":480,\"refMaxSize\":864,\"batchWorkspaces\":{\"t2v\":{\"selectedIndex\":0,\"editMode\":\"segment\",\"runSelectEnabled\":false,\"runSelection\":[],\"segments\":[{\"id\":\"template\",\"start\":0,\"length\":124,\"prompt\":\"\",\"taskType\":\"\",\"refs\":[],\"refAudios\":[],\"referenceVideo\":{\"videoFile\":\"\",\"fileName\":\"\",\"type\":\"input\",\"subfolder\":\"\"},\"durationSec\":5,\"frameCount\":124,\"_videoFrameCount\":124,\"negativePrompt\":\"\",\"genImage\":{\"imageFile\":\"\",\"fileName\":\"\"},\"refVideos\":[],\"previewFps\":24}],\"globalCommon\":{\"commonEnabled\":false,\"commonCollapsed\":false,\"prompt\":\"\",\"refs\":[],\"refAudios\":[],\"refVideos\":[]}}}}",
+    "高级采样",
+    25,
+    "res_multistep",
+    "simple",
+    12,
+    3,
+    false,
+    "性能",
+    true,
+    ""
+  ],
+  "output": [
+    "IMAGE",
+    "AUDIO",
+    "FLOAT",
+    "INT",
+    "IMAGE",
+    "STRING",
+    "IMAGE"
+  ],
+  "output_name": [
+    "images",
+    "audio",
+    "fps",
+    "frame_count",
+    "source_images",
+    "report",
+    "images_pre_refine"
+  ]
+}

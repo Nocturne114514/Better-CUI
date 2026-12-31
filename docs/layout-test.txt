@@ -1,0 +1,55 @@
+--- 原版菜单处理函数和移动命令，Rust 排列后原版重开，合成图 ---
+layout_browser kind=node op=Top geometry=match reopen=match api=match
+layout_browser kind=node op=Bottom geometry=match reopen=match api=match
+layout_browser kind=node op=Left geometry=match reopen=match api=match
+layout_browser kind=node op=Right geometry=match reopen=match api=match
+layout_browser kind=edge op=Top geometry=match reopen=match api=match
+layout_browser kind=edge op=Bottom geometry=match reopen=match api=match
+layout_browser kind=edge op=Left geometry=match reopen=match api=match
+layout_browser kind=edge op=Right geometry=match reopen=match api=match
+layout_browser kind=spaced op=Horizontally geometry=match reopen=match api=match
+layout_browser kind=spaced op=Vertically geometry=match reopen=match api=match
+layout_browser kind=overlap op=Horizontally geometry=match reopen=match api=match
+layout_browser kind=overlap op=Vertically geometry=match reopen=match api=match
+layout_browser kind=ties op=Horizontally geometry=match reopen=match api=match
+layout_browser kind=ties op=Vertically geometry=match reopen=match api=match
+layout_browser kind=wide op=Horizontally geometry=match reopen=match api=match
+layout_browser kind=wide op=Vertically geometry=match reopen=match api=match
+layout_browser kind=grid10 op=Up geometry=match reopen=match api=match
+layout_browser kind=grid10 op=Down geometry=match reopen=match api=match
+layout_browser kind=grid10 op=NudgeLeft geometry=match reopen=match api=match
+layout_browser kind=grid10 op=NudgeRight geometry=match reopen=match api=match
+layout_browser kind=grid10 op=Snap geometry=match reopen=match api=match
+layout_browser kind=grid33 op=Snap geometry=match reopen=match api=match
+--- 选区操作和本地工作流内存检查 ---
+test app::layout_tests::layout_browser_bridge ... ok
+test app::layout_tests::layout_grid_group_routes_and_boundary ... ok
+test app::layout_tests::layout_grid_release_resize_and_nudge ... layout_grid release=match resize=match nudge=match automatic=match manual=free undo=match
+test app::layout_tests::layout_local_graphs ... layout_local files=17 scopes=28 nodes=495 changed=219 noop=5 other_fields=unchanged undo=match redo=match submitted=0 written=0
+test app::layout_tests::layout_precision_legacy_undo_and_rejection ... ok
+test app::layout_tests::layout_right_click_and_blank ... layout_click node=match blank=match distribute=both pinned=match undo=match
+test app::layout_tests::layout_subgraph_scope_and_fractional_gaps ... ok
+layout_example=left+vertical api=byte_identical submitted=0
+--- 排列和网格吸附，隐藏窗口 ---
+layout_cycles=529 align=265 snap=264 undo=match redo=match submitted=0
+retained=13778 partial=265 rows_drawn=3996371 total_rows=22894650
+ui=0.12/0.29 tessellate=0.11/0.24 raster=0.10/1.69 composite=0.00/0.00 present=0.01/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.00/0.03 gpu_query=0.00/0.01 ms (p50/p95)
+probe: 16959 frames in 12.00s size=2160x1350 fps=1413.2 p50_ms=0.38 p95_ms=2.19 p99_ms=3.22
+samples=16959 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA 进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 351 filtered out; finished in 2.17s
+--- 原生绘制 ---
+layout_exact=68 partial=55
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 328 filtered out; finished in 14.17s
+--- 全量回归和工作流只读检查 ---
+test result: ok. 347 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 75.51s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 普通发行版清理前后 ---
+exe_sha256=4492C717EA13E5C8029ABF538A67288D2FA3DF5E347C15F101187A49648FE772
+before_after_png=match sha256=609B98995CF47CF9128A3B5FE5480316730B20884DF6FB425E449D71C797E47B

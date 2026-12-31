@@ -1,0 +1,70 @@
+视频工作流恢复与历史控件复核
+Windows x64，隔离 ComfyUI 0.45.0，前端包 1.58.5，Edge 无头对照
+RTX 5060 Laptop GPU 和 Intel UHD Graphics。计量只覆盖 Better-CUI 进程。
+运行方法见 embedded.md。浏览器仅接触合成素材。历史文件只读，未提交用户任务。
+发布版 SHA-256  C5898BAECDA5CD3DE9C0ED64A61B87DA7138A7EA3E2E3E734AED628B79CB92F6
+
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo test --release --locked --features metrics -- boardfix_ embedded_ api_import_ save_video_dynamic_format original_ --include-ignored --nocapture --test-threads=1
+本轮使用本地节点目录快照、输出目录和隔离 CPU 服务，指定单线程。
+test api_import::tests::api_import_legacy_load_video_upload ... ok
+test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+test app::board_tests::boardfix_overwritten_random_flag ... ok
+test app::original_tests::embedded_video_drag_play_and_restore ... embedded_video drag=match duplicate=focus viewer=match source=unchanged invalid=unchanged disconnected=unchanged plain=preview submitted=0
+test app::original_tests::embedded_video_history ... embedded_history_video files=150 canvas_rendered=136 api_rendered=2 placeholders=1 plain=12 ffprobe=match submitted=0
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 485 filtered out; finished in 17.09s
+
+embedded_browser type=png mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=png mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webp mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webp mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mp4 mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=mp4 mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mp4 legacy_upload=canvas_only inputs=match
+embedded_examples rgb_pixels=393216 canvas=byte_identical field_types=match source=unchanged
+
+合成短片用 FFmpeg 直接复制视频轨，分别封装 MOV 和 MP4，M4V 使用 MP4 容器。
+用同名 JSON 内容作为对照，三个恢复画布的 1440×900 PNG 与相应对照逐字节一致。
+换用不同文件名时工具栏文本会变化，工具栏以下也有 65 至 102 像素差异。
+另测超过 4 GiB 的模拟视频，禁止读取 mdat 正文。损坏画布没有回退到执行图。
+
+隐藏窗口 2160×1350，每轮 12 秒。两段均为项目计时短片，播放后点击打开工作流。
+合成例的完整画布逐字段核对，只有执行图的样例重新导出后核对。
+
+初测
+both
+embedded_hidden=true image_frames=5781 canvas_frames=4319 nodes=6 links=5 tabs=2 export=match submitted=0
+window_max_ms=15.32 over_16_67_ms=0 raster_max_ms=7.40 acquire_max_ms=0.10 submit_max_ms=1.59
+probe: 10101 frames in 12.00s size=2160x1350 fps=841.7 p50_ms=0.82 p95_ms=2.12 p99_ms=2.77
+samples=10101 peak_local_bytes=0 peak_nonlocal_bytes=0
+api
+embedded_hidden=true image_frames=5789 canvas_frames=4600 nodes=6 links=5 tabs=2 export=match submitted=0
+window_max_ms=12.76 over_16_67_ms=0 raster_max_ms=6.54 acquire_max_ms=0.17 submit_max_ms=1.67
+probe: 10390 frames in 12.00s size=2160x1350 fps=865.7 p50_ms=0.82 p95_ms=2.08 p99_ms=2.68
+samples=10390 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+修复后的复测，期间也在构建发布版
+both
+embedded_hidden=true image_frames=5002 canvas_frames=3343 nodes=6 links=5 tabs=2 export=match submitted=0
+window_max_ms=31.09 over_16_67_ms=10 raster_max_ms=29.82 acquire_max_ms=0.08 submit_max_ms=1.66
+probe: 8346 frames in 12.00s size=2160x1350 fps=695.4 p50_ms=0.91 p95_ms=2.69 p99_ms=6.17
+samples=8346 peak_local_bytes=0 peak_nonlocal_bytes=0
+api
+embedded_hidden=true image_frames=3715 canvas_frames=2555 nodes=6 links=5 tabs=2 export=match submitted=0
+window_max_ms=27.69 over_16_67_ms=5 raster_max_ms=23.01 acquire_max_ms=0.09 submit_max_ms=6.45
+probe: 6271 frames in 12.00s size=2160x1350 fps=522.6 p50_ms=1.39 p95_ms=3.53 p99_ms=5.70
+samples=6271 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+不能排除采样间隙的瞬时分配，桌面合成及模型推理进程不计入读数。
+
+已有工作流只读检查。17 份文件 SHA-256 复核未变。没有改写或运行原件。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+整图编译 12/17。三份缺必要节点，一份图库版本不兼容，一份为无输出草稿。
+额外只读对照同一历史输出中保存的节点和 API。按控件顺序和连线核对字段值。
+H3ConcatManifest 12 份每份 9 项相符，MossJSONPage 46 份每份 3 项相符。
+图库 31 份中有 27 份每份 10 项相符，4 份只有 random_mode 不符。
+这 4 份的列表与具名表都包含选图文本，执行图为布尔值。前端要求用户明确选择，
+不会自动更改旧文件。参数核对无法代替缺失的后端实现或证明当前插件可以执行。

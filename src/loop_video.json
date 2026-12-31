@@ -1,0 +1,335 @@
+{
+  "MiniMaxH3Loop": {
+    "input": {
+      "required": {
+        "model": [
+          "MODEL"
+        ],
+        "pad_clips": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 8
+          }
+        ]
+      },
+      "optional": {
+        "views": [
+          "INT",
+          {
+            "default": 2,
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rotate": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    },
+    "output": [
+      "MODEL"
+    ],
+    "output_name": [
+      "MODEL"
+    ]
+  },
+  "MiniMaxH3LoopDecode": {
+    "input": {
+      "required": {
+        "samples": [
+          "LATENT"
+        ],
+        "vae": [
+          "VAE"
+        ],
+        "audio_vae": [
+          "VAE"
+        ],
+        "pad_clips": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 8
+          }
+        ]
+      }
+    },
+    "output": [
+      "IMAGE",
+      "AUDIO"
+    ],
+    "output_name": [
+      "IMAGE",
+      "AUDIO"
+    ]
+  },
+  "MiniMaxH3LoopControlVideo": {
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE",
+          {}
+        ],
+        "fps": [
+          "FLOAT",
+          {
+            "default": 25.0,
+            "min": 1.0,
+            "max": 240.0,
+            "step": 1.0
+          }
+        ],
+        "length": [
+          "INT",
+          {
+            "default": 209,
+            "min": 22,
+            "max": 3600,
+            "step": 17
+          }
+        ],
+        "pad_clips": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 8
+          }
+        ],
+        "cycles": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ]
+      }
+    },
+    "output": [
+      "IMAGE"
+    ],
+    "output_name": [
+      "IMAGE"
+    ]
+  },
+  "LoopInterpolate": {
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE"
+        ],
+        "method": [
+          [
+            "FILM",
+            "RIFE 4.9"
+          ]
+        ],
+        "multiplier": [
+          "INT",
+          {
+            "default": 2,
+            "min": 2,
+            "max": 8
+          }
+        ],
+        "fps": [
+          "FLOAT",
+          {
+            "default": 24.0,
+            "min": 1.0,
+            "max": 240.0,
+            "step": 1.0
+          }
+        ]
+      }
+    },
+    "output": [
+      "IMAGE",
+      "FLOAT"
+    ],
+    "output_name": [
+      "IMAGE",
+      "fps"
+    ]
+  },
+  "MiniMaxH3ReferenceToVideo": {
+    "input": {
+      "required": {
+        "clip": [
+          "CLIP",
+          {}
+        ],
+        "prompt": [
+          "STRING",
+          {
+            "multiline": true,
+            "dynamicPrompts": true
+          }
+        ],
+        "width": [
+          "INT",
+          {
+            "default": 1344,
+            "min": 32,
+            "max": 16384,
+            "step": 32
+          }
+        ],
+        "height": [
+          "INT",
+          {
+            "default": 768,
+            "min": 32,
+            "max": 16384,
+            "step": 32
+          }
+        ],
+        "length": [
+          "INT",
+          {
+            "default": 124,
+            "min": 5,
+            "max": 3600,
+            "step": 17
+          }
+        ],
+        "ref_image_size": [
+          "COMBO",
+          {
+            "default": "match",
+            "multiselect": false,
+            "options": [
+              "match",
+              "max"
+            ]
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {}
+        ],
+        "audio_vae": [
+          "VAE",
+          {}
+        ],
+        "ref_images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_image": [
+                    "IMAGE",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "ref_image_",
+              "min": 0,
+              "max": 9
+            }
+          }
+        ],
+        "ref_videos": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_video": [
+                    "IMAGE",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "ref_video_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ],
+        "ref_video_audios": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_video_audio": [
+                    "AUDIO",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "ref_video_audio_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ],
+        "ref_audios": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_audio": [
+                    "AUDIO",
+                    {}
+                  ]
+                }
+              },
+              "prefix": "ref_audio_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ]
+      }
+    },
+    "output": [
+      "CONDITIONING",
+      "LATENT"
+    ],
+    "output_name": [
+      "positive",
+      "LATENT"
+    ]
+  },
+  "MMAudioTimelineSampler": {
+    "input": {
+      "required": {
+        "fps": [
+          "FLOAT",
+          {}
+        ],
+        "timeline": [
+          "STRING",
+          {
+            "multiline": true
+          }
+        ],
+        "seed": [
+          "INT",
+          {}
+        ],
+        "steps": [
+          "INT",
+          {}
+        ],
+        "cfg": [
+          "FLOAT",
+          {}
+        ]
+      }
+    }
+  }
+}

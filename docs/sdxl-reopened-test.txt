@@ -1,0 +1,65 @@
+--- 双层 SDXL 独立推理与 CPU 窗口，先于原图菜单改动 ---
+sequential_copy bytes=6938047466 sha256=match seconds=176.70
+sampling_frames=3910 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=9
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":5219016704,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,384,512,3]}
+ui=1.18/2.88 tessellate=0.29/0.58 raster=3.46/8.35 composite=0.00/0.00 present=1.62/3.47 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4004 frames in 33.33s size=2160x1350 fps=120.1 p50_ms=7.58 p95_ms=12.75 p99_ms=15.59
+samples=4004 peak_local_bytes=0 peak_nonlocal_bytes=0
+checkpoint-subgraph-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-subgraph-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-subgraph-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 8, 'decoder': 1, 'cuda_allocated': 5216657408, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 384, 512, 3]}
+device=cuda rgb_pixels=196608 changed=0 max_delta=0 mean=0.000000
+temporary_model=removed backend=stopped
+--- 隔离副本和 PNG 归属保护 ---
+test_backend_fingerprint_is_not_an_input (__main__.StagingTests.test_backend_fingerprint_is_not_an_input) ... ok
+test_bad_copy_does_not_publish_config (__main__.StagingTests.test_bad_copy_does_not_publish_config) ... ok
+test_empty_or_no_space (__main__.StagingTests.test_empty_or_no_space) ... ok
+test_single_file_and_no_replacement (__main__.StagingTests.test_single_file_and_no_replacement) ... ok
+test_unrelated_png_even_with_identical_pixels (__main__.StagingTests.test_unrelated_png_even_with_identical_pixels) ... ok
+Ran 5 tests in 0.059s
+OK
+--- 原图菜单真实输入、源文件与 CPU 缓存 ---
+test app::original_tests::original_decode_failure_keeps_running_node ... ok
+test app::original_tests::original_workflow_click_export_and_clear ... original_click source=sdxl size=512x384 export=byte_exact temp=removed submitted=0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 291 filtered out; finished in 0.19s
+offline_same_basename size=1440x900 changed=0 previous_build=match sha256=417F87590618C13C42E4644AECFA7A748B909D1D321783B0B116FDCB03CEDEE6
+preview_local=jpg source_digest=unchanged decoded=true
+preview_local=webp source_digest=unchanged decoded=true
+preview_local=png source_digest=unchanged decoded=true
+--- 原图菜单合入后，离线打开 SDXL PNG，指定外层实例的最终图 ---
+exposed_probe depth=1 visible_mesh_frames=1122
+ui=1.02/2.63 tessellate=0.31/0.73 raster=6.17/11.56 composite=0.00/0.00 present=1.70/3.39 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1122 frames in 12.01s size=2160x1350 fps=93.4 p50_ms=9.82 p95_ms=17.06 p99_ms=24.25
+samples=1122 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 另一次打开同张图的查看器 ---
+ui=0.16/0.35 tessellate=0.04/0.06 raster=1.16/7.49 composite=2.39/6.53 present=3.36/8.26 pack_after_blit=1.13/4.06 ms (p50/p95)
+probe: 1181 frames in 12.00s size=2160x1350 fps=98.4 p50_ms=9.01 p95_ms=20.14 p99_ms=29.73
+samples=1181 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 完整回归与用户原文件只读检查 ---
+test app::original_tests::original_decode_failure_keeps_running_node ... ok
+test app::original_tests::original_workflow_click_export_and_clear ... original_click source=fixture size=8x6 export=byte_exact temp=removed submitted=0
+test app::output_tests::runpath_local_preview_candidates ... runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+save_format=jpeg embedded=false prefix=match alerts=1 returned=768x512
+save_format=webp embedded=false prefix=match alerts=1 returned=768x512
+save_format=webp embedded=true prefix=match alerts=1 returned=768x512
+test result: ok. 294 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 92.40s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 281 filtered out; finished in 17.87s
+--- 三个独立采样窗口总计，共计两次构建 ---
+windows=3 samples_total=6307
+--- 普通发行版缓存清理后复核 ---
+exe_sha256=2603E1C818B4FA72FFF06E9E7825E682FDA79151E468662C0189E2E096FFDA6D
+before_after_png=match sha256=417F87590618C13C42E4644AECFA7A748B909D1D321783B0B116FDCB03CEDEE6

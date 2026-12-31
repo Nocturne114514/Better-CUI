@@ -1,0 +1,138 @@
+2026-12-31 Windows x64 / ComfyUI v0.45.0 / CPU rendering, 150% DPI
+Window metrics before SHA256 6754A1F049D5B99EA915AA80C8C168BE2959B3FECAFAB8446629A2B1D960C2AF
+Window metrics after SHA256 20267ABF5081CAA508843861150CE51062DD025CD3605A2BAC5F572A3972BFF4
+Ordinary release after SHA256 3A152E4886CD9B463F225669239F27DC86AC600DB40D86CA5D49D5415ACF84A2
+
+Fixed input. 26 frames/scene, first 2 excluded from P50, same 2160x1350 target.
+Independent registry rasterizer (0.3.0) vs local renderer, exact RGBA.
+Groups measured separately, not additive. Group timing columns = registry/local.
+Before
+test native::checks::panel::panel_audio_trace ... panel_trace scene=canvas exact=26 raster_p50_ms=1.904 submitted=0
+group=Rect exact=7 p50_ms=6.026/1.528
+group=Text exact=7 p50_ms=1.509/0.435
+group=Line exact=7 p50_ms=1.555/0.477
+group=Other exact=7 p50_ms=1.607/0.523
+panel_trace scene=audio exact=26 raster_p50_ms=2.527 submitted=0
+group=Rect exact=7 p50_ms=7.084/1.571
+group=Text exact=7 p50_ms=1.486/0.554
+group=Line exact=7 p50_ms=1.648/0.601
+group=Other exact=7 p50_ms=2.472/0.745
+panel_trace scene=small exact=26 raster_p50_ms=2.000 submitted=0
+group=Rect exact=7 p50_ms=5.412/1.374
+group=Text exact=7 p50_ms=1.018/0.377
+group=Line exact=7 p50_ms=1.232/0.409
+group=Other exact=7 p50_ms=1.998/0.758
+test native::checks::panel::panel_gradient_rows_match_reference ... panel_gradient frames=12 reference=exact
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 643 filtered out; finished in 2.47s
+
+After
+test app::catalog_tests::order::input_order_real_catalog ... input_order types=1176 reordered=794 files=17 scopes=28 nodes=495 params_match=13 compiled=12 submitted=0
+test app::catalog_tests::order::panel_catalog_rebuilds_widget_positions ... ok
+test native::checks::panel::panel_audio_trace ... panel_trace scene=canvas exact=26 raster_p50_ms=1.589 submitted=0
+group=Rect exact=7 p50_ms=5.454/1.278
+group=Text exact=7 p50_ms=1.218/0.432
+group=Line exact=7 p50_ms=1.199/0.421
+group=Other exact=7 p50_ms=1.348/0.515
+panel_trace scene=audio exact=26 raster_p50_ms=2.309 submitted=0
+branch_check outputs=4 compilable=0 selected=0 frames=26
+group=Rect exact=7 p50_ms=6.877/1.336
+group=Text exact=7 p50_ms=1.538/0.457
+group=Line exact=7 p50_ms=1.524/0.487
+group=Other exact=7 p50_ms=2.555/0.764
+panel_trace scene=small exact=26 raster_p50_ms=1.899 submitted=0
+branch_check outputs=2 compilable=1 selected=0 frames=26
+group=Rect exact=7 p50_ms=4.946/1.155
+group=Text exact=7 p50_ms=1.038/0.268
+group=Line exact=7 p50_ms=0.933/0.295
+group=Other exact=7 p50_ms=1.919/0.558
+test native::checks::panel::panel_gradient_rows_match_reference ... panel_gradient frames=12 reference=exact
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 637 filtered out; finished in 2.37s
+
+Paired metrics windows. No concurrent builds. Same offline sorted catalog and workflow.
+run=1 version=before
+branch_check outputs=4 compilable=0 selected=0 frames=2595
+retained=0 partial=0 rows_drawn=3503250 total_rows=3503250
+window_max_ms=17.15 over_16_67_ms=1 raster_max_ms=15.41 acquire_max_ms=0.07 submit_max_ms=5.55
+slowest_1pct_mean_ms n=26 gap=9.962 ui=2.418 multiline=1.160 tessellate=0.867 raster=6.335 acquire=0.000 present=0.320 submit=0.296 query=0.021 outside=0.022
+multiline_ms p50=0.169 p95=0.933 p99=1.207
+ui=0.85/1.87 tessellate=0.44/0.76 raster=2.70/4.57 composite=0.00/0.00 present=0.04/0.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.16 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 2595 frames in 12.00s size=2160x1350 fps=216.2 p50_ms=4.06 p95_ms=7.00 p99_ms=7.79
+samples=2595 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=2 version=after
+branch_check outputs=4 compilable=0 selected=0 frames=3948
+retained=0 partial=0 rows_drawn=5329800 total_rows=5329800
+window_max_ms=7.76 over_16_67_ms=0 raster_max_ms=6.57 acquire_max_ms=0.08 submit_max_ms=3.77
+slowest_1pct_mean_ms n=40 gap=4.745 ui=1.289 multiline=0.612 tessellate=0.486 raster=2.656 acquire=0.000 present=0.255 submit=0.237 query=0.015 outside=0.059
+multiline_ms p50=0.092 p95=0.465 p99=0.620
+ui=0.50/0.94 tessellate=0.33/0.42 raster=2.09/2.45 composite=0.00/0.00 present=0.04/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.08 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 3948 frames in 12.00s size=2160x1350 fps=329.0 p50_ms=3.00 p95_ms=3.71 p99_ms=4.14
+samples=3948 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=3 version=after
+branch_check outputs=4 compilable=0 selected=0 frames=3508
+retained=0 partial=0 rows_drawn=4735800 total_rows=4735800
+window_max_ms=8.55 over_16_67_ms=0 raster_max_ms=5.75 acquire_max_ms=0.07 submit_max_ms=3.06
+slowest_1pct_mean_ms n=36 gap=6.613 ui=1.883 multiline=0.832 tessellate=0.589 raster=3.516 acquire=0.000 present=0.473 submit=0.441 query=0.027 outside=0.152
+multiline_ms p50=0.115 p95=0.550 p99=0.790
+ui=0.57/1.22 tessellate=0.35/0.53 raster=2.25/3.03 composite=0.00/0.00 present=0.04/0.19 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.17 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 3508 frames in 12.00s size=2160x1350 fps=292.3 p50_ms=3.27 p95_ms=4.76 p99_ms=5.80
+samples=3508 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=4 version=before
+branch_check outputs=4 compilable=0 selected=0 frames=2338
+retained=0 partial=0 rows_drawn=3156300 total_rows=3156300
+window_max_ms=41.66 over_16_67_ms=32 raster_max_ms=25.19 acquire_max_ms=0.09 submit_max_ms=2.29
+slowest_1pct_mean_ms n=24 gap=25.819 ui=6.271 multiline=3.435 tessellate=2.007 raster=17.210 acquire=0.000 present=0.237 submit=0.210 query=0.021 outside=0.093
+multiline_ms p50=0.190 p95=1.055 p99=1.797
+ui=0.91/2.11 tessellate=0.46/0.82 raster=2.87/5.01 composite=0.00/0.00 present=0.05/0.33 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.31 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2338 frames in 12.00s size=2160x1350 fps=194.8 p50_ms=4.46 p95_ms=7.75 p99_ms=19.02
+samples=2338 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=5 version=before
+branch_check outputs=4 compilable=0 selected=0 frames=2942
+retained=0 partial=0 rows_drawn=3971700 total_rows=3971700
+window_max_ms=10.70 over_16_67_ms=0 raster_max_ms=5.21 acquire_max_ms=0.08 submit_max_ms=1.40
+slowest_1pct_mean_ms n=30 gap=7.014 ui=2.172 multiline=1.113 tessellate=0.658 raster=4.066 acquire=0.000 present=0.073 submit=0.053 query=0.016 outside=0.046
+multiline_ms p50=0.157 p95=0.684 p99=0.873
+ui=0.76/1.36 tessellate=0.43/0.56 raster=2.71/3.48 composite=0.00/0.00 present=0.04/0.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.09 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2942 frames in 12.00s size=2160x1350 fps=245.2 p50_ms=3.99 p95_ms=5.23 p99_ms=6.32
+samples=2942 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=6 version=after
+branch_check outputs=4 compilable=0 selected=0 frames=3383
+retained=0 partial=0 rows_drawn=4567050 total_rows=4567050
+window_max_ms=9.95 over_16_67_ms=0 raster_max_ms=5.04 acquire_max_ms=0.07 submit_max_ms=3.52
+slowest_1pct_mean_ms n=34 gap=7.108 ui=2.184 multiline=1.099 tessellate=0.700 raster=4.008 acquire=0.000 present=0.200 submit=0.171 query=0.022 outside=0.016
+multiline_ms p50=0.128 p95=0.603 p99=0.835
+ui=0.61/1.22 tessellate=0.39/0.53 raster=2.34/3.10 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.07 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 3383 frames in 12.00s size=2160x1350 fps=281.9 p50_ms=3.44 p95_ms=4.73 p99_ms=5.95
+samples=3383 peak_local_bytes=0 peak_nonlocal_bytes=0
+median version=before p50_ms=4.06 p95_ms=7.00 p99_ms=7.79
+median version=after p50_ms=3.27 p95_ms=4.73 p99_ms=5.80
+workflow_unchanged=true submitted=0
+
+DXGI queries, frontend process only, before=7875 after=10839 total=18714
+Gaps >16.67 ms before=33/7872 after=0/10836
+
+cargo fmt --check
+cargo clippy --release --locked --all-targets --all-features -- -D warnings
+test result: ok. 566 passed; 0 failed; 81 ignored; 0 measured; 0 filtered out; finished in 70.42s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 646 filtered out; finished in 0.62s
+
+Post-build offline audit
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+Before metrics vs ordinary release, sorted catalog, 17 files, 28 PNG hashes equal.
+Local workflow input hashes unchanged. No user job submitted.

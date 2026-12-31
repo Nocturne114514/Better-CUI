@@ -1,0 +1,71 @@
+节点选择器、分类与预览复测
+Windows x64 / Rust release / ComfyUI 0.45.0 CPU / 前端 1.58.5 / 简体中文 Edge
+使用隔离服务 127.0.0.1:18189，启用 ShotDetect 和 MMAudio。浏览器仅用于对照。
+原始 17 份工作流 SHA-256 逐文件复核未变，只在内存中读取。无提交，无写回。
+只有隔离样例会执行。以下结果不代表用户模型可以直接运行。
+
+Rust 回归
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo test --release --locked --features metrics -- picker_ finder_ relink_ catalog_ choice_ number_ legacy_route_ dynamic_ autogrow_ missing_ --include-ignored --test-threads=1 --nocapture
+test app::picker::tests::picker_every_preview ... picker_previews classes=1179 rendered=1179 modified=0 submitted=0
+picker_local files=17 nodes=495 first=459 outside_catalog=36 submitted=0 written=0
+test app::tests::picker_backend_pixels ... picker_pixels=393216 invert_max_delta=1
+test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 444 filtered out; finished in 19.01s
+目录外 36 个实例包含其他本地类型及子图等情况，不能当作 36 个缺少的插件。
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+12/17 份原件可编译，未执行。
+
+原版简体中文节点目录对照
+scripts/compat/picker_filters.py
+类型与别名按集合对照，来源和完整分类显示路径按字符串对照。
+类型查询仅比较两端都来自后端、且在原版当前设置下可见的类。别名核对第一项。
+input classes=1176 changed=0
+output classes=1176 changed=0
+source classes=1176 changed=0
+category classes=1176 changed=0
+aliases classes=1176 changed=0
+i:IMAGE matches=420 changed=0
+o:MASK matches=64 changed=0
+i:MODEL o:MODEL matches=118 changed=0
+i:LATENT o:IMAGE matches=17 changed=0
+i:CLIP o:CONDITIONING matches=46 changed=0
+i:STRING matches=399 changed=0
+o:AUDIO matches=64 changed=0
+i:COMBO matches=492 changed=0
+o:VIDEO matches=158 changed=0
+reverse colors first=ImageInvert
+txt2img first=KSampler
+
+原版拖动与重开
+scripts/compat/picker.py
+forward links=6 endpoints=match reopened=match
+picker-browser nodes=7 source=match browser_resaved=match
+picker-forward nodes=7 source=match browser_resaved=match
+reverse links=5 endpoints=match reopened=match
+picker-run nodes=7 source=match browser_resaved=match
+
+隐藏窗口连续测量
+Windows DXGI，NVIDIA GeForce RTX 5060 Laptop GPU 与 Intel UHD Graphics。
+仅覆盖本进程各适配器节点 0 的已采样时刻，不包含桌面合成、浏览器或模型服务。
+帧率为隐藏窗口提交速率。测试时启用 metrics，发布包不带该功能。
+IMAGE 输出拖到空白，滚动匹配的输入端口
+picker_entries=522 row=494 unmodified=true
+probe: 2834 frames in 12.00s size=2160x1350 fps=236.1 p50_ms=3.76 p95_ms=6.48 p99_ms=9.08
+samples=2834 peak_local_bytes=0 peak_nonlocal_bytes=0
+分类 image + 输出 IMAGE，滚动节点和默认预览
+picker_entries=81 row=75 unmodified=true
+probe: 3154 frames in 12.01s size=2160x1350 fps=262.7 p50_ms=3.08 p95_ms=5.81 p99_ms=7.95
+samples=3154 peak_local_bytes=0 peak_nonlocal_bytes=0
+总计 5988 次采样，进程本地、非本地峰值均为 0 B。
+
+cargo build --release --locked
+发布程序 SHA-256 c22e0288ffef14873208e3186b3db974b13b3ece84e84aeeeea355ecae275ccd
+examples/lora-stack.json --inspect 2 的两种构建输出 PNG 逐字节相同。
+PNG SHA-256 428617b6141dd3ae1dcb68f50017a192dfadb34090d58b9397405f527939ed98
+选择器截图 SHA-256 ccee9f7260bfdeb0aafaccbcfc7db899ef082d5ee7aac369061252669add2a4c
+
+边界
+完整拼写容错与模糊排序、用户浏览器内隐藏设置、蓝图、收藏、插件自定义页面未逐项核验。
+逐项渲染仅验证默认节点预览可生成、与选择同步且不改动文档，未逐张与原版像素比较。

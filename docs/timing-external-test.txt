@@ -1,0 +1,133 @@
+2026-12-30 · Windows x64 · release · metrics
+同一段编号视频，由项目 scripts/compat/film.py 将 examples/timing.mp4 的视频轨制成 VP9 WebM、H.264 MKV。
+原封装的时长冲突由对照版本验证。对照只调整每包 duration，比较 PTS 和逐包压缩字节哈希。
+浏览器使用视频元素，未加载工作流界面。mismatch 列出期望和实测的零基帧号。
+Rust 两种输入各跑两种封装，测试逐帧前进后退、保持区间、恢复、卡顿追帧及相同中点的画面编号。
+启动和关闭子进程的不可用读数单列，未计入有效样本。音频、驱动采样间隙和桌面合成不在显存结论中。
+
+scripts/compat/video_timing.py --rust
+Edge 159.0.4402.78
+.webm packet_payloads_and_pts=match durations_ms= [70, 230, 40, 120, 260, 60, 170, 50, 90, 210, 180, 170, 290, 60, 40, 30, 40, 130, 150, 90, 30]
+webm original midpoint_seeks=21 mismatch=[(6, 5), (7, 5), (8, 7), (14, 13), (15, 13), (16, 13), (17, 13)]
+webm durations midpoint_seeks=21 mismatch=[]
+.mkv packet_payloads_and_pts=match durations_ms= [70, 230, 40, 120, 260, 60, 170, 50, 90, 210, 180, 170, 290, 60, 40, 30, 40, 130, 150, 90, 30]
+mkv original midpoint_seeks=21 mismatch=[(6, 5), (7, 5), (14, 13), (15, 13)]
+mkv durations midpoint_seeks=21 mismatch=[]
+Rust timing
+test media::timing_tests::external_vfr_numbered_frames ... vfr_seek source=vp9-webm exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=vp9-webm order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=vp9-webm seeks=21 order=match
+vfr_resume source=vp9-webm first_hold_ms=40 average_fps=8.367
+vfr_seek source=h264-mkv exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=h264-mkv order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=h264-mkv seeks=21 order=match
+vfr_resume source=h264-mkv first_hold_ms=40 average_fps=8.367
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 535 filtered out; finished in 7.11s
+Rust control
+test media::timing_tests::external_vfr_numbered_frames ... vfr_seek source=vp9-webm exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=vp9-webm order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=vp9-webm seeks=21 order=match
+vfr_resume source=vp9-webm first_hold_ms=40 average_fps=8.367
+vfr_seek source=h264-mkv exact=21 seeks=9 steps=41 tail_ms=30
+vfr_stream source=h264-mkv order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_midpoint source=h264-mkv seeks=21 order=match
+vfr_resume source=h264-mkv first_hold_ms=40 average_fps=8.367
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 535 filtered out; finished in 7.50s
+
+WEBM · 隐藏窗口
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_ffprobe_poster_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+ffprobe_decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+poster_samples=49 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=22
+poster_decoder_samples=22 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=5047 canvas_frames=2542 nodes=6 links=5 tabs=2 export=match submitted=0
+probe: 7590 frames in 12.00s size=2160x1350 fps=632.5 p50_ms=0.85 p95_ms=3.62 p99_ms=4.89
+samples=7590 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=37
+decoder_samples=4540 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+
+WEBM · 暂停、播放和临时文件回收
+external playing=false frames=1 closed=true
+samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+decoder_samples=13 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+external playing=true frames=21 closed=true
+samples=48 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+decoder_samples=30 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+ffprobe_samples=31 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+ffprobe_decoder_samples=12 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_samples=31 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=13
+poster_decoder_samples=13 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=56320 match=true temp_files_released=2
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.43s
+
+MKV · 隐藏窗口
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_ffprobe_poster_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+ffprobe_decoder_samples=12 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+poster_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+poster_decoder_samples=12 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=4472 canvas_frames=1897 nodes=6 links=5 tabs=2 export=match submitted=0
+probe: 6370 frames in 12.00s size=2160x1350 fps=530.6 p50_ms=0.93 p95_ms=5.05 p99_ms=6.86
+samples=6370 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=38
+decoder_samples=4112 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+
+MKV · 暂停、播放和临时文件回收
+external playing=false frames=1 closed=true
+samples=31 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=13
+decoder_samples=15 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+external playing=true frames=21 closed=true
+samples=49 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+decoder_samples=31 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+ffprobe_samples=33 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+ffprobe_decoder_samples=13 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_samples=35 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=14
+poster_decoder_samples=15 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=56320 match=true temp_files_released=2
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.46s
+
+常规回归及本机快照检查
+test result: ok. 467 passed; 0 failed; 69 ignored; 0 measured; 0 filtered out; finished in 79.93s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 535 filtered out; finished in 0.40s
+
+cargo fmt --check 通过
+cargo clippy --release --locked --all-features --all-targets -- -D warnings 通过
+普通发行版 SHA-256 53422493F5693B3FC9D849012AA8F9EF0A3D797E5D910012628B8FCD6DF4B45A
+清理编译缓存前后，渐变工作流、WebM 和 MKV 播放器三组渲染的 PNG 分别逐字节一致。

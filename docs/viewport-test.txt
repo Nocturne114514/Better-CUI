@@ -1,0 +1,165 @@
+原生窗口基线，按场景列出阶段计时、提交间隔和显存采样
+100 水平
+ui=0.70/1.26 tessellate=0.68/1.25 raster=20.66/28.00 composite=3.05/4.03 present=2.29/3.56 ms (p50/p95)
+probe: 473 frames in 12.02s size=2160x1350 fps=39.3 p50_ms=27.93 p95_ms=36.79 p99_ms=39.54
+samples=473 peak_local_bytes=0 peak_nonlocal_bytes=0
+1,000 水平
+ui=2.64/3.09 tessellate=2.39/2.80 raster=15.71/17.36 composite=2.74/3.55 present=2.30/2.94 ms (p50/p95)
+probe: 455 frames in 12.01s size=2160x1350 fps=37.9 p50_ms=26.07 p95_ms=28.59 p99_ms=29.67
+samples=455 peak_local_bytes=0 peak_nonlocal_bytes=0
+5,000 水平
+ui=12.34/13.87 tessellate=9.66/10.87 raster=41.92/46.25 composite=2.87/3.50 present=39.44/48.38 ms (p50/p95)
+probe: 112 frames in 12.02s size=2160x1350 fps=9.3 p50_ms=107.04 p95_ms=108.26 p99_ms=108.56
+samples=112 peak_local_bytes=0 peak_nonlocal_bytes=0
+1,000 交叉
+ui=5.82/8.96 tessellate=4.83/6.21 raster=42.07/55.09 composite=5.24/6.34 present=50.81/59.00 ms (p50/p95)
+probe: 110 frames in 12.08s size=2160x1350 fps=9.1 p50_ms=109.54 p95_ms=112.48 p99_ms=116.95
+samples=110 peak_local_bytes=0 peak_nonlocal_bytes=0
+真实主图 59 节点
+ui=0.66/0.94 tessellate=0.59/1.30 raster=11.03/13.58 composite=3.05/3.89 present=2.40/3.04 ms (p50/p95)
+probe: 641 frames in 12.01s size=2160x1350 fps=53.4 p50_ms=18.15 p95_ms=21.52 p99_ms=23.86
+samples=641 peak_local_bytes=0 peak_nonlocal_bytes=0
+本轮原生窗口
+渐变画布
+ui=0.27/0.46 tessellate=0.25/0.42 raster=10.21/13.51 composite=0.00/0.00 present=2.52/4.19 ms (p50/p95)
+probe: 852 frames in 12.00s size=2160x1350 fps=71.0 p50_ms=13.73 p95_ms=17.64 p99_ms=19.75
+samples=852 peak_local_bytes=0 peak_nonlocal_bytes=0
+遮罩编辑
+ui=0.20/0.30 tessellate=0.05/0.09 raster=2.48/3.59 composite=13.84/17.05 present=2.62/4.42 ms (p50/p95)
+probe: 596 frames in 12.01s size=2160x1350 fps=49.6 p50_ms=19.83 p95_ms=23.78 p99_ms=26.41
+samples=596 peak_local_bytes=0 peak_nonlocal_bytes=0
+子图
+ui=0.22/0.38 tessellate=0.18/0.34 raster=3.96/5.35 composite=0.00/0.00 present=2.65/4.13 ms (p50/p95)
+probe: 1579 frames in 12.01s size=2160x1350 fps=131.5 p50_ms=7.35 p95_ms=9.74 p99_ms=11.61
+samples=1579 peak_local_bytes=0 peak_nonlocal_bytes=0
+模型库
+ui=0.36/0.55 tessellate=0.34/0.54 raster=11.58/14.52 composite=0.00/0.00 present=2.55/3.36 ms (p50/p95)
+probe: 775 frames in 12.01s size=2160x1350 fps=64.5 p50_ms=15.16 p95_ms=18.43 p99_ms=19.95
+samples=775 peak_local_bytes=0 peak_nonlocal_bytes=0
+提示词列表
+ui=1.52/2.88 tessellate=0.25/0.46 raster=5.87/8.05 composite=0.00/0.00 present=2.53/3.47 ms (p50/p95)
+probe: 1086 frames in 12.01s size=2160x1350 fps=90.4 p50_ms=10.58 p95_ms=14.20 p99_ms=21.09
+samples=1086 peak_local_bytes=0 peak_nonlocal_bytes=0
+LoRA 参数
+ui=0.26/0.41 tessellate=0.28/0.50 raster=5.60/7.99 composite=0.00/0.00 present=2.52/4.00 ms (p50/p95)
+probe: 1284 frames in 12.01s size=2160x1350 fps=106.9 p50_ms=8.94 p95_ms=12.24 p99_ms=14.53
+samples=1284 peak_local_bytes=0 peak_nonlocal_bytes=0
+四图查看器
+ui=0.12/0.19 tessellate=0.03/0.04 raster=4.19/6.53 composite=15.29/19.61 present=3.12/5.48 ms (p50/p95)
+probe: 504 frames in 12.02s size=2160x1350 fps=41.9 p50_ms=23.74 p95_ms=29.04 p99_ms=31.71
+samples=504 peak_local_bytes=0 peak_nonlocal_bytes=0
+画布内视频
+ui=0.52/0.92 tessellate=0.79/1.58 raster=11.09/15.84 composite=0.00/0.00 present=3.32/5.91 ms (p50/p95)
+probe: 705 frames in 12.01s size=2160x1350 fps=58.7 p50_ms=16.30 p95_ms=22.81 p99_ms=27.04
+samples=705 peak_local_bytes=0 peak_nonlocal_bytes=0
+视频查看器
+ui=0.21/0.38 tessellate=0.05/0.07 raster=3.69/5.78 composite=17.59/21.37 present=4.23/6.27 ms (p50/p95)
+probe: 452 frames in 12.02s size=2160x1350 fps=37.6 p50_ms=26.23 p95_ms=31.69 p99_ms=35.80
+samples=452 peak_local_bytes=0 peak_nonlocal_bytes=0
+运行队列
+ui=0.78/1.22 tessellate=0.64/1.30 raster=12.03/16.99 composite=0.00/0.00 present=3.76/5.96 ms (p50/p95)
+probe: 670 frames in 12.02s size=2160x1350 fps=55.8 p50_ms=17.97 p95_ms=24.19 p99_ms=25.66
+samples=670 peak_local_bytes=0 peak_nonlocal_bytes=0
+100 水平
+ui=0.71/1.66 tessellate=1.06/1.99 raster=14.13/27.18 composite=0.00/0.00 present=3.43/6.06 ms (p50/p95)
+probe: 611 frames in 12.01s size=2160x1350 fps=50.9 p50_ms=19.39 p95_ms=35.35 p99_ms=39.69
+samples=611 peak_local_bytes=0 peak_nonlocal_bytes=0
+500 水平
+ui=0.68/1.24 tessellate=0.81/1.33 raster=4.88/8.00 composite=0.00/0.00 present=2.92/5.25 ms (p50/p95)
+probe: 1162 frames in 12.00s size=2160x1350 fps=96.8 p50_ms=9.72 p95_ms=15.26 p99_ms=18.40
+samples=1162 peak_local_bytes=0 peak_nonlocal_bytes=0
+1,000 水平
+ui=0.96/1.91 tessellate=0.81/1.62 raster=4.65/8.83 composite=0.00/0.00 present=2.76/5.13 ms (p50/p95)
+probe: 1135 frames in 12.00s size=2160x1350 fps=94.6 p50_ms=10.03 p95_ms=16.25 p99_ms=19.31
+samples=1135 peak_local_bytes=0 peak_nonlocal_bytes=0
+5,000 水平
+ui=3.54/7.10 tessellate=2.19/3.66 raster=9.00/14.79 composite=0.00/0.00 present=2.81/5.35 ms (p50/p95)
+probe: 605 frames in 12.02s size=2160x1350 fps=50.3 p50_ms=18.58 p95_ms=28.41 p99_ms=31.70
+samples=605 peak_local_bytes=0 peak_nonlocal_bytes=0
+1,000 交叉
+ui=1.31/1.80 tessellate=1.51/2.30 raster=11.25/13.92 composite=0.00/0.00 present=2.56/3.42 ms (p50/p95)
+probe: 691 frames in 12.02s size=2160x1350 fps=57.5 p50_ms=16.91 p95_ms=20.50 p99_ms=22.66
+samples=691 peak_local_bytes=0 peak_nonlocal_bytes=0
+真实主图 59 节点
+ui=0.41/0.72 tessellate=0.51/1.21 raster=6.25/10.31 composite=0.00/0.00 present=2.52/4.65 ms (p50/p95)
+probe: 1110 frames in 12.00s size=2160x1350 fps=92.5 p50_ms=10.28 p95_ms=16.28 p99_ms=19.86
+samples=1110 peak_local_bytes=0 peak_nonlocal_bytes=0
+原版浏览器
+Edge 159.0.4402.78
+synthetic nodes=100 edges=90
+crossings=False {"nodes": 100, "links": 90, "width": 2160, "height": 1350, "minVisible": 81, "visible": 100, "issued": 273, "painted": 273, "seconds": 12.02, "fps": 22.7, "p50_ms": 41.5, "p95_ms": 65.4, "p99_ms": 70.1}
+synthetic nodes=1000 edges=966
+crossings=False {"nodes": 1000, "links": 966, "width": 2160, "height": 1350, "minVisible": 870, "visible": 1000, "issued": 33, "painted": 33, "seconds": 12.14, "fps": 2.7, "p50_ms": 366.5, "p95_ms": 424.4, "p99_ms": 455.5}
+synthetic nodes=1000 edges=966
+crossings=True {"nodes": 1000, "links": 966, "width": 2160, "height": 1350, "minVisible": 870, "visible": 1000, "issued": 35, "painted": 35, "seconds": 12.05, "fps": 2.9, "p50_ms": 338.1, "p95_ms": 380.4, "p99_ms": 393}
+synthetic nodes=5000 edges=4924
+crossings=False {"nodes": 5000, "links": 4924, "width": 2160, "height": 1350, "minVisible": 4355, "visible": 5000, "issued": 8, "painted": 8, "seconds": 12.14, "fps": 0.7, "p50_ms": 1520.6, "p95_ms": 1814.8, "p99_ms": 1814.8}
+
+像素对照
+100 mean_abs 0.0263 max 182 pixels_gt8 270 gt32 270
+1000 mean_abs 0.6354 max 198 pixels_gt8 12197 gt32 9377
+gradient mean_abs 0.0001 max 1 pixels_gt8 0 gt32 0
+subgraph mean_abs 0.0001 max 1 pixels_gt8 0 gt32 0
+prompts mean_abs 0.0001 max 1 pixels_gt8 0 gt32 0
+
+空闲与运动
+synthetic nodes=1000 edges=966
+idle wall_s=12.01 cpu_s=0.828 single_core_pct=6.89 ws_peak_MiB=76.6 private_max_MiB=63.3
+motion wall_s=12.22 cpu_s=11.297 single_core_pct=92.44 ws_peak_MiB=78.9 private_max_MiB=65.8
+
+原版指针键盘
+{"original": {"pos": [0, 0], "zoom": 1, "anchor": [550, 210]}, "dragged": {"pos": [45, 30], "zoom": 1, "anchor": [550, 210]}, "undo": {"pos": [0, 0], "zoom": 1, "anchor": [550, 210]}, "redo": {"pos": [45, 30], "zoom": 1, "anchor": [550, 210]}, "wheel": {"pos": [45, 30], "zoom": 1.1, "anchor": [550, 210]}}
+
+Rust 指针键盘
+   Compiling Better-CUI v0.1.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 13.54s
+     Running unittests src\main.rs (target\release\deps\Better_CUI-bbf1d45604c9beba.exe)
+
+running 1 test
+drag=45/30 undo=0/0 redo=45/30 wheel_zoom=1.10000 anchor_error=0.000031
+test app::tests::viewport_drag_keyboard_and_zoom ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.01s
+
+
+验证结果
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.61s
+model_audit files=12 bindings=90 changed=67 unavailable=23 rejected=0 via_parent=6
+output_index_audit repaired_copies=2 ports=4
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+promoted nodes=6 source=match browser_resaved=match
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+单项 5000 节点水平链条
+ui=2.96/3.55 tessellate=1.79/2.80 raster=7.36/8.66 composite=0.00/0.00 present=2.31/2.88 ms (p50/p95)
+probe: 802 frames in 12.01s size=2160x1350 fps=66.8 p50_ms=14.65 p95_ms=17.34 p99_ms=18.28
+samples=802 peak_local_bytes=0 peak_nonlocal_bytes=0
+修正重绘循环前的 CPU
+synthetic nodes=1000 edges=966
+idle wall_s=12.06 cpu_s=11.406 single_core_pct=94.62 ws_peak_MiB=79.5 private_max_MiB=66.3
+motion wall_s=12.16 cpu_s=11.562 single_core_pct=95.09 ws_peak_MiB=81.0 private_max_MiB=69.3
+
+修正后普通发行版复测
+synthetic nodes=1000 edges=966
+idle wall_s=12.00 cpu_s=0.000 single_core_pct=0.00 ws_peak_MiB=76.1 private_max_MiB=55.5
+motion wall_s=16.07 cpu_s=11.812 single_core_pct=73.50 ws_peak_MiB=80.3 private_max_MiB=67.0
+
+修正后交叉连线复测
+ui=1.81/2.60 tessellate=2.07/3.22 raster=16.23/20.33 composite=0.00/0.00 present=3.62/4.84 ms (p50/p95)
+probe: 487 frames in 12.01s size=2160x1350 fps=40.5 p50_ms=24.00 p95_ms=30.19 p99_ms=34.42
+samples=487 peak_local_bytes=0 peak_nonlocal_bytes=0
+最终测试
+test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.17s

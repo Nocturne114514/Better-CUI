@@ -1,0 +1,173 @@
+{
+  "MMAudioModelLoader": {
+    "input": {
+      "required": {
+        "mmaudio_model": [
+          []
+        ],
+        "base_precision": [
+          [
+            "fp16",
+            "fp32",
+            "bf16"
+          ],
+          {
+            "default": "fp16"
+          }
+        ]
+      }
+    },
+    "output": [
+      "MMAUDIO_MODEL"
+    ],
+    "output_name": [
+      "mmaudio_model"
+    ],
+    "display_name": "MMAudio ModelLoader",
+    "output_node": false
+  },
+  "MMAudioFeatureUtilsLoader": {
+    "input": {
+      "required": {
+        "vae_model": [
+          []
+        ],
+        "synchformer_model": [
+          []
+        ],
+        "clip_model": [
+          []
+        ]
+      },
+      "optional": {
+        "bigvgan_vocoder_model": [
+          "VOCODER_MODEL"
+        ],
+        "mode": [
+          [
+            "16k",
+            "44k"
+          ],
+          {
+            "default": "44k"
+          }
+        ],
+        "precision": [
+          [
+            "fp16",
+            "fp32",
+            "bf16"
+          ],
+          {
+            "default": "fp16"
+          }
+        ]
+      }
+    },
+    "output": [
+      "MMAUDIO_FEATUREUTILS"
+    ],
+    "output_name": [
+      "mmaudio_featureutils"
+    ],
+    "display_name": "MMAudio FeatureUtilsLoader",
+    "output_node": false
+  },
+  "MMAudioSampler": {
+    "input": {
+      "required": {
+        "mmaudio_model": [
+          "MMAUDIO_MODEL"
+        ],
+        "feature_utils": [
+          "MMAUDIO_FEATUREUTILS"
+        ],
+        "duration": [
+          "FLOAT",
+          {
+            "default": 8,
+            "step": 0.01
+          }
+        ],
+        "steps": [
+          "INT",
+          {
+            "default": 25,
+            "step": 1
+          }
+        ],
+        "cfg": [
+          "FLOAT",
+          {
+            "default": 4.5,
+            "step": 0.1
+          }
+        ],
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615
+          }
+        ],
+        "prompt": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "negative_prompt": [
+          "STRING",
+          {
+            "default": "",
+            "multiline": true
+          }
+        ],
+        "mask_away_clip": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "force_offload": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      },
+      "optional": {
+        "images": [
+          "IMAGE"
+        ]
+      }
+    },
+    "output": [
+      "AUDIO"
+    ],
+    "output_name": [
+      "audio"
+    ],
+    "display_name": "MMAudio Sampler",
+    "output_node": false
+  },
+  "MMAudioVoCoderLoader": {
+    "input": {
+      "required": {
+        "vocoder_model": [
+          []
+        ]
+      }
+    },
+    "output": [
+      "VOCODER_MODEL"
+    ],
+    "output_name": [
+      "mmaudio_vocoder"
+    ],
+    "display_name": "MMAudio VoCoderLoader",
+    "output_node": false
+  }
+}

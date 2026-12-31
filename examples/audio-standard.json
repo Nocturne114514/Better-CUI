@@ -1,0 +1,426 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MMAudioModelLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        340,
+        116
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mmaudio_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mmaudio_model"
+          }
+        },
+        {
+          "name": "base_precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "base_precision"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mmaudio_model",
+          "type": "MMAUDIO_MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MMAudioModelLoader"
+      },
+      "widgets_values": [
+        "example-model.safetensors",
+        "bf16"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "MMAudioVoCoderLoader",
+      "pos": [
+        0,
+        177
+      ],
+      "size": [
+        340,
+        104
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vocoder_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vocoder_model"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mmaudio_vocoder",
+          "type": "VOCODER_MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MMAudioVoCoderLoader"
+      },
+      "widgets_values": [
+        "example-vocoder.pth"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "MMAudioFeatureUtilsLoader",
+      "pos": [
+        0,
+        342
+      ],
+      "size": [
+        340,
+        190
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bigvgan_vocoder_model",
+          "type": "VOCODER_MODEL",
+          "link": 2
+        },
+        {
+          "name": "vae_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_model"
+          }
+        },
+        {
+          "name": "synchformer_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "synchformer_model"
+          }
+        },
+        {
+          "name": "clip_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "clip_model"
+          }
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mmaudio_featureutils",
+          "type": "MMAUDIO_FEATUREUTILS",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MMAudioFeatureUtilsLoader"
+      },
+      "widgets_values": [
+        "example-vae.pth",
+        "example-sync.pth",
+        "example-clip.safetensors",
+        "44k",
+        "fp16"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "EmptyImage",
+      "pos": [
+        0,
+        596
+      ],
+      "size": [
+        340,
+        158
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        64,
+        64,
+        24,
+        4212576
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MMAudioTimelineSampler",
+      "title": "音频时间线 · 雨中车站",
+      "pos": [
+        468,
+        98
+      ],
+      "size": [
+        450,
+        380
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mmaudio_model",
+          "type": "MMAUDIO_MODEL",
+          "link": 1
+        },
+        {
+          "name": "feature_utils",
+          "type": "MMAUDIO_FEATUREUTILS",
+          "link": 3
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "timeline",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "timeline"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        4.0,
+        "0-1: 清晨雨滴落在车站的棚顶\n  远处有轻微脚步声。\n1-3: 列车进站，轮轨声渐强\n3-6: 车门打开，传来短促的提示音",
+        73,
+        "fixed",
+        25,
+        4.5
+      ],
+      "widgets_values_named": {
+        "fps": 4.0,
+        "timeline": "0-1: 清晨雨滴落在车站的棚顶\n  远处有轻微脚步声。\n1-3: 列车进站，轮轨声渐强\n3-6: 车门打开，传来短促的提示音",
+        "seed": 73,
+        "control_after_generate": "fixed",
+        "steps": 25,
+        "cfg": 4.5
+      }
+    },
+    {
+      "id": 6,
+      "type": "PreviewAudio",
+      "pos": [
+        965,
+        98
+      ],
+      "size": [
+        310,
+        245
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "MMAUDIO_MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "VOCODER_MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      1,
+      "MMAUDIO_FEATUREUTILS"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      2,
+      "IMAGE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

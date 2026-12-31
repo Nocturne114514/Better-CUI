@@ -1,0 +1,66 @@
+分线点、曲线与叠放选择    Windows x64    2026-12-30
+普通发行版 SHA-256    AEFF63A8B4BAE09D3A6C7992746B54B54714D7FA1CB1169EDB79308694C2B4EC
+docs/stacked-reroutes.png    2DAC4A627F1D4A3FD50034D36AEF9FEBB5633648A2BFADD83B0863A3CBB70D83
+docs/floating-input.png    4D0CE67F646E45061C019F86D31F99F517BA5770F79009B7B1189FB18AA2F8B0
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一窗口将 BETTER_CUI_TEXT_WORKFLOWS 指向工作流目录。
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  test result: ok. 416 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 113.15s
+  独立服务的 tiny_live_inference_roundtrip 本轮未运行。
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份本机原件 SHA-256 集合未变，仅在内存读取及编译，未向后端提交。
+
+原版前端与 Rust 输入回放
+  $env:BETTER_CUI_STACK_EXPORT = '1'
+  cargo test --release --locked --features metrics stacked_ -- --test-threads=1 --nocapture
+  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.90s
+  stacked_rust cases=75 blocked=6 undo=match redo=match submitted=0
+  stacked_curves segments=27 scales=3 controls=match opacity=match hit=match
+  test route_view::tests::stacked_input_piece_order ... ok
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/stacked_reroutes.py
+  stacked_paths fixtures=3 segments=27 alpha=match controls=match
+  stacked_browser cases=75 blocked=6 hover_vs_drop=30 topology=match reopen=match submitted=0
+  3 份图共 27 段，读取原版 Canvas2D 绘制前的贝塞尔控制点和 globalAlpha。
+  Rust 使用同一组端口坐标，在 55%、100%、150% 缩放下验证每段 4 个坐标、透明度、曲线中点拾取。
+  控制点容差 0.001，透明度容差 0.002。首轮发现悬空输入端口的水平控制柄方向相反，已修正。
+  比较不包括两边节点尺寸、端口位置差异、字体、颜色或抗锯齿造成的整图像素差异。
+  75 组手势使用各自的真实端口位置，对照实际边、线头、路径和坐标以及重开后的结果。
+  30 组从端口拖回时，原版悬停的 overReroute 和松手命中不同。Rust 用最终命中结果预告操作。
+  第一轮浏览器移动过短，未越过拖动阈值，改用分四步移动圆心再比较完整坐标。
+
+原生 CPU 窗口
+  $env:BETTER_CUI_INTERNAL_ONLY = '1'
+  $env:BETTER_CUI_WORKFLOW_TRACE = $env:BETTER_CUI_TEXT_WORKFLOWS
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 394 filtered out; finished in 19.32s
+  retained_workflow_exact=644 pixels=1877904000
+  stacked_exact=132 partial=112
+  cargo run --release --locked --features metrics -- --stacked-probe-hidden
+  stacked_cycles=209 tips=3 connected=1 directions=4 undo=match submitted=0
+  retained=1676 partial=4244 rows_drawn=2185307 total_rows=9059850
+  ui=0.28/0.53 tessellate=0.21/0.34 raster=1.08/2.32 composite=0.00/0.00 present=0.05/0.37 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 6711 frames in 12.00s size=2160x1350 fps=559.2 p50_ms=1.70 p95_ms=3.30 p99_ms=4.01
+  samples=6711 peak_local_bytes=0 peak_nonlocal_bytes=0
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --scene 6 0 --hidden
+  workflow=6 scope=0 nodes=23 links=54 groups=4
+  tour_hidden=true minimap=true
+  retained=0 partial=0 rows_drawn=1688850 total_rows=1688850
+  ui=0.62/1.10 tessellate=0.64/1.22 raster=3.70/5.40 composite=0.00/0.00 present=0.05/0.51 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 1251 frames in 7.01s size=2160x1350 fps=178.6 p50_ms=5.32 p95_ms=7.60 p99_ms=8.60
+  samples=1251 peak_local_bytes=0 peak_nonlocal_bytes=0
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --scene 12 root --hidden
+  workflow=12 scope=root nodes=59 links=58 groups=8
+  tour_hidden=true minimap=true
+  retained=0 partial=0 rows_drawn=4824900 total_rows=4824900
+  ui=0.30/0.54 tessellate=0.20/0.51 raster=1.23/1.88 composite=0.00/0.00 present=0.04/0.15 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 3574 frames in 7.00s size=2160x1350 fps=510.4 p50_ms=1.83 p95_ms=2.85 p99_ms=3.25
+  samples=3574 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  共 11536 次采样。DXGI 只计采样时刻的前端进程，不含后端、模型和桌面合成器。
+  同期有其他回归任务，计时包含调度影响，不能代表实际显示器刷新率。
+  清理 release 缓存后普通程序 SHA-256 与两张重新生成的 PNG 均保持一致。

@@ -1,0 +1,70 @@
+Better-CUI / Windows x64 / 2026-12-31 / ComfyUI 0.45.0 / frontend 1.58.5
+checkpoint-1024 --reuse-input / seed 12345 / split_cfg reserve_vram=4 / loopback
+ordinary_sha256=b71e5d49b77a31249a97961dd963b93c5c54d3f0bf7dfdec74010699b0b5bb5d
+metrics_sha256=c95d52a3afbb8f13de29e07720a3b82695321370e682f03b819bc65da614442a
+decoded_rgb_sha256=384bce2c913990bbb0a1761cf58bb58bcba731791f0e0d97de00f903b00bc80a
+grid_ordinary_metrics_png_sha256=24c5c131125273c6f19d6ad793304e0fcd3ca3a9495cdbc619fde78d580c5b4f
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+release test result: ok. 679 passed; 0 failed; 100 ignored; 0 measured; 0 filtered out; finished in 35.50s
+release features=metrics test result: ok. 689 passed; 0 failed; 107 ignored; 0 measured; 0 filtered out; finished in 46.95s
+
+User workflow audit unchanged, read only. Examples separate.
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+compiled=12/17
+PASS files=17 graphs=28 nodes=495 links=541
+PASS files=79 graphs=90 nodes=465 links=412
+
+sequential_copy bytes=6938047466 sha256=match seconds=268.41
+checkpoint_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=72681 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+numbered_steps=8 node_estimates=6
+preview_size=512x512
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=869
+backend={"device":"cuda:0","unet":16,"decoder":1,"cuda_allocated":2295740928,"split_cfg":true,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+preview_window_pixels exact_rgb=true live_frames=8 live_pixels=3513140 final_frames=1 final_pixels=267734 badge_excluded=216
+viewer_buffer_pixels=1048576 rgb_mismatches=0
+job_gallery items=1 thumbnails=1 cached=1 failed=0 submitted=0
+history_buffer_pixels=1048576 rgb_mismatches=0 original_bytes=match
+reuse_branch_nodes=2 submissions=2 reload_rgb_exact=1048576
+exposed_probe depth=0 visible_mesh_frames=2
+retained=1685 partial=4 rows_drawn=98303622 total_rows=100580400
+window_max_ms=207.46 over_16_67_ms=15 raster_max_ms=150.29 acquire_max_ms=0.09 submit_max_ms=8.06
+slowest_1pct_mean_ms n=746 gap=6.484 ui=0.863 multiline=0.030 tessellate=0.207 raster=5.026 acquire=0.000 present=0.157 submit=0.080 query=0.073 outside=0.231
+slow_frame index=70314 elapsed_ms=145946.97 gap_ms=207.455 ui=35.316 tessellate=0.200 raster=150.287 acquire=0.000 present=21.637 submit=0.012 query=21.622 outside=0.015
+slow_frame index=72811 elapsed_ms=157082.80 gap_ms=122.077 ui=44.528 tessellate=0.026 raster=3.143 acquire=0.000 present=22.493 submit=0.011 query=22.273 outside=51.887
+slow_frame index=72812 elapsed_ms=157127.82 gap_ms=45.021 ui=0.858 tessellate=0.040 raster=1.902 acquire=0.000 present=0.033 submit=0.011 query=0.015 outside=42.188
+multiline_ms p50=0.001 p95=0.058 p99=0.087
+ui=0.22/0.47 tessellate=0.15/0.25 raster=1.51/2.80 composite=0.00/0.00 present=0.03/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 74504 frames in 157.69s size=2160x1350 fps=472.5 p50_ms=1.94 p95_ms=3.57 p99_ms=4.73
+samples=74504 peak_local_bytes=0 peak_nonlocal_bytes=0
+checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+running 1 test
+test app::exposure_tests::progress_repair_bridge ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 778 filtered out; finished in 0.89s
+checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 16, 'decoder': 1, 'cuda_allocated': 2248423936, 'split_cfg': True, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+device=cuda rgb_pixels=1048576 changed=0 max_delta=0 mean=0.000000
+isolated_upload=byte_match file_bytes=1563692
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2295740928, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[32m[INFO][0m [32mPrompt executed in 156.31 seconds[0m
+[32m[INFO][0m [32mPrompt executed in 0.16 seconds[0m
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+[32m[INFO][0m Model storage policy: fast_disk=False
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2248423936, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[32m[INFO][0m [32mPrompt executed in 32.04 seconds[0m
+temporary_model=removed backend=stopped

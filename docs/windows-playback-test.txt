@@ -1,0 +1,205 @@
+Windows x64 2026-12-31, 3840x2160 at 30 fps, 64 seconds, 1920 frames, silent, GOP=120
+fixture_sha256=3E9D26DE8302EE3C42D35E01D6A25137CF2700787BA01044D4E625E23C53DFFF
+initial_probe_sha256=6BC43A844FC782AD648ADD7AF184FD9BC9B1D21221A9D2C0E2ADEAA7C0FE27E5
+reference_probe_sha256=1481C6B9D821C0FF9420CD4A5E05E41ADE5D7CC7311C126E08118B3A07FEE9CA
+final_probe_sha256=C0F9BE5F7B0ACFF8D82D516221ADA06CCAE263EA9BA1E5D648C689D3C352E3D4
+release_sha256=F70866CC416DAFF500E7D1F94336C6BCDCA687E4E90605F386FA15DB207D0AD2
+
+First comparison using OpenH264 as pixel reference, stopped at first different pixel
+frame=4 pixel=218243 actual=#FE_08_FE_FF expected=#FF_07_FF_FF
+
+Raw YUV420P, FFmpeg CPU vs Windows software MFT (mf) and OpenH264 (oh), separate test only.
+First independent GOP, differences counted per channel byte, padding excluded.
+frame=4 oh neq=59 max=3
+frame=5 oh neq=37 max=2
+frame=7 oh neq=32 max=2
+frame=8 oh neq=26 max=2
+mf_diff=0 oh_diff=832 ffmpeg=exit code: 0
+n=120 time=10.248
+Full clip
+index=1919 pts=640333333 length=12441600 sample=170 elapsed=192.376
+mf_diff=0 oh_diff=6240 ffmpeg=exit code: 0
+n=1920 time=192.453
+
+Direct variable frame rate and cancellation check
+test media::avc::checks::system_vfr_loop_and_cancel ... mf_cpu_frames=1 feed_ms=5.71 convert_ms=0.02
+mf_cpu_frames=21 feed_ms=3.28 convert_ms=0.34
+mf_cpu_frames=21 feed_ms=3.28 convert_ms=0.42
+system_vfr frames=43 timestamps=match pixels=match cancelled=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 658 filtered out; finished in 0.23s
+
+Player comparison, raw FFmpeg reference converted with Rust. Other builds running.
+test media::avc::checks::long_gop_pause_seek ... mf_cpu_frames=1920 feed_ms=4184.42 convert_ms=8191.49
+reference=ffmpeg_cpu_i420 openh264_different_pixels=2486
+long_compare required_mf=true frames=1920 pixels=3981312000 changed=0 timestamps=match
+mf_cpu_frames=1 feed_ms=582.88 convert_ms=3.15
+long_seek frame=1919 playing=false elapsed_ms=651 pixels=match
+mf_cpu_frames=1 feed_ms=96.57 convert_ms=4.03
+long_seek frame=0 playing=false elapsed_ms=107 pixels=match
+mf_cpu_frames=1 feed_ms=668.78 convert_ms=4.24
+long_seek frame=119 playing=false elapsed_ms=686 pixels=match
+mf_cpu_frames=1 feed_ms=119.22 convert_ms=12.92
+long_seek frame=1801 playing=false elapsed_ms=139 pixels=match
+mf_cpu_frames=1 feed_ms=668.97 convert_ms=4.46
+long_seek frame=1799 playing=false elapsed_ms=680 pixels=match
+mf_cpu_frames=1 feed_ms=148.44 convert_ms=4.89
+long_seek frame=1800 playing=false elapsed_ms=159 pixels=match
+long_seek frame=1800 playing=true elapsed_ms=184 pixels=match
+mf_cpu_frames=3 feed_ms=155.50 convert_ms=17.46
+mf_cpu_frames=1 feed_ms=146.60 convert_ms=6.84
+long_seek frame=1801 playing=false elapsed_ms=170 pixels=match
+long_gop frames=1920 references=6 stalled_step=match temporary_file=released
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 658 filtered out; finished in 140.90s
+
+Initial accelerated full playback during compilation
+video_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mf_cpu_frames=1920 feed_ms=3477.38 convert_ms=9545.62
+video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+decoder=in_process_mf_cpu
+video_first_ms=155.1 max_gap_ms=40.1 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+max_hold_overrun_ms=6.81 max_buffering_per_gap_ms=0.00
+indexed_frames=1920 variable=false
+media_frames=1920 loops=0 duration=64.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=0.8
+retained=0 partial=0 rows_drawn=40686300 total_rows=40686300
+window_max_ms=16.50 over_16_67_ms=0 raster_max_ms=15.80 acquire_max_ms=0.11 submit_max_ms=8.34
+slowest_1pct_mean_ms n=302 gap=6.650 ui=0.897 multiline=0.000 tessellate=0.078 raster=5.234 acquire=0.000 present=0.309 submit=0.267 query=0.025 outside=0.132
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.19/1.26 tessellate=0.05/0.07 raster=1.50/2.48 composite=0.00/0.00 present=0.06/0.30 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.26 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 30138 frames in 64.19s size=2160x1350 fps=469.5 p50_ms=1.86 p95_ms=3.72 p99_ms=5.15
+samples=30138 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Final full playback after builds and test server stopped
+video_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mf_cpu_frames=1920 feed_ms=4377.57 convert_ms=8134.70
+video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+decoder=in_process_mf_cpu
+video_first_ms=131.3 max_gap_ms=57.8 gaps_over_1_5_frames=1 max_loop_gap_ms=0.0
+max_hold_overrun_ms=24.47 max_buffering_per_gap_ms=0.00
+indexed_frames=1920 variable=false
+media_frames=1920 loops=0 duration=64.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=1.5
+retained=0 partial=0 rows_drawn=37392300 total_rows=37392300
+window_max_ms=39.14 over_16_67_ms=3 raster_max_ms=38.69 acquire_max_ms=1.64 submit_max_ms=8.12
+slowest_1pct_mean_ms n=277 gap=6.505 ui=0.745 multiline=0.000 tessellate=0.092 raster=5.474 acquire=0.000 present=0.164 submit=0.118 query=0.025 outside=0.031
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.22/0.85 tessellate=0.06/0.08 raster=1.82/2.61 composite=0.00/0.00 present=0.07/0.19 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.15 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 27698 frames in 64.18s size=2160x1350 fps=431.5 p50_ms=2.22 p95_ms=3.41 p99_ms=4.79
+samples=27698 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Alternating 12-second probes
+run=1 variant=reference
+video_hidden=true
+decoder=in_process_openh264
+video_first_ms=166.9 max_gap_ms=78.8 gaps_over_1_5_frames=80 max_loop_gap_ms=0.0
+indexed_frames=1920 variable=false
+media_frames=254 loops=0 duration=64.000s muted=true
+video_buffering_ms=3348.6 max_expired_ms=5.9
+probe: 6387 frames in 12.00s size=2160x1350 fps=532.2 p50_ms=1.82 p95_ms=2.63 p99_ms=3.42
+samples=6387 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=1 variant=current
+video_hidden=true
+decoder=in_process_mf_cpu
+video_first_ms=168.3 max_gap_ms=36.1 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+indexed_frames=1920 variable=false
+media_frames=354 loops=0 duration=64.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=0.0
+probe: 4938 frames in 12.00s size=2160x1350 fps=411.5 p50_ms=2.30 p95_ms=3.63 p99_ms=5.10
+samples=4938 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=2 variant=current
+video_hidden=true
+decoder=in_process_mf_cpu
+video_first_ms=174.3 max_gap_ms=37.4 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+indexed_frames=1920 variable=false
+media_frames=354 loops=0 duration=64.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=0.0
+probe: 6489 frames in 12.00s size=2160x1350 fps=540.7 p50_ms=1.75 p95_ms=2.93 p99_ms=3.98
+samples=6489 peak_local_bytes=0 peak_nonlocal_bytes=0
+run=2 variant=reference
+video_hidden=true
+decoder=in_process_openh264
+video_first_ms=151.2 max_gap_ms=77.7 gaps_over_1_5_frames=61 max_loop_gap_ms=0.0
+indexed_frames=1920 variable=false
+media_frames=270 loops=0 duration=64.000s muted=true
+video_buffering_ms=2816.7 max_expired_ms=4.7
+probe: 7016 frames in 12.00s size=2160x1350 fps=584.7 p50_ms=1.62 p95_ms=2.58 p99_ms=3.32
+samples=7016 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Manual opt-out on final metrics build
+video_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+decoder=in_process_openh264
+video_first_ms=143.8 max_gap_ms=77.6 gaps_over_1_5_frames=60 max_loop_gap_ms=0.0
+max_hold_overrun_ms=44.28 max_buffering_per_gap_ms=43.96
+indexed_frames=1920 variable=false
+media_frames=276 loops=0 duration=64.000s muted=true
+video_buffering_ms=2640.1 max_expired_ms=5.5
+retained=0 partial=0 rows_drawn=9310950 total_rows=9310950
+window_max_ms=9.46 over_16_67_ms=0 raster_max_ms=6.14 acquire_max_ms=0.13 submit_max_ms=3.56
+slowest_1pct_mean_ms n=69 gap=4.302 ui=0.606 multiline=0.000 tessellate=0.077 raster=3.117 acquire=0.000 present=0.360 submit=0.327 query=0.021 outside=0.142
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.14/0.31 tessellate=0.04/0.06 raster=1.35/2.06 composite=0.00/0.00 present=0.05/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.11 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 6897 frames in 12.00s size=2160x1350 fps=574.7 p50_ms=1.64 p95_ms=2.55 p99_ms=3.38
+samples=6897 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Release checks
+cargo fmt --check passed
+cargo clippy --release --locked --offline --all-features --all-targets -- -D warnings passed
+cargo build --locked --release --offline passed
+test result: ok. 576 passed; 0 failed; 83 ignored; 0 measured; 0 filtered out; finished in 157.01s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 658 filtered out; finished in 0.60s
+PASS files=17 graphs=28 nodes=495 links=541
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+all_17_input_hashes_unchanged=true
+
+Direct imports of ordinary release executable
+DLL Name: shlwapi.dll
+DLL Name: kernel32.dll
+DLL Name: ole32.dll
+DLL Name: combase.dll
+DLL Name: oleaut32.dll
+DLL Name: shell32.dll
+DLL Name: user32.dll
+DLL Name: gdi32.dll
+DLL Name: dwmapi.dll
+DLL Name: bcryptprimitives.dll
+DLL Name: api-ms-win-core-synch-l1-2-0.dll
+DLL Name: ws2_32.dll
+DLL Name: imm32.dll
+DLL Name: uxtheme.dll
+DLL Name: advapi32.dll
+DLL Name: ntdll.dll
+DLL Name: VCRUNTIME140.dll
+DLL Name: api-ms-win-crt-math-l1-1-0.dll
+DLL Name: api-ms-win-crt-heap-l1-1-0.dll
+DLL Name: api-ms-win-crt-runtime-l1-1-0.dll
+DLL Name: api-ms-win-crt-stdio-l1-1-0.dll
+DLL Name: api-ms-win-crt-string-l1-1-0.dll
+DLL Name: api-ms-win-crt-locale-l1-1-0.dll

@@ -1,0 +1,29 @@
+2026-12-30 · Windows x64 · ComfyUI 0.45.0 · 隔离测试服务 18189
+
+一、原版脚本与 Rust 对照
+校验图库插件 bd310af9b292da7a5b491c7b3c485d560a4857cf 的源码压缩包。
+scripts/compat/board_hints.py 在断网 Edge 中运行选词、格式化、插入和构造参数的 JS。
+两个站点、四种空格与转义设置、八组光标样例。包括重复词、中文括号、emoji 和句中替换。
+gallery_hints_browser cases=64 word=match insertion=match cursor=match params=match
+
+二、真实输入事件与隔离接口
+测试路由只用合成词例。默认关闭、延迟响应、输入法上屏、候选首尾循环、
+回车填词、鼠标点选、服务错误和两次 Esc。保留原工作流，不发起图片搜索。
+另以独立 CPU 上下文绘制两项候选，每三帧取一次前端进程显存，共八次。
+samples=8 peak_local_bytes=0 peak_nonlocal_bytes=0
+gallery_hints opt_in=ok stale=ignored ime=ok keys=ok pointer=ok error=ok cancelled=ok image_search=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 554 filtered out; finished in 1.88s
+
+三、原生隐藏窗口与两张合成缩略图
+以下场景打开选图和转换窗口，默认关闭补全。仅测前端进程，未计入系统合成、
+后端或浏览器。测试与编译并行，帧率不作为独占运行的性能基准。
+board_search visible_pair_frames=1552
+probe: 1553 frames in 12.01s size=2160x1350 fps=129.3 p50_ms=7.17 p95_ms=10.83 p99_ms=23.84
+samples=1553 peak_local_bytes=0 peak_nonlocal_bytes=0
+probe: 1967 frames in 12.00s size=2160x1350 fps=163.9 p50_ms=4.85 p95_ms=9.91 p99_ms=22.09
+samples=1967 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+四、完整 release + metrics 单线程回归及目录快照
+test result: ok. 484 passed; 0 failed; 71 ignored; 0 measured; 0 filtered out; finished in 69.37s
+snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+未读取真实站点或用户图库搜索词。未实现定制插件的站点随机抽取算法。

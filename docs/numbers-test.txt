@@ -1,0 +1,38 @@
+画布数值微调    2026-12-30    Windows x64
+普通发行版 SHA-256  BDC3B471A8ECD52EF6107F653769E128FAA35B1DE64031AEA0CA8F2144B9CB43
+docs/numbers.png SHA-256  00FCB3D7A72FDA4A29C2BAB53EA6E1861359E098358BD8D4F25023CD74EB43AC
+
+常规检查与隔离后端
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  363 passed   0 failed   1 filtered out (单独运行 CUDA 对照)
+
+工作流和交互
+  number_local graphs=28 adjustable=268 edited_undone=268 linked_excluded=112 submitted=0
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份外部工作流只读，SHA-256 集合未改变。268 个控件按声明在内存中逐项编辑和撤销，
+  112 个接线控件逐项检查不可微调。覆盖声明和本地值，不代表每一项都做了指针测试。
+  运行前检查 12 份通过，其余有 3 份缺少类型、1 份无输出、1 份插件版本不兼容。
+  渐变图指针回放覆盖两侧单步、跨行拖动、精确输入窗口、Esc、固定节点、撤销和边界。
+  单元用例另覆盖 u64 最大值、具名值、字典、子图提升控件和接线变化。
+
+对照原版
+  python -B -X utf8 scripts/compat/numeric_widgets.py --execute-gradient
+  17/17 对照通过。原版调用数值控件 onClick 或 onDrag，Rust 执行相应步进。
+  比较所有控件值、执行图和原版重新载入 Rust 工作流后的结果。
+  仅对内置六节点渐变工作流执行后端比较，读取对应任务的 history 和 PNG。
+  SolidMask.value 从 0.19 调到 0.61 后，375303 个像素与基线不同。
+  两端调整后的输出同为 768×512，393216 个 RGB 像素一致，最大通道差为 0。
+  没有向后端提交用户工作流或加载用户模型。
+
+渲染
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  24 passed   0 failed   retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/gradient.json --catalog $info --api-preview --probe --hidden
+  probe: 3358 frames in 12.00s size=2160x1350 fps=279.8 p50_ms=3.36 p95_ms=4.91 p99_ms=6.82
+  samples=3358 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 对照通过    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  此处只测隐藏窗口中渐变示例及 API 预览的 Rust 前端进程。
+  未计系统合成、浏览器和后端推理。不能排除采样间隙的瞬时分配。
+  清理构建缓存后再次用普通版渲染，PNG 与上述截图逐字节一致。

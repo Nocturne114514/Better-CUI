@@ -1,0 +1,105 @@
+--- fixed CPU ---
+raster_exact=18 measured=16 tiled=0 before_ms=15.481 after_ms=3.652 median_speedup=4.24x
+raster_exact=18 measured=16 tiled=0 before_ms=6.963 after_ms=1.579 median_speedup=4.41x
+raster_exact=18 measured=16 tiled=0 before_ms=22.150 after_ms=5.306 median_speedup=4.17x
+raster_exact=18 measured=16 tiled=18 before_ms=19.720 after_ms=5.969 median_speedup=3.30x
+raster_exact=18 measured=16 tiled=0 before_ms=18.848 after_ms=4.756 median_speedup=3.96x
+raster_exact=18 measured=16 tiled=0 before_ms=12.356 after_ms=3.567 median_speedup=3.46x
+raster_exact=18 measured=16 tiled=0 before_ms=16.669 after_ms=4.220 median_speedup=3.95x
+raster_exact=18 measured=16 tiled=0 before_ms=8.031 after_ms=2.896 median_speedup=2.77x
+raster_exact=18 measured=16 tiled=0 before_ms=15.159 after_ms=3.076 median_speedup=4.93x
+raster_exact=18 measured=16 tiled=0 before_ms=26.983 after_ms=6.830 median_speedup=3.95x
+raster_exact=18 measured=16 tiled=0 before_ms=9.943 after_ms=2.755 median_speedup=3.61x
+raster_exact=18 measured=16 tiled=0 before_ms=12.108 after_ms=2.728 median_speedup=4.44x
+raster_exact=18 measured=16 tiled=0 before_ms=19.292 after_ms=4.186 median_speedup=4.61x
+raster_exact=18 measured=16 tiled=0 before_ms=16.306 after_ms=3.650 median_speedup=4.47x
+raster_exact=18 measured=16 tiled=0 before_ms=6.178 after_ms=1.396 median_speedup=4.42x
+raster_exact=18 measured=16 tiled=0 before_ms=19.169 after_ms=4.866 median_speedup=3.94x
+raster_exact=18 measured=16 tiled=0 before_ms=17.214 after_ms=4.910 median_speedup=3.51x
+raster_exact=18 measured=16 tiled=0 before_ms=20.493 after_ms=4.725 median_speedup=4.34x
+raster_exact=18 measured=16 tiled=0 before_ms=9.912 after_ms=2.743 median_speedup=3.61x
+raster_exact=18 measured=16 tiled=0 before_ms=9.779 after_ms=2.607 median_speedup=3.75x
+raster_exact=18 measured=16 tiled=0 before_ms=11.212 after_ms=2.588 median_speedup=4.33x
+raster_exact=18 measured=16 tiled=0 before_ms=8.146 after_ms=2.152 median_speedup=3.78x
+raster_exact=18 measured=16 tiled=0 before_ms=16.739 after_ms=3.927 median_speedup=4.26x
+raster_exact=18 measured=16 tiled=0 before_ms=16.943 after_ms=4.372 median_speedup=3.88x
+raster_exact=18 measured=16 tiled=0 before_ms=25.694 after_ms=6.604 median_speedup=3.89x
+raster_exact=18 measured=16 tiled=0 before_ms=11.293 after_ms=2.494 median_speedup=4.53x
+raster_exact=18 measured=16 tiled=0 before_ms=6.961 after_ms=1.745 median_speedup=3.99x
+raster_exact=18 measured=16 tiled=0 before_ms=18.987 after_ms=4.489 median_speedup=4.23x
+test native::checks::grid_dpi_clip_and_subpixels ... ok
+test native::checks::rectangles_across_index_blocks ... ok
+camera_stage=ui path=full p50_us=1245 p95_us=10009
+camera_stage=tessellate path=full p50_us=909 p95_us=1798
+camera_stage=raster_pack path=full p50_us=4073 p95_us=8369
+camera_stage=composite path=full p50_us=0 p95_us=0
+camera_slow path=full frame=592 tiled=false stages_us=[16928, 394, 11795, 0]
+camera_slow path=full frame=109 tiled=false stages_us=[17298, 1398, 9821, 0]
+camera_slow path=full frame=523 tiled=false stages_us=[15604, 841, 4764, 0]
+camera_slow path=full frame=63 tiled=false stages_us=[8768, 1930, 8767, 0]
+camera_slow path=full frame=524 tiled=false stages_us=[13627, 755, 4802, 0]
+camera_slow path=full frame=155 tiled=false stages_us=[10614, 2033, 5703, 0]
+camera_slow path=full frame=408 tiled=false stages_us=[11022, 1199, 5630, 0]
+camera_slow path=full frame=270 tiled=false stages_us=[11442, 933, 3943, 0]
+camera_slow path=full frame=638 tiled=false stages_us=[10493, 848, 4863, 0]
+camera_slow path=full frame=389 tiled=false stages_us=[5849, 912, 9390, 0]
+camera_stage=ui path=retained p50_us=1328 p95_us=9859
+camera_stage=tessellate path=retained p50_us=440 p95_us=991
+camera_stage=raster_pack path=retained p50_us=3194 p95_us=6845
+camera_stage=composite path=retained p50_us=0 p95_us=0
+camera_slow path=retained frame=109 tiled=false stages_us=[17764, 1211, 6597, 0]
+camera_slow path=retained frame=592 tiled=false stages_us=[12961, 218, 11786, 0]
+camera_slow path=retained frame=523 tiled=false stages_us=[14985, 490, 4045, 0]
+camera_slow path=retained frame=525 tiled=false stages_us=[12192, 1428, 5729, 0]
+camera_slow path=retained frame=524 tiled=false stages_us=[14019, 532, 3524, 0]
+camera_slow path=retained frame=63 tiled=false stages_us=[8480, 664, 7423, 0]
+camera_slow path=retained frame=638 tiled=false stages_us=[10979, 946, 4366, 0]
+camera_slow path=retained frame=389 tiled=false stages_us=[6314, 792, 8927, 0]
+camera_slow path=retained frame=155 tiled=false stages_us=[9889, 731, 5047, 0]
+camera_slow path=retained frame=178 tiled=false stages_us=[8685, 224, 6687, 0]
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=5020 p95_us=8404 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=1271 p95_us=2149 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=5034 p95_us=8242 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=1663 p95_us=4373 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=7259 p95_us=16209 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=5840 p95_us=15673 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 25.32s
+--- stress ---
+version=floating
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=1510650 total_rows=1510650
+ui=0.95/1.74 tessellate=1.73/2.96 raster=5.73/8.17 composite=0.00/0.00 present=1.77/5.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1119 frames in 12.01s size=2160x1350 fps=93.2 p50_ms=10.76 p95_ms=15.88 p99_ms=19.51
+samples=1119 peak_local_bytes=0 peak_nonlocal_bytes=0
+version=motion
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=1610550 total_rows=1610550
+ui=1.10/1.81 tessellate=1.30/2.79 raster=6.49/7.79 composite=0.00/0.00 present=1.88/5.03 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1193 frames in 12.01s size=2160x1350 fps=99.3 p50_ms=11.34 p95_ms=14.29 p99_ms=15.53
+samples=1193 peak_local_bytes=0 peak_nonlocal_bytes=0
+version=motion
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=2134350 total_rows=2134350
+ui=0.75/1.44 tessellate=0.72/2.55 raster=4.25/6.75 composite=0.00/0.00 present=1.19/5.25 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1581 frames in 12.00s size=2160x1350 fps=131.7 p50_ms=7.76 p95_ms=12.85 p99_ms=15.55
+samples=1581 peak_local_bytes=0 peak_nonlocal_bytes=0
+version=floating
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=1734750 total_rows=1734750
+ui=0.85/1.54 tessellate=1.22/2.57 raster=5.15/7.49 composite=0.00/0.00 present=1.38/4.92 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1285 frames in 12.01s size=2160x1350 fps=107.0 p50_ms=9.57 p95_ms=13.55 p99_ms=15.12
+samples=1285 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- detail ---
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=2489400 total_rows=2489400
+ui=0.61/1.36 tessellate=0.68/1.64 raster=3.46/6.24 composite=0.00/0.00 present=1.13/3.57 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.11/3.52 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 1844 frames in 12.00s size=2160x1350 fps=153.7 p50_ms=6.76 p95_ms=11.05 p99_ms=12.78
+samples=1844 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- detail-ordinary ---
+synthetic nodes=100 edges=90
+retained=0 partial=0 rows_drawn=2447550 total_rows=2447550
+ui=0.67/1.36 tessellate=0.76/1.77 raster=3.84/6.01 composite=0.00/0.00 present=1.20/3.97 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.20/3.97 ms (p50/p95)
+probe: 1813 frames in 12.00s size=2160x1350 fps=151.1 p50_ms=7.17 p95_ms=10.94 p99_ms=12.38

@@ -1,0 +1,65 @@
+--- 上一版程序，加入助手和标签节点后 ---
+catalog_audit blocked=10 no_output=1 other_errors=0 required_types=35 inactive_only_types=11
+compiled=6/17 missing=46
+PASS files=17 graphs=28 nodes=495 links=541
+--- 当前程序，相同节点目录，用户图只在内存中检查 ---
+test app::assist_tests::assist_local_combiner_repair_and_undo ... assist_local mixed_repaired=1 undo_redo=match submitted=0
+test app::assist_tests::assist_mixed_slots_refuse_ambiguous_or_oversized ... ok
+test app::assist_tests::assist_upstream_echo_and_tags ... assist_custom=true frames=2 unload=0,1 merged=match list=match
+assist_custom=false frames=2 unload=0,1 merged=match list=match
+assist_switch frames=1 choices=match
+assist_tags=custom threshold=0.17 output=match
+assist_tags=custom threshold=0.17 output=match
+assist_tags=custom threshold=0.17 output=match
+assist_tags=custom threshold=0.92 output=match
+assist_tags=optimal_calibrated threshold=0.92 output=match
+test app::assist_tests::assist_upstream_tag_migration ... assist_migrate versions=2 flags=2 matched
+test app::tests::assist_inline_slots_ime_and_link_guard ... ok
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=149 connected=7 paste_and_undo=386
+test result: ok. 200 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 56.70s
+catalog_audit blocked=10 no_output=1 other_errors=0 required_types=35 inactive_only_types=11
+compiled=6/17 missing=46
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版前端重存执行图 ---
+assistant-True nodes=5 source=match browser_resaved=match
+assistant-False nodes=5 source=match browser_resaved=match
+tags-custom nodes=4 source=match browser_resaved=match
+tags-optimal_calibrated nodes=4 source=match browser_resaved=match
+tags-restored nodes=4 source=match browser_resaved=match
+--- 提示词助手窗口 ---
+assist_tags=false text_results=2 checked
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=5969700 total_rows=5969700
+ui=0.22/0.32 tessellate=0.13/0.16 raster=1.28/1.60 composite=0.00/0.00 present=0.78/1.56 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.77/1.55 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 4422 frames in 12.00s size=2160x1350 fps=368.4 p50_ms=2.58 p95_ms=3.61 p99_ms=4.31
+samples=4422 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 标签窗口 ---
+assist_tags=true text_results=1 checked
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=6218100 total_rows=6218100
+ui=0.20/0.27 tessellate=0.14/0.17 raster=1.16/1.48 composite=0.00/0.00 present=0.79/1.58 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.78/1.57 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 4606 frames in 12.00s size=2160x1350 fps=383.7 p50_ms=2.46 p95_ms=3.51 p99_ms=4.43
+samples=4606 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA 推理，合成权重 ---
+sampling_frames=827 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2825 frames in 12.00s size=2160x1350 fps=235.3 p50_ms=4.31 p95_ms=5.87 p99_ms=6.84
+samples=2825 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.79s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理构建缓存前后的一致性 ---
+exe_sha256=C5785783126A6C238D878C166E17E02DC03D38B8368CF94075D784C10A7F1ACD
+before_after_png=match sha256=D4BB6683C0680333C5D5C8A75BDDADE855431B2844248E447C46EAF63EE6D815

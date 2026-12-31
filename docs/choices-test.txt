@@ -1,0 +1,40 @@
+画布下拉选项   Windows x64   2026-12-30
+普通发行版 SHA-256  17190C943BE35E030ED04479C66C989C9FFF012A372A3B34F65E758128D468BD
+docs/choices.png SHA-256  2852DE388B7895E0990E6B3301ACB05FBE6FAEEB9AE7E1D82CB7A15611EACF35
+
+常规检查与隔离后端
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  368 passed   0 failed   1 filtered out (tiny_live_inference_roundtrip 本次未重跑)
+
+实际工作流
+  choice_local graphs=28 available=261 edited_undone=178 missing=81 guarded=2 linked_widgets_excluded=112 submitted=0
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份外部工作流只读，前后 SHA-256 集合一致。12 份本地编译通过，13 份可导出 API 并重开。
+  261 个单选字段中，178 个在内存中切换并撤销。81 个在隔离目录中无匹配项，
+  双向不可步进，保留原值。2 个因已有动态输入连线或导演台需要另一种时间线而拒绝写入。
+  验证 112 个有接线的控件未提供单选步进。外部图按控件声明测试，未逐项回放指针。
+  示例单独验证真实指针事件、键盘选择、Esc、首尾限位、5000 项数字搜索、
+  接线变化、撤销及重做栈。子图提升字段的多选项搜索和实例值同步通过原有测试。
+
+原版前端回放
+  python -B -X utf8 scripts/compat/numeric_widgets.py --choices --execute-gradient
+  python -B -X utf8 scripts/compat/numeric_widgets.py
+  12 组单选和 17 组数值的控件值、完整 API 及原版重开后值和 API 一致。
+  原版使用控件的 onClick 或 onDrag，Rust 使用相应的画布动作。
+  单选对照含缩放算法、采样器、调度器和种子策略。仅提交 3 次合成的七节点缩放图。
+  ImageScaleBy 从 bilinear 调至 nearest-exact，384×256 输出与基线差异 26698 像素。
+  choice_output pixels=98304 changed=26698 max_channel_delta=0
+  未向后端提交用户工作流，未加载用户权重。
+
+渲染复测
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  24 passed   0 failed   retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/choices.json --catalog $info --api-preview --probe --hidden
+  probe: 5116 frames in 12.00s size=2160x1350 fps=426.3 p50_ms=2.24 p95_ms=2.79 p99_ms=4.05
+  samples=5116 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 对照   positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  此处测量隐藏窗口中缩放示例及 API 预览的 Rust 前端进程。
+  未计系统合成、浏览器和后端推理。采样间隙的瞬时分配无法排除。
+  清理构建缓存后用普通版复绘，截图和清理前一致。

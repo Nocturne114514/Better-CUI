@@ -1,0 +1,38 @@
+--- 固定图库转换与原版浏览器回读（合成图） ---
+board-search nodes=3 source=match browser_resaved=match
+gallery_browser filtered=match order=match tags=match original_urls=match
+board-fixed-native nodes=3 source=match browser_resaved=match
+board-converted nodes=3 source=match browser_resaved=match
+boardfix_browser native=match converted=match resaved=match
+board-pair nodes=3 source=match browser_resaved=match
+board-reverse nodes=3 source=match browser_resaved=match
+board-text nodes=3 source=match browser_resaved=match
+board-empty nodes=3 source=match browser_resaved=match
+board-bypass nodes=3 source=match browser_resaved=match
+--- 交互、合成执行、原文件本地编译，未提交用户工作流 ---
+test app::board_tests::boardfix_gallery_execution ... boardfix_execution explicit=1 reopened=match image=64x48 prompt=match undo=match
+test app::board_tests::boardfix_local_compile ... boardfix_local eligible=1 compiled=1 submitted=0 files_written=0
+test app::board_tests::boardfix_reject_unsafe ... ok
+test app::board_tests::boardfix_saved_and_undo ... ok
+test app::board_tests::gallery_cancel_and_stale_target ... ok
+test app::board_tests::gallery_fixture_append_without_duplicates ... ok
+test app::board_tests::gallery_search_clicks_and_execution ... gallery_search clicked=102,101 ordered=101,102 images=2 prompts=match undo=match
+test app::output_tests::runpath_local_preview_candidates ... runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+test result: ok. 298 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 120.52s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生像素与窗口渲染，独立进程的显存对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 285 filtered out; finished in 18.10s
+board_search visible_pair_frames=1376
+ui=1.87/3.58 tessellate=0.20/0.38 raster=3.55/5.16 composite=0.00/0.00 present=1.45/2.91 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1377 frames in 12.00s size=2160x1350 fps=114.7 p50_ms=8.05 p95_ms=12.91 p99_ms=22.61
+samples=1377 peak_local_bytes=0 peak_nonlocal_bytes=0
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test metrics::decoder_memory_positive_control ... ok
+--- 清理发行版构建缓存后，复查普通可执行文件与同一示例离线渲染 ---
+exe_sha256=DBC7CCB3786501B4C72E1A3F143447DD5E775E35659D4F77977A763260495EBF
+before_after_png=match sha256=07CDD74722578229BC7B31375F7FAEC6397BF61F86C425E9DA5166F094D43852

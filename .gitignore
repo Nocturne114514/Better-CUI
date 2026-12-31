@@ -1,0 +1,28 @@
+/target
+__pycache__/
+
+# 本机设置、编辑器和交接材料
+/.cargo/config.toml
+/.cargo/config
+/.idea/
+/.vscode/
+/HANDOFF.md
+.env
+.env.*
+!.env.example
+*.pyc
+*.pdb
+*.exe
+*.log
+
+# 工作流、权重和后端运行数据留在本机。公开样例单独放在 examples。
+/user/
+/models/
+/input/
+/output/
+/temp/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf

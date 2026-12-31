@@ -1,0 +1,65 @@
+Better-CUI | Windows x64 | ComfyUI v0.45.0 | comfyui_frontend_package 1.58.5 | Edge headless
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=c41e320832c5c87303df0a68308b93cef94dcacdae0333726ae26aecebb1a861
+metrics sha256=5ff47353f07e7d1870c988f333f2fe406a958c7be0fb87a528b7bf227ba4bb22
+stacked-reroutes PNG, release and metrics sha256=bcce1ad69b22211129ba7086201f6bb3b7d4e8d24a17a124e14dc811706843fa
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 629 passed; 0 failed; 96 ignored; 0 measured; 0 filtered out; finished in 38.42s
+PASS files=77 graphs=88 nodes=456 links=406
+
+Native touch samples and retained rendering
+Initial touch assertion assumed extension order. Corrected to look up each edge by ID.
+test app::relink_probe::pinch::tests::dpi_pinch_rebases_after_lift ... ok
+test app::relink_probe::pinch::tests::pinch_cancel_recovery_and_single_finger ... ok
+test app::relink_probe::pinch::tests::pinch_intermediate_and_limits ... ok
+test app::relink_probe::pinch::tests::pinch_local_scopes ... pinch_local files=17 scopes=28 ports=27 written=0 submitted=0
+test app::relink_probe::pinch::tests::pinch_native_zoom_and_guards ... ok
+test app::relink_probe::pinch::tests::pinch_wheel_matrix ... pinch_wheel cases=18 limits=5 reversed_same_frame=true
+test app::relink_probe::pinch::tests::touch_stacked_hover_and_cancel ... ok
+test app::relink_probe::pinch::tests::touch_stacked_routes ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+samples=450 peak_local_bytes=0 peak_nonlocal_bytes=0
+touch_stacked cases=75 blocked=6 pan=30 undo=match redo=match submitted=0
+test app::tests::reroute::stacked_reroute_gestures ... stacked_rust cases=75 blocked=6 undo=match redo=match submitted=0
+pinch_cycles=2 open=match header=protected tiny=match snap=match wheel=match submitted=0
+pinch_exact=68 partial=38
+stacked_cycles=4 tips=3 connected=1 directions=4 undo=match submitted=0
+stacked_exact=132 partial=123
+stacked_curves segments=27 scales=3 controls=match opacity=match hit=match
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 712 filtered out; finished in 6.11s
+
+Original Edge reference (two runs, identical serialized results)
+sha256=841a34b28640e2e702c732f8c15408c7b100119ba4b6c7326a3151bbe9623cbb
+touch_browser cases=75 tap_first=2 hover_first=2 submitted=0
+touch_compare cases=75 pan=30 blocked=6 topology=match submitted=0
+Original port targets, maximum axis gap in logical pixels = 2.999969
+
+Same input displacement for the 30 pan cases
+touch_browser cases=75 tap_first=2 hover_first=2 submitted=0
+touch_motion identical=30 max_axis_error=0.000031
+touch_compare cases=75 pan=30 blocked=6 topology=match submitted=0
+
+Mouse gestures and reopen
+stacked_paths fixtures=3 segments=27 alpha=match controls=match
+stacked_browser cases=75 blocked=6 hover_vs_drop=30 topology=match reopen=match submitted=0
+
+Local offline audit, identical before and after, original hashes unchanged, submitted=0
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+
+Hidden windows, DXGI node 0 local/nonlocal, process samples only
+stacked_cycles=333 tips=3 connected=1 directions=4 undo=match submitted=0
+retained=2673 partial=7678 rows_drawn=2766542 total_rows=14431500
+window_max_ms=3.46 over_16_67_ms=0 raster_max_ms=2.41 acquire_max_ms=0.07 submit_max_ms=1.03
+probe: 10690 frames in 12.00s size=2160x1350 fps=890.8 p50_ms=1.19 p95_ms=1.91 p99_ms=2.27
+samples=10690 peak_local_bytes=0 peak_nonlocal_bytes=0
+pinch_cycles=420 open=match header=protected tiny=match snap=match wheel=match submitted=0
+retained=7571 partial=0 rows_drawn=7955550 total_rows=18176400
+window_max_ms=7.04 over_16_67_ms=0 raster_max_ms=3.65 acquire_max_ms=0.07 submit_max_ms=1.87
+probe: 13464 frames in 12.00s size=2160x1350 fps=1121.9 p50_ms=0.51 p95_ms=1.80 p99_ms=2.19
+samples=13464 peak_local_bytes=0 peak_nonlocal_bytes=0

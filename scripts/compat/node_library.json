@@ -1,0 +1,136 @@
+{
+  "point": [
+    870,
+    465
+  ],
+  "cases": [
+    {
+      "kind": "click",
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            870,
+            465
+          ],
+          "selected": true
+        }
+      ],
+      "undo": [],
+      "redo": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            870,
+            465
+          ],
+          "selected": false
+        }
+      ]
+    },
+    {
+      "kind": "drag",
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            870,
+            465
+          ],
+          "selected": true
+        }
+      ]
+    },
+    {
+      "kind": "click",
+      "scale": 0.5,
+      "offset": [
+        -120,
+        80
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            1860,
+            850
+          ],
+          "selected": true
+        }
+      ]
+    },
+    {
+      "kind": "drag",
+      "scale": 0.5,
+      "offset": [
+        -120,
+        80
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            1860,
+            850
+          ],
+          "selected": true
+        }
+      ]
+    },
+    {
+      "kind": "click",
+      "scale": 1.5,
+      "offset": [
+        20,
+        -50
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            560,
+            360
+          ],
+          "selected": true
+        }
+      ]
+    },
+    {
+      "kind": "drag",
+      "scale": 1.5,
+      "offset": [
+        20,
+        -50
+      ],
+      "nodes": [
+        {
+          "type": "EmptyImage",
+          "pos": [
+            560,
+            360
+          ],
+          "selected": true
+        }
+      ]
+    },
+    {
+      "kind": "cancel",
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ],
+      "nodes": []
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+搜索排序、中文标题、冷启动接线与显存采样
+本机 Windows x64，ComfyUI 0.45.0，前端包 1.58.5，简体中文，Edge 无头对照。
+隔离 CPU 服务 18189，CUDA 小模型服务 18190。用户文件只读取和内存检查，
+17 份 JSON 原件的 SHA-256 校验均未变。没有提交用户工作流。
+
+构建与回归
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo test --release --locked --features metrics --no-run
+按单线程运行测试程序，含忽略项。两项 GPU 测试单独指定解释器和独立小模型服务。
+test result: ok. 504 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 161.92s
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 504 filtered out; finished in 2.86s
+全量回归之后加强诊断版 FFmpeg 退出复核。该修订不进入普通发布程序。
+重新测试搜索、媒体时序、拖线、目录、图编辑与 API 转换及以上两项 GPU 检查。
+test app::picker::tests::picker_index_reference ... picker_search queries=101 p50_us=534 p95_us=1022 max_us=1404
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 445 filtered out; finished in 15.81s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+整图编译 12/17，三份缺必要类，一份图库插件版本不兼容，一份无输出草稿。
+test app::picker::tests::picker_every_preview ... picker_previews classes=1179 rendered=1179 modified=0 submitted=0
+picker_local files=17 nodes=495 first=459 outside_catalog=36 submitted=0 written=0
+test app::tests::picker_backend_pixels ... picker_pixels=393216 invert_max_delta=1
+类名检查启用隐藏节点。目录外的实例含子图及其他本地类型，不能等同缺失插件数。
+
+原版搜索服务对照
+scripts/compat/picker_filters.py
+逐类核对显示名、原版简体中文分类路径、来源、输入输出类型与别名。
+内置表共 980 个短标题。来源为隔离服务内置节点简体中文元数据，不包含自定义节点说明。
+只比较双方共有后端类，不计原版蓝图、本地便签和分线。可见集合独立核对。
+固定查询覆盖中英文、短语、错拼、类型组合和扩展运算符。另以当前目录中长度为
+6 至 28 的 ASCII 字母数字类名删除中间一个字符，并从中文显示名取前两个汉字，去重后复核。
+full 表示两端候选总数和每个位置的类名均相同，也包括两端均无结果的情况。
+input classes=1176 changed=0
+output classes=1176 changed=0
+source classes=1176 changed=0
+category classes=1176 changed=0
+aliases classes=1176 changed=0
+display_name classes=1176 changed=0
+visible=1116 hidden=60
+i:IMAGE matches=420 changed=0
+o:MASK matches=64 changed=0
+i:MODEL o:MODEL matches=118 changed=0
+i:LATENT o:IMAGE matches=17 changed=0
+i:CLIP o:CONDITIONING matches=46 changed=0
+i:STRING matches=399 changed=0
+o:AUDIO matches=64 changed=0
+i:COMBO matches=492 changed=0
+o:VIDEO matches=158 changed=0
+reverse colors first=ImageInvert
+txt2img first=KSampler
+rank cases=101 first=101 top3=101 top5=101 full=101
+sweep=typo cases=941 first=941 full=941 both_empty=0
+sweep=zh cases=136 first=136 full=136 both_empty=0
+
+首次连接输入 imgeinvert，确认后自动接线，Ctrl+Z 复原。原版浏览器同样实际拖线和输入。
+forward query=imgeinvert links=6 endpoints=match reopened=match
+picker-browser nodes=7 source=match browser_resaved=match
+picker-forward nodes=7 source=match browser_resaved=match
+picker-run nodes=7 source=match browser_resaved=match
+forward query=ImageInvert links=6 endpoints=match reopened=match
+picker-browser nodes=7 source=match browser_resaved=match
+picker-forward nodes=7 source=match browser_resaved=match
+reverse query=ImageInvert links=5 endpoints=match reopened=match
+picker-run nodes=7 source=match browser_resaved=match
+
+诊断构建，Windows DXGI 本进程各硬件适配器节点 0
+IMAGE 输出拖线后滚动候选
+picker_entries=484 row=458 unmodified=true
+probe: 2703 frames in 12.00s size=2160x1350 fps=225.2 p50_ms=3.80 p95_ms=7.02 p99_ms=9.48
+samples=2703 peak_local_bytes=0 peak_nonlocal_bytes=0
+另限 image 分类和 IMAGE 输出
+picker_entries=75 row=70 unmodified=true
+probe: 2190 frames in 12.01s size=2160x1350 fps=182.4 p50_ms=4.83 p95_ms=8.76 p99_ms=13.21
+samples=2190 peak_local_bytes=0 peak_nonlocal_bytes=0
+CUDA 子图采样和最终预览
+sampling_frames=223 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+exposed_parent=7 live=7:3 final=7:5 both_presented=true progress_frames=39
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":22476288,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 1191 frames in 12.01s size=2160x1350 fps=99.2 p50_ms=10.55 p95_ms=15.08 p99_ms=17.74
+samples=1191 peak_local_bytes=0 peak_nonlocal_bytes=0
+tiny-cuda-subgraph-native-pack nodes=6 source=match browser_resaved=match
+tiny-cuda-subgraph-rust-pack nodes=6 source=match browser_resaved=match
+native_preview=match
+exposed_browser source=7:3,7:5 rust_reopened=match independent_api=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+合计 6084 个前端进程样本，已采样的本地、非本地峰值均为 0 B。
+隐藏搜索窗口有编译或测试并行运行。提交速率不代表显示器刷新率。
+CUDA 使用隔离随机小模型，不代表用户模型、全量插件和任意尺寸工作流的体验。
+桌面合成、浏览器、后端及采样间隙不计入前端进程读数。
+
+FFmpeg 暂停与连续播放
+首轮完整回归 502 项通过，1 项缺测。修订前短进程 20 次有 2 次失败。
+初步修订后的两次 40 轮重复测试仍有 25 次及 9 次失败，涉及启动耗时及进程终止阶段。预热后再测 40 轮，有 6 轮在退出期缺测。
+最终对每条解码管道单独追踪，在启动前初始化计量器。异常退出期在 16 ms 内复核句柄或内核终止状态，若读数恢复或超时按错误处理。
+连续独立运行 external_pause_stops_after_one_frame 共 40 次通过。
+每次先检查暂停只解码 1 帧，再检查播放 21 帧。80 个 FFmpeg 进程共 1818 次有效采样。
+两类峰值均为 0 B，活动期缺测 0。启动期不可用 1004 次，
+确认终止 80 次。两种状态都没有计作有效零值。
+
+普通发布版 cargo build --release --locked
+程序 SHA-256 a9bd54a420c1ab6f756a331948403bd56eb71fa4176390a60bcf5b9840cbb1eb
+LoRA 示例 --inspect 2 的普通版和计量版 PNG 字节一致。
+PNG SHA-256 428617b6141dd3ae1dcb68f50017a192dfadb34090d58b9397405f527939ed98
+错拼窗口截图 SHA-256 9ede9f97f80b2e64b04a4dc184c2dfc059ce5e59ae4b04e2c788324902a53ee5
+
+边界
+只覆盖本机版本的目录和列出的查询，不保证任意长词、Unicode 标点、
+任意模糊表达式、扩展插件 UI、浏览器收藏和蓝图与原版一致。

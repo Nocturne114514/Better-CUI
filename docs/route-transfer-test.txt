@@ -1,0 +1,56 @@
+test app::tests::route_legacy_node_layout_and_toggle ... ok
+test app::tests::route_mixed_selection_drag_delete_and_pack ... ok
+test app::tests::route_output_fanout_keeps_common_path ... ok
+test app::tests::route_pack_selection_and_nested_roundtrip ... ok
+test app::tests::route_pointer_insert_move_branch_delete_and_undo ... ok
+test app::tests::route_port_cleanup_across_versions ... ok
+test app::tests::route_shared_prefix_and_unpacked_instance_offset ... ok
+test app::tests::route_unknown_metadata_blocks_migration_without_mutation ... ok
+route_migration=packed points=6 pixels=393216 matched
+route_migration=unpacked points=6 pixels=393216 matched
+test routes::tests::route_cycle_and_stale_refs_rejected_without_writes ... ok
+test routes::tests::shared_prefix_survives_copy_splice_and_disconnect ... ok
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.58s
+output_index_audit repaired_copies=2 ports=4
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+原版独立编辑和重存
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route_ids parent=1 child=2 independent=match
+route_geometry=matched shared_prefix=matched child=matched
+route-packed nodes=6 source=match browser_resaved=match
+route-unpacked nodes=6 source=match browser_resaved=match
+route_migration layers=match outputs=match active_points=6 browser_floating_flags=2
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+Windows 子图画布采样
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ui=0.22/0.40 tessellate=0.20/0.36 raster=4.69/6.44 composite=0.00/0.00 present=2.53/4.01 ms (p50/p95)
+probe: 1451 frames in 12.00s size=2160x1350 fps=120.9 p50_ms=7.98 p95_ms=10.56 p99_ms=12.65
+samples=1451 peak_local_bytes=0 peak_nonlocal_bytes=0

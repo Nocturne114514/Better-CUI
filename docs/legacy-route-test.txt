@@ -1,0 +1,68 @@
+旧版 Reroute 类型联动    Windows x64    2026-12-30
+普通发行版 SHA-256    03FBA73B522CEA361C4E9807F128F68EC44DF30DDAD0AEC5E6B0A3A9CD8B4A64
+docs/legacy-route.png    4E0D033257293138C407E2B9182842BEABF14D3DC4523EFEEAE7FD8426C205C3
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一窗口将 BETTER_CUI_TEXT_WORKFLOWS 指向工作流目录。
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  $env:BETTER_CUI_LEGACY_EXPORT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  脚本包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings。
+  test result: ok. 408 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 86.17s
+  独立推理服务的 tiny_live_inference_roundtrip 本轮未运行。
+
+实际文档
+  PASS files=17 graphs=28 nodes=495 links=541
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  api_exportable=13/17 drafts=1
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  test app::tests::legacy_tests::legacy_route_local ... legacy_local nodes=10 outputs=11 with_existing_index_errors=2 upstream=match detach=match undo=match submitted=0
+  17 份本机文档的 SHA-256 集合未变。仅在内存副本上断开、核对及撤销，未提交。
+  3 份文档含 10 个旧分线节点。7 个 STRING，3 个 IMAGE，共 11 条输出。
+  其中 2 个节点在同一份有无关输出引用错误的文档中。交叉核对两种操作顺序，
+  在副本上先校正索引再断开，与先断开再校正的结果一致。原文档保留已有引用。
+
+合成图与原版前端 1.58.5
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/legacy_reroute.py --execute-gradient
+  test app::tests::legacy_tests::legacy_route_reference ... legacy_route cases=15 undo=match redo=match links=match submitted=0
+  legacy_stage=loaded direct=match resaved=match
+  legacy_stage=show direct=match resaved=match
+  legacy_stage=detach direct=match resaved=match
+  legacy_stage=mask direct=match resaved=match
+  legacy_stage=branch direct=match resaved=match
+  legacy_stage=chain direct=match resaved=match
+  legacy_stage=image direct=match resaved=match
+  legacy_stage=image-out direct=match resaved=match
+  legacy_stage=image-off direct=match resaved=match
+  legacy_stage=string direct=match resaved=match
+  legacy_stage=text direct=match resaved=match
+  legacy_stage=text-off direct=match resaved=match
+  legacy_stage=empty direct=match resaved=match
+  legacy_stage=end-image direct=match resaved=match
+  legacy_stage=end-mix direct=match resaved=match
+  route-legacy nodes=6 source=match browser_resaved=match
+  legacy_sample pixels=393216 rgb=match fixture_submitted=2
+  legacy_browser cases=15 types=match labels=match widths=match widgets=match links=match stage_submitted=0
+  15 组状态比较旧节点输入、输出、尺寸、控件标记、类型文字及普通边表。
+  原版独立调用节点操作并重新打开 Rust 生成的快照。无输出连线的 null 与 [] 等价。
+  仅这一对渐变样例用于上述脚本的执行测试。另有 Rust 拖线搜索、指针换源、
+  成环拒绝、无关节点保护及旧边保留 MASK 但画布按 IMAGE 着色的测试。
+  尚未覆盖原版跨会话默认标签偏好和所有插件自定义控件配置合并。
+
+像素与显存
+  $env:BETTER_CUI_INTERNAL_ONLY = '1'
+  $env:BETTER_CUI_WORKFLOW_TRACE = $env:BETTER_CUI_TEXT_WORKFLOWS
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 387 filtered out; finished in 14.62s
+  retained_workflow_exact=644 pixels=1877904000
+  legacy_route_exact=68 partial=61
+  cargo run --release --locked --features metrics -- --legacy-route-probe-hidden
+  legacy_cycles=355 mask=178 image=177 undo=match submitted=0
+  retained=3198 partial=7471 rows_drawn=3050338 total_rows=15364350
+  probe: 11381 frames in 12.00s size=2160x1350 fps=948.4 p50_ms=1.00 p95_ms=2.06 p99_ms=2.77
+  samples=11381 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  隐藏窗口以合成图交替拖入 IMAGE 和 MASK，检查胶囊宽度、不兼容线的断开与恢复。
+  同期还有其他回归在运行。帧率不代表屏幕刷新率。DXGI 只覆盖采样时刻的前端进程，
+  不含桌面合成、浏览器、后端和模型。清理 release 缓存后程序与示例图哈希不变。

@@ -1,0 +1,10 @@
+[
+  {"selection":[1,2,3],"query":"system_prompt","matches":[[1,[1,2]],[2,[1,2]],[3,[1,2]]]},
+  {"selection":[3,1],"query":"光线变化","matches":[[3,[2]],[1,[2]]]},
+  {"selection":[3,2,1],"query":"午后","matches":[[2,[0,1,2,3,4,5,6,7]]]},
+  {"selection":[2,1,3],"query":"灯塔","matches":[[2,[1]]]},
+  {"selection":[1,2,3],"query":"prompt","matches":[[1,[0,1,2]],[2,[0,1,2]],[3,[0,1,2]]]},
+  {"selection":[1,3],"query":"帆船","matches":[]},
+  {"selection":[1,2,3],"query":"sysTem_promt","matches":[[1,[2]],[2,[2]],[3,[2]]]},
+  {"selection":[2,1],"query":"SEED","matches":[[2,[6]],[1,[6]]]}
+]

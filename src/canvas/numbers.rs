@@ -1,0 +1,264 @@
+//! 数值行的步进规则和绘制。目录解析随画布布局缓存，拖动时只计算预览。
+//! 每一次提交都重新检查控件和连线，不能把拖动过程中出现的新声明当作旧控件。
+use super::*;
+use serde_json::json;
+use std::sync::LazyLock;
+
+/// 仅为离线且控件名称已知的核心节点保留范围与步长。来自隔离后端的
+/// /object_info 数值字段，不参与编译、补值或缺失节点判断。在线声明始终优先。
+pub(crate) static OFFLINE: LazyLock<V> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("number_defaults.json")).expect("内置数值声明")
+});
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Rule {
+    Integer {
+        value: i128,
+        min: i128,
+        max: i128,
+        step: i128,
+    },
+    Float {
+        value: f64,
+        min: f64,
+        max: f64,
+        step: f64,
+        round: f64,
+        digits: usize,
+    },
+}
+
+/// 种子可占满 u64，不能经 f64 来回转换。也接受旧画布把整数保存为 512.0 的情况。
+fn integer(v: &V) -> Option<i128> {
+    v.as_i64()
+        .map(i128::from)
+        .or_else(|| v.as_u64().map(i128::from))
+        .or_else(|| {
+            let x = v.as_f64()?;
+            (x.fract() == 0. && x.abs() < 9_007_199_254_740_992.).then_some(x as i128)
+        })
+}
+
+impl Rule {
+    pub(super) fn directions(self) -> [bool; 2] {
+        match self {
+            Rule::Integer {
+                value, min, max, ..
+            } => [value > min, value < max],
+            Rule::Float {
+                value, min, max, ..
+            } => [value > min, value < max],
+        }
+    }
+
+    pub(crate) fn read(value: &V, spec: &V) -> Option<Self> {
+        let opt = &spec[1];
+        if !crate::prompt::widget(spec)
+            || !matches!(text(&opt["display"]), "" | "number")
+            || ["read_only", "disabled", "hidden"]
+                .iter()
+                .any(|k| opt[*k] == true)
+        {
+            return None;
+        }
+        match text(&spec[0]) {
+            "INT" => {
+                let value = integer(value)?;
+                let min = integer(opt.get("min").unwrap_or(&json!(0)))?;
+                let max = integer(opt.get("max").unwrap_or(&json!(2048)))?;
+                let step = integer(opt.get("step").unwrap_or(&json!(1)))?;
+                (min <= max && step > 0).then_some(Self::Integer {
+                    value,
+                    min,
+                    max,
+                    step,
+                })
+            }
+            "FLOAT" => {
+                let value = value.as_f64()?;
+                let number = |k: &str, fallback| opt.get(k).map_or(Some(fallback), V::as_f64);
+                let min = number("min", 0.)?;
+                let max = number("max", 2048.)?;
+                let step = number("step", 0.5)?;
+                if step <= 0. || min > max {
+                    return None;
+                }
+                let digits = (-step.log10().floor()).max(0.) as usize;
+                if digits > 15 {
+                    return None;
+                }
+                let mut round = number("round", 0.)?;
+                if round == 0. && digits > 0 {
+                    round = 10_f64.powi(-(digits as i32));
+                }
+                Some(Self::Float {
+                    value,
+                    min,
+                    max,
+                    step,
+                    round,
+                    digits,
+                })
+            }
+            _ => None,
+        }
+    }
+
+    /// 预览和最终写回必须使用相同的计算。边界或回到起点时不产生空历史。
+    /// 整数以最小值为步长基准，半步时向正方向取整，避免大种子丢失低位。
+    pub(crate) fn adjust(self, pixels: i32) -> Option<V> {
+        if pixels == 0 {
+            return None;
+        }
+        match self {
+            Self::Integer {
+                value,
+                min,
+                max,
+                step,
+            } => {
+                let x = (value + i128::from(pixels) * step).clamp(min, max);
+                let shifted = x - min;
+                let next = (min + ((shifted + step / 2) / step) * step).clamp(min, max);
+                if next == value {
+                    return None;
+                }
+                if next < 0 {
+                    Some(json!(i64::try_from(next).ok()?))
+                } else {
+                    Some(json!(u64::try_from(next).ok()?))
+                }
+            }
+            Self::Float {
+                value,
+                min,
+                max,
+                step,
+                round,
+                digits,
+            } => {
+                let mut next = (value + f64::from(pixels) * step).clamp(min, max);
+                if round > 0. {
+                    let scaled = next / round;
+                    let rounded = (scaled.floor()
+                        + if scaled - scaled.floor() >= 0.5 {
+                            1.
+                        } else {
+                            0.
+                        })
+                        * round;
+                    next = format!("{rounded:.digits$}")
+                        .parse::<f64>()
+                        .ok()?
+                        .clamp(min, max);
+                }
+                (next.is_finite() && next != value).then(|| json!(next))
+            }
+        }
+    }
+}
+
+/// 按弹窗的同一顺序解析 VHS 的格式参数、动态选项和提升到子图实例的控件。
+/// 只有本地值可调。上游驱动、枚举、颜色和专用滑块保留原有编辑路径。
+pub(crate) fn rules(
+    n: &V,
+    meta: &V,
+    defs: &[V],
+    catalog: &V,
+    fields: &[String],
+) -> Vec<(usize, Rule)> {
+    let values = prompt::effective_values(n, meta, fields);
+    let specs = crate::controls::Specs::read(n, meta);
+    let moss = crate::moss::View::read(n, meta);
+    fields
+        .iter()
+        .enumerate()
+        .filter_map(|(j, k)| {
+            let v = if values.is_object() {
+                &values[k]
+            } else {
+                &values[j]
+            };
+            if !v.is_number()
+                || k == "color"
+                // 时间线派生值必须由导演台或素材更新，不提供步进和拖动。
+                || crate::director::derived(n,k) || crate::director::known(n) && crate::director::internal(k)
+                || crate::extensions::hidden(k)
+                || crate::impact::hidden(n,k)
+                || crate::filename::hidden(n,fields,k)
+                || moss.as_ref().is_some_and(|v| v.hidden(n,k))
+                || list(&n["inputs"])
+                    .iter()
+                    .any(|p| !p["link"].is_null() && (p["widget"]["name"] == *k || p["name"] == *k))
+            {
+                return None;
+            }
+            let binding = crate::subgraph::bindings::resolve(defs, n, k, catalog);
+            let spec = if let Some(binding) = binding {
+                if binding.field == "color" {
+                    return None;
+                }
+                binding.spec
+            } else if meta.is_null() {
+                &OFFLINE[text(&n["type"])][k]
+            } else {
+                specs.get(j, k)
+            };
+            Some((j, Rule::read(v, spec)?))
+        })
+        .collect()
+}
+
+pub(super) fn cache(
+    g: &V,
+    defs: &[V],
+    catalog: &V,
+    names: &[Vec<String>],
+    choices: &mut HashMap<(usize, usize), crate::controls::Choice>,
+) -> HashMap<(usize, usize), Rule> {
+    let mut out = HashMap::new();
+    for (i, n) in crate::graph::list(&g["nodes"]).iter().enumerate() {
+        if collapsed(n) {
+            continue;
+        }
+        let inherited = crate::primitive::meta(g, n, catalog);
+        let meta = inherited
+            .as_ref()
+            .unwrap_or_else(|| crate::controls::editor_meta(n, catalog));
+        // 继承的 Primitive 类型只改变规则和候选，不改变保存参数的名称。
+        let fields = &names[i];
+        for (j, choice, _) in crate::controls::choices(n, meta, defs, catalog, fields, None) {
+            choices.insert((i, j), choice);
+        }
+        for (j, rule) in rules(n, meta, defs, catalog, fields) {
+            out.insert((i, j), rule);
+        }
+    }
+    out
+}
+
+/// 使用画布绘制三角形，避免缺字和缩放后图标偏移。按钮与端口不重叠。
+pub(super) fn arrows(p: &Painter, row: Rect, z: f32, enabled: [bool; 2], side: i32) {
+    for step in [-1, 1] {
+        let dx = step as f32;
+        let x = row.center().x + dx * (row.width() * 0.5 - 10. * z);
+        let anchor = pos2(x, row.center().y);
+        let disabled = !enabled[usize::from(step > 0)];
+        let color = if disabled {
+            C::from_gray(77)
+        } else if side == step {
+            BLUE
+        } else {
+            DIM
+        };
+        p.add(egui::Shape::convex_polygon(
+            vec![
+                anchor + vec2(3.3 * dx, 0.) * z,
+                anchor + vec2(-2.7 * dx, 4.) * z,
+                anchor + vec2(-2.7 * dx, -4.) * z,
+            ],
+            color,
+            egui::Stroke::NONE,
+        ));
+    }
+}

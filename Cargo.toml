@@ -1,0 +1,65 @@
+[package]
+name = "Better-CUI"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+description = "CPU-rendered Rust desktop frontend for ComfyUI"
+repository = "https://github.com/Sukabing/Better-CUI"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23"
+bytemuck = "1"
+rand = "0.9"
+# 光栅器本身已使用这个版本。密集连线在应用层按不相交的行并行绘制。
+rayon-core = "1.13"
+egui = "0.38.1"
+egui-winit = { version = "0.38.1", default-features = false, features = ["clipboard", "x11", "wayland", "links"] }
+hdrshot-egui-backend = { path = "vendor/hdrshot-egui-backend" }
+softbuffer = "0.4"
+winit = "0.30"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "raw_value"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+png = "0.18"
+rfd = "0.15"
+ureq = { version = "3", default-features = false, features = ["json"] }
+url = "2"
+tungstenite = "0.28"
+tempfile = "3"
+cpal = { version = "0.16", default-features = false }
+openh264 = "0.9.3"
+mp4 = "0.14.0"
+# 与 rodio 共享同版本纯 CPU 解码器，视频音轨需按容器时间表精确剪辑。
+symphonia-core = "0.5.5"
+symphonia-codec-aac = "0.5.5"
+rodio = { version = "0.21.1", default-features = false, features = ["symphonia-all"] }
+uuid = { version = "1.30.0", features = ["v4"] }
+pulldown-cmark = { version = "0.13.6", default-features = false }
+jiff = "0.2"
+
+# CPU 光栅化的热路径即使在本地调试也需要优化。
+[profile.dev.package.hdrshot-egui-backend]
+opt-level = 3
+
+[dev-dependencies]
+# 对照 crates.io 原版，避免本地光栅器和测试基准同时引入相同偏差。
+raster-reference = { package = "hdrshot-egui-backend", version = "=0.3.0" }
+
+[features]
+# 仅诊断版枚举适配器并读取当前进程的 WDDM 统计，发行版不链接 DXGI。
+metrics = ["dep:raster-reference", "windows/Win32_Graphics_Dxgi", "windows/Wdk_Graphics_Direct3D",
+    "windows-sys/Win32_Graphics_Gdi", "windows-sys/Win32_Storage_Xps"]
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# 推理测量使用独立发布的串行光栅器，直接从接收事件重建预览，不复用窗口纹理。
+raster-reference = { package = "hdrshot-egui-backend", version = "=0.3.0", optional = true }
+# 为同一次复制写入原版 HTML 和保留本地扩展的纯文本两种格式。
+clipboard-win = "5.5"
+# 使用系统本地时间和原生通知。发行版不需要 DXGI 或图形设备。
+windows-sys = { version = "0.61.2", features = ["Win32_System_SystemInformation", "Win32_System_LibraryLoader", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# 大尺寸长 GOP 优先使用系统软件变换。按需加载 mfplat，缺少媒体组件时仍能启动。
+windows = { version = "0.62", features = ["Win32_Media_MediaFoundation", "Win32_System_Com"] }

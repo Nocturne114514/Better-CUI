@@ -1,0 +1,57 @@
+2026-12-30  Windows x64  Rust CPU 界面与 MMAudio 对照
+上游仓库 kijai/ComfyUI-MMAudio，文件 nodes.py。仅提取常量声明，不加载或执行插件模型。
+  revision 841b307095f3cdc448d940a5787bc36706e49f1d sha256 59e54cfed97dc587969bcf6de9ef4f85d3d6e0e24eca4640f0d683a0befc553c
+  revision 8eaeb72edc3aaf2059b57f2d96a1f6f689f19ae2 sha256 6145e6ed09dbfecdbff6e3b5f30b9136f28eb9337faedceb3cc0f70b61d1f9e1
+  python -B -X utf8 scripts/compat/stage_mmaudio.py
+  mmaudio_revisions=2 matched=4 models=0 inference=disabled
+  .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+  隔离服务共有 1174 种节点类型。空模型列表用于新建节点对照，示例中的文件名为占位符。
+
+原版前端与 Rust 的执行图对照
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/mmaudio.py
+  使用无持久化身份的 Edge 和本机隔离页面，未提交工作流。
+  mmaudio_defaults classes=4 widgets=17 matched
+  mmaudio_base nodes=6 source=match browser_resaved=match
+  mmaudio_edited nodes=6 source=match browser_resaved=match
+  mmaudio_unwired nodes=6 source=match browser_resaved=match
+  mmaudio_linked nodes=7 source=match browser_resaved=match
+
+画布巡检
+  release + metrics。NVIDIA GeForce RTX 5060 Laptop GPU 和 Intel UHD Graphics。
+  --probe-dir <目录> --hidden --scene <序号> root [--inspect <节点 ID>]
+  仅含 examples/mmaudio.json 的测试目录测两次，之后打开工作流目录中主图 5 的加载器。
+  每个窗口使用 softbuffer 提交 CPU 绘制结果，窗口隐藏，7 秒平移和缩放，开小地图。
+  DXGI 采样限前端进程，不包含桌面合成、模型推理和采样间的瞬时分配。
+  合成图
+    workflow=1 scope=root nodes=6 links=5 groups=0
+    probe: 3668 frames in 7.00s size=2160x1350 fps=523.9 p50_ms=1.79 p95_ms=2.63 p99_ms=3.33
+    samples=3668 peak_local_bytes=0 peak_nonlocal_bytes=0
+  合成图 --inspect 5
+    workflow=1 scope=root nodes=6 links=5 groups=0
+    probe: 3329 frames in 7.00s size=2160x1350 fps=475.5 p50_ms=1.97 p95_ms=2.93 p99_ms=3.60
+    samples=3329 peak_local_bytes=0 peak_nonlocal_bytes=0
+  主图 5 --inspect 127
+    workflow=5 scope=root nodes=20 links=16 groups=0
+    probe: 2695 frames in 7.00s size=2160x1350 fps=384.9 p50_ms=2.39 p95_ms=4.11 p99_ms=4.92
+    samples=2695 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+原生光栅与计量校准
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 418 filtered out; finished in 25.36s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -MMAudio -Impact -VideoSR -PaintBrowser
+  mmaudio_local nodes=2 fields=7 submitted=0
+  test result: ok. 439 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 104.31s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，17 份用户工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  普通发行版 SHA-256 08155020e76737a7edab438435272df3bad567334cf098e7b1770628c1f5465f
+  清理前后离线截图 SHA-256 711fbc483945bc00fbfbb318ea79292495f956efbddc560ec8e4daa8cb84293f

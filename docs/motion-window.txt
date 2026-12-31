@@ -1,0 +1,119 @@
+workflow=1 scope=root nodes=21 links=17 groups=3
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=924750 total_rows=924750
+ui=0.79/1.65 tessellate=0.69/1.42 raster=3.72/5.56 composite=0.00/0.00 present=2.63/9.24 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 685 frames in 7.01s size=2160x1350 fps=97.7 p50_ms=9.65 p95_ms=15.59 p99_ms=19.43
+workflow=1 scope=0 nodes=30 links=29 groups=1
+retained=0 partial=0 rows_drawn=1471500 total_rows=1471500
+ui=0.54/0.75 tessellate=0.21/0.34 raster=1.58/2.21 composite=0.00/0.00 present=2.26/9.26 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1090 frames in 7.00s size=2160x1350 fps=155.7 p50_ms=5.19 p95_ms=12.34 p99_ms=15.77
+workflow=1 scope=1 nodes=15 links=13 groups=1
+retained=0 partial=0 rows_drawn=977400 total_rows=977400
+ui=0.56/0.96 tessellate=0.58/1.02 raster=4.64/5.97 composite=0.00/0.00 present=2.27/8.85 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 724 frames in 7.00s size=2160x1350 fps=103.4 p50_ms=8.99 p95_ms=14.99 p99_ms=19.49
+workflow=2 scope=root nodes=16 links=16 groups=3
+retained=0 partial=0 rows_drawn=930150 total_rows=930150
+ui=0.36/0.51 tessellate=0.14/0.24 raster=5.73/6.82 composite=0.00/0.00 present=2.30/9.12 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 689 frames in 7.01s size=2160x1350 fps=98.3 p50_ms=9.19 p95_ms=15.75 p99_ms=20.20
+workflow=3 scope=root nodes=22 links=26 groups=7
+retained=0 partial=0 rows_drawn=913950 total_rows=913950
+ui=0.83/1.67 tessellate=0.73/1.16 raster=5.06/7.01 composite=0.00/0.00 present=2.24/7.68 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 677 frames in 7.00s size=2160x1350 fps=96.7 p50_ms=9.84 p95_ms=14.91 p99_ms=20.24
+workflow=4 scope=root nodes=15 links=11 groups=1
+retained=0 partial=0 rows_drawn=989550 total_rows=989550
+ui=0.74/1.22 tessellate=0.54/0.81 raster=3.83/4.78 composite=0.00/0.00 present=2.69/9.77 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 733 frames in 7.01s size=2160x1350 fps=104.6 p50_ms=8.63 p95_ms=15.19 p99_ms=18.17
+workflow=5 scope=root nodes=20 links=16 groups=0
+retained=0 partial=0 rows_drawn=893700 total_rows=893700
+ui=1.49/2.71 tessellate=0.74/1.12 raster=3.77/4.86 composite=0.00/0.00 present=2.56/11.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 662 frames in 7.00s size=2160x1350 fps=94.5 p50_ms=9.58 p95_ms=17.49 p99_ms=23.43
+workflow=5 scope=0 nodes=3 links=5 groups=0
+retained=0 partial=0 rows_drawn=1121850 total_rows=1121850
+ui=0.40/0.67 tessellate=0.24/0.36 raster=2.43/3.29 composite=0.00/0.00 present=2.96/12.93 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 831 frames in 7.00s size=2160x1350 fps=118.7 p50_ms=6.75 p95_ms=16.59 p99_ms=20.36
+workflow=6 scope=root nodes=27 links=19 groups=1
+retained=0 partial=0 rows_drawn=1009800 total_rows=1009800
+ui=0.91/1.63 tessellate=0.47/0.83 raster=3.84/5.94 composite=0.00/0.00 present=2.57/11.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 748 frames in 7.00s size=2160x1350 fps=106.8 p50_ms=9.04 p95_ms=16.53 p99_ms=22.44
+workflow=6 scope=0 nodes=23 links=54 groups=4
+retained=0 partial=0 rows_drawn=730350 total_rows=730350
+ui=1.02/1.65 tessellate=1.17/1.58 raster=7.46/8.90 composite=0.00/0.00 present=2.22/6.55 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 541 frames in 7.01s size=2160x1350 fps=77.2 p50_ms=12.45 p95_ms=16.89 p99_ms=21.84
+workflow=7 scope=root nodes=20 links=16 groups=0
+retained=0 partial=0 rows_drawn=967950 total_rows=967950
+ui=0.76/1.22 tessellate=0.55/0.82 raster=2.96/4.05 composite=0.00/0.00 present=3.09/13.85 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 717 frames in 7.01s size=2160x1350 fps=102.2 p50_ms=8.19 p95_ms=18.62 p99_ms=24.27
+workflow=8 scope=root nodes=5 links=3 groups=3
+retained=0 partial=0 rows_drawn=796500 total_rows=796500
+ui=3.54/5.58 tessellate=0.40/0.64 raster=3.33/4.63 composite=0.00/0.00 present=2.46/9.02 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 590 frames in 7.00s size=2160x1350 fps=84.2 p50_ms=10.66 p95_ms=18.22 p99_ms=29.04
+workflow=8 scope=0 nodes=16 links=24 groups=2
+retained=0 partial=0 rows_drawn=846450 total_rows=846450
+ui=0.76/1.30 tessellate=0.72/1.15 raster=4.86/6.62 composite=0.00/0.00 present=2.70/11.86 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 627 frames in 7.01s size=2160x1350 fps=89.4 p50_ms=10.03 p95_ms=18.88 p99_ms=25.89
+workflow=9 scope=root nodes=31 links=24 groups=4
+retained=0 partial=0 rows_drawn=985500 total_rows=985500
+ui=0.69/1.56 tessellate=0.43/1.02 raster=3.15/5.55 composite=0.00/0.00 present=2.57/13.61 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 730 frames in 7.01s size=2160x1350 fps=104.2 p50_ms=8.84 p95_ms=17.96 p99_ms=25.89
+workflow=9 scope=0 nodes=30 links=29 groups=1
+retained=0 partial=0 rows_drawn=1356750 total_rows=1356750
+ui=0.57/0.81 tessellate=0.23/0.37 raster=1.71/2.48 composite=0.00/0.00 present=2.45/9.42 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1005 frames in 7.01s size=2160x1350 fps=143.4 p50_ms=5.59 p95_ms=12.87 p99_ms=16.32
+workflow=9 scope=1 nodes=15 links=13 groups=1
+retained=0 partial=0 rows_drawn=865350 total_rows=865350
+ui=0.66/0.99 tessellate=0.67/0.96 raster=5.84/8.06 composite=0.00/0.00 present=2.26/7.75 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 641 frames in 7.00s size=2160x1350 fps=91.5 p50_ms=10.23 p95_ms=15.47 p99_ms=20.38
+workflow=10 scope=root nodes=24 links=32 groups=3
+retained=0 partial=0 rows_drawn=842400 total_rows=842400
+ui=1.33/1.95 tessellate=0.84/1.18 raster=5.49/7.30 composite=0.00/0.00 present=2.08/7.56 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 624 frames in 7.01s size=2160x1350 fps=89.0 p50_ms=10.58 p95_ms=16.09 p99_ms=19.64
+workflow=11 scope=root nodes=19 links=23 groups=3
+retained=0 partial=0 rows_drawn=718200 total_rows=718200
+ui=4.87/7.94 tessellate=0.70/1.14 raster=4.61/6.66 composite=0.00/0.00 present=1.82/2.99 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 532 frames in 7.01s size=2160x1350 fps=75.9 p50_ms=12.51 p95_ms=17.54 p99_ms=31.22
+workflow=11 scope=0 nodes=5 links=6 groups=0
+retained=0 partial=0 rows_drawn=1626750 total_rows=1626750
+ui=0.41/0.66 tessellate=0.23/0.38 raster=1.90/2.53 composite=0.00/0.00 present=2.01/7.15 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1205 frames in 7.00s size=2160x1350 fps=172.1 p50_ms=5.05 p95_ms=10.25 p99_ms=11.70
+workflow=11 scope=1 nodes=5 links=6 groups=0
+retained=0 partial=0 rows_drawn=1372950 total_rows=1372950
+ui=0.51/0.68 tessellate=0.29/0.41 raster=2.82/3.47 composite=0.00/0.00 present=2.15/6.98 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1017 frames in 7.00s size=2160x1350 fps=145.2 p50_ms=6.21 p95_ms=10.96 p99_ms=12.71
+workflow=12 scope=root nodes=59 links=58 groups=8
+retained=0 partial=0 rows_drawn=1428300 total_rows=1428300
+ui=0.59/0.82 tessellate=0.29/0.49 raster=2.56/3.40 composite=0.00/0.00 present=2.06/6.83 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1058 frames in 7.00s size=2160x1350 fps=151.1 p50_ms=5.99 p95_ms=10.71 p99_ms=12.47
+workflow=13 scope=root nodes=27 links=38 groups=3
+retained=0 partial=0 rows_drawn=1412100 total_rows=1412100
+ui=0.55/0.87 tessellate=0.28/0.65 raster=1.99/4.57 composite=0.00/0.00 present=2.26/7.15 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1046 frames in 7.00s size=2160x1350 fps=149.4 p50_ms=5.92 p95_ms=10.99 p99_ms=12.97
+workflow=14 scope=root nodes=8 links=6 groups=0
+retained=0 partial=0 rows_drawn=1163700 total_rows=1163700
+ui=1.07/1.87 tessellate=0.41/0.66 raster=3.12/3.99 composite=0.00/0.00 present=2.20/7.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 862 frames in 7.00s size=2160x1350 fps=123.1 p50_ms=7.36 p95_ms=12.37 p99_ms=15.64
+workflow=15 scope=root nodes=5 links=6 groups=1
+retained=0 partial=0 rows_drawn=1306800 total_rows=1306800
+ui=0.85/1.82 tessellate=0.25/0.38 raster=2.92/3.81 composite=0.00/0.00 present=1.95/6.46 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 968 frames in 7.01s size=2160x1350 fps=138.2 p50_ms=6.48 p95_ms=11.34 p99_ms=13.78
+workflow=15 scope=0 nodes=11 links=27 groups=0
+retained=0 partial=0 rows_drawn=961200 total_rows=961200
+ui=0.78/1.30 tessellate=0.80/1.14 raster=5.31/7.50 composite=0.00/0.00 present=2.07/5.41 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 712 frames in 7.00s size=2160x1350 fps=101.7 p50_ms=9.43 p95_ms=13.09 p99_ms=15.29
+workflow=15 scope=1 nodes=2 links=4 groups=0
+retained=0 partial=0 rows_drawn=1540350 total_rows=1540350
+ui=0.39/0.59 tessellate=0.22/0.32 raster=2.20/2.78 composite=0.00/0.00 present=2.21/7.13 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1141 frames in 7.00s size=2160x1350 fps=163.0 p50_ms=5.44 p95_ms=10.40 p99_ms=11.98
+workflow=16 scope=root nodes=3 links=0 groups=0
+retained=0 partial=0 rows_drawn=1753650 total_rows=1753650
+ui=0.34/0.47 tessellate=0.14/0.21 raster=1.55/1.94 composite=0.00/0.00 present=2.14/7.70 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1299 frames in 7.00s size=2160x1350 fps=185.5 p50_ms=4.53 p95_ms=10.16 p99_ms=12.04
+workflow=17 scope=root nodes=18 links=20 groups=4
+retained=0 partial=0 rows_drawn=963900 total_rows=963900
+ui=3.28/5.29 tessellate=0.62/1.08 raster=3.27/4.45 composite=0.00/0.00 present=1.90/5.68 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 714 frames in 7.01s size=2160x1350 fps=101.9 p50_ms=9.93 p95_ms=14.25 p99_ms=17.68
+tour files=17 graphs=28
+samples=22868 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digests=unchanged

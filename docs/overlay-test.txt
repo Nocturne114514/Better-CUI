@@ -1,0 +1,104 @@
+--- CPU 分带合成与旧版离屏图对照 ---
+scene=image previous_build_match=true sha256=F5E26F22A51D8EA745E65855A01C3E6FADDB19DCC10A95C1BB18931E83D206ED
+scene=mask previous_build_match=true sha256=591F107F9F439E56FDF2CDFC4B3D98A030411A99E94F0F506496B089724C413E
+test blit::checks::compare_sampling_clips_alpha_and_playheads ... blit_exact_frames=11760 paths=scalar,auto,bands max_channel_error=0
+test blit::checks::overlay_stamp_lifetime_and_changes ... ok
+test native::checks::overlay_retained_cursor_and_fresh_pixels ... overlay_scene=1 frames=34 reused=11 cursor_partial=9 animation_full=10
+overlay_scene=2 frames=34 reused=31 cursor_partial=0 animation_full=0
+overlay_exact=68 pixels=138021436 changed=0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 301 filtered out; finished in 2.69s
+--- 常规测试、真实文件只读巡检和原生像素回放 ---
+test result: ok. 300 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 86.16s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 286 filtered out; finished in 18.32s
+--- 独立非零对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test metrics::decoder_memory_positive_control ... ok
+--- 双层子图 CUDA 隔离推理与原版对照 ---
+sampling_frames=873 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=23
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.32/0.60 tessellate=0.15/0.28 raster=3.19/9.53 composite=0.00/0.00 present=1.53/2.97 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1656 frames in 12.01s size=2160x1350 fps=137.9 p50_ms=6.53 p95_ms=12.84 p99_ms=14.14
+samples=1656 peak_local_bytes=0 peak_nonlocal_bytes=0
+tiny-cuda-nested-native-pack nodes=6 source=match browser_resaved=match
+tiny-cuda-nested-rust-pack nodes=6 source=match browser_resaved=match
+tiny-cuda-nested-fixed nodes=6 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+--- image base ---
+retained=0 partial=0 rows_drawn=3223800 total_rows=3223800
+ui=0.10/0.18 tessellate=0.02/0.04 raster=0.65/1.17 composite=1.63/3.43 present=1.46/3.19 pack_after_blit=0.45/1.18 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.90/2.37 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2388 frames in 12.00s size=2160x1350 fps=199.0 p50_ms=4.73 p95_ms=7.38 p99_ms=9.26
+samples=2388 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- image after ---
+retained=0 partial=0 rows_drawn=4936950 total_rows=4936950
+ui=0.09/0.18 tessellate=0.02/0.04 raster=1.14/2.35 composite=0.00/0.00 present=1.07/2.75 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.04/2.70 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 3657 frames in 12.00s size=2160x1350 fps=304.7 p50_ms=2.96 p95_ms=5.52 p99_ms=6.85
+samples=3657 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- mask base ---
+mask_segments=1187 paint_segments=1156 width=1120 height=700 orientations=6 variable_pressure=true
+retained=0 partial=0 rows_drawn=3163050 total_rows=3163050
+ui=0.29/0.59 tessellate=0.08/0.17 raster=0.85/1.58 composite=1.19/2.65 present=1.50/3.27 pack_after_blit=0.44/1.28 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.94/2.44 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2343 frames in 12.01s size=2160x1350 fps=195.1 p50_ms=4.80 p95_ms=7.59 p99_ms=9.77
+samples=2343 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- mask after ---
+mask_segments=1329 paint_segments=1311 width=1120 height=700 orientations=6 variable_pressure=true
+retained=0 partial=0 rows_drawn=3564000 total_rows=3564000
+ui=0.38/0.74 tessellate=0.10/0.18 raster=1.65/2.76 composite=0.00/0.00 present=1.38/3.32 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.34/3.27 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2640 frames in 12.00s size=2160x1350 fps=219.9 p50_ms=4.30 p95_ms=6.80 p99_ms=8.71
+samples=2640 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- video base ---
+media_frames=97 loops=4 duration=2.490s muted=true
+retained=0 partial=0 rows_drawn=2763450 total_rows=2763450
+ui=0.19/0.32 tessellate=0.04/0.07 raster=0.81/1.53 composite=1.47/3.26 present=1.97/3.98 pack_after_blit=0.64/1.80 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.16/2.79 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 2047 frames in 12.00s size=2160x1350 fps=170.6 p50_ms=5.73 p95_ms=8.48 p99_ms=10.52
+samples=2047 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- video after ---
+media_frames=97 loops=4 duration=2.490s muted=true
+retained=0 partial=0 rows_drawn=4958550 total_rows=4958550
+ui=0.14/0.31 tessellate=0.04/0.07 raster=0.99/2.23 composite=0.00/0.00 present=1.11/3.00 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.09/2.93 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 3673 frames in 12.00s size=2160x1350 fps=306.1 p50_ms=2.94 p95_ms=5.44 p99_ms=7.13
+samples=3673 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- inferred base ---
+retained=0 partial=0 rows_drawn=2691900 total_rows=2691900
+ui=0.13/0.22 tessellate=0.03/0.05 raster=0.74/1.54 composite=1.43/3.19 present=2.18/4.34 pack_after_blit=0.67/1.94 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.31/3.09 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 1994 frames in 12.00s size=2160x1350 fps=166.1 p50_ms=5.81 p95_ms=8.95 p99_ms=11.41
+samples=1994 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- inferred after ---
+retained=0 partial=0 rows_drawn=4050000 total_rows=4050000
+ui=0.14/0.21 tessellate=0.03/0.05 raster=1.34/2.56 composite=0.00/0.00 present=1.56/3.52 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.52/3.50 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 3000 frames in 12.00s size=2160x1350 fps=250.0 p50_ms=3.67 p95_ms=6.48 p99_ms=9.24
+samples=3000 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 视频初测 base，新版末段与编译重叠，不计入汇总 ---
+media_frames=96 loops=4 duration=2.490s muted=true
+retained=0 partial=0 rows_drawn=3288600 total_rows=3288600
+ui=0.15/0.30 tessellate=0.04/0.06 raster=0.65/1.28 composite=0.99/2.55 present=1.57/3.58 pack_after_blit=0.46/1.26 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.01/2.74 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2436 frames in 12.00s size=2160x1350 fps=203.0 p50_ms=4.54 p95_ms=7.59 p99_ms=9.24
+samples=2436 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 视频初测 after，新版末段与编译重叠，不计入汇总 ---
+media_frames=97 loops=4 duration=2.490s muted=true
+retained=0 partial=0 rows_drawn=4371300 total_rows=4371300
+ui=0.18/0.34 tessellate=0.05/0.08 raster=1.42/2.55 composite=0.00/0.00 present=1.35/2.82 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.32/2.78 gpu_query=0.01/0.03 ms (p50/p95)
+probe: 3238 frames in 12.00s size=2160x1350 fps=269.8 p50_ms=3.54 p95_ms=5.36 p99_ms=6.44
+samples=3238 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 清理后普通发行版与离线图检查 ---
+exe_sha256=1583CFBE1A6D5328D6586BB24E14123E49955C037A3844FD5F9D02C74AB52C9E
+before_after_png=match sha256=F5E26F22A51D8EA745E65855A01C3E6FADDB19DCC10A95C1BB18931E83D206ED

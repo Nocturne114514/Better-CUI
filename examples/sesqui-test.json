@@ -1,0 +1,194 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "EmptyLatentImage",
+      "title": "SDXL 潜空间",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        260,
+        120
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        128,
+        96,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 128,
+        "height": 96,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 2,
+      "type": "SesquiLatentUpscale",
+      "title": "潜空间放大",
+      "pos": [
+        350,
+        0
+      ],
+      "size": [
+        290,
+        150
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 1
+        },
+        {
+          "name": "model_format",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_format"
+          }
+        },
+        {
+          "name": "scale",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        },
+        {
+          "name": "half_precision",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "half_precision"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SesquiLatentUpscale"
+      },
+      "widgets_values": [
+        "SDXL",
+        1.5,
+        false
+      ],
+      "widgets_values_named": {
+        "model_format": "SDXL",
+        "scale": 1.5,
+        "half_precision": false
+      }
+    },
+    {
+      "id": 3,
+      "type": "BCUI_LatentProbe",
+      "title": "尺寸与校验",
+      "pos": [
+        720,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "color": "#36565d",
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "BCUI_LatentProbe"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "LATENT"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "LATENT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

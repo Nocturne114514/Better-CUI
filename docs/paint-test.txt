@@ -1,0 +1,60 @@
+test app::tests::mask_editor_server_pixel_roundtrip ... node=2 max_channel_error=0
+node=4 max_channel_error=1
+browser_layers [[32, 128, 179, 255], [255, 76, 82, 255], [0, 0, 0, 223], [0, 0, 0, 0], [0, 0, 0, 255]]
+browser_layer_save=ok
+browser_to_rust pixels=32768 max_error=1 erase=restored
+layer_png=4 pixels=32768 reopen=match erase=restored
+test app::tests::mask_input_is_modal_and_respects_image_coordinates ... ok
+test app::tests::mask_layers_shortcuts_sampling_visibility_and_history ... ok
+test mask::layers::tests::companions_accept_only_exact_input_groups ... ok
+test mask::paint::tests::paint_alpha_coverage_and_hidden_rgb ... ok
+test mask::paint::tests::paint_opaque_overlap_composes_once_per_stroke ... ok
+test mask::tests::alpha_roundtrip_preserves_hidden_rgb_and_nonmultiple_edges ... ok
+test mask::tests::annotated_paths_use_the_backend_view_endpoint ... ok
+test mask::tests::fill_respects_barriers_and_uses_rgb_under_alpha ... ok
+test mask::tests::soft_stroke_is_continuous_and_independent_of_sampling_rate ... ok
+test mask::ui::tests::demo_selects_visible_sun_without_foreground ... ok
+test result: ok. 81 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.53s
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+原版工作流执行图复测
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route_ids parent=1 child=2 independent=match
+route_geometry=matched shared_prefix=matched child=matched
+route-packed nodes=6 source=match browser_resaved=match
+route-unpacked nodes=6 source=match browser_resaved=match
+route_migration layers=match outputs=match active_points=6 browser_floating_flags=2
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+Windows 遮罩编辑器采样
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mask_segments=181 paint_segments=196 width=1120 height=700
+ui=0.48/0.70 tessellate=0.13/0.26 raster=4.53/6.70 composite=20.72/25.00 present=4.28/6.99 ms (p50/p95)
+probe: 377 frames in 12.01s size=2160x1350 fps=31.4 p50_ms=31.51 p95_ms=37.31 p99_ms=41.12
+samples=377 peak_local_bytes=0 peak_nonlocal_bytes=0

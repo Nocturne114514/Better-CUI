@@ -1,0 +1,30 @@
+--- isolated CPU tests and offline file audit ---
+test app::tests::clear_preview_cache_keeps_document_and_source ... ok
+test app::tests::controls_local_files ... controls_local rtx=4 protected=1 easy=3 skipped=0
+test app::tests::controls_rtx_resize_history_and_links ... ok
+test app::tests::controls_seed_offline_pointer_history ... ok
+test app::tests::controls_upstream_manual_seed ... ok
+test result: ok. 163 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 79.19s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=45 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser API comparison with schema-only RTX fixtures ---
+RTXVideoSuperResolution-False nodes=5 source=match browser_resaved=match
+RTXVideoSuperResolution-True nodes=5 source=match browser_resaved=match
+BetterTestRTXNew-False nodes=5 source=match browser_resaved=match
+BetterTestRTXNew-True nodes=5 source=match browser_resaved=match
+--- frontend only, examples/controls.json ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3069900 total_rows=3069900
+ui=0.93/1.88 tessellate=0.14/0.29 raster=1.70/2.52 composite=0.00/0.00 present=1.34/5.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=1.32/5.08 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2274 frames in 12.00s size=2160x1350 fps=189.5 p50_ms=4.60 p95_ms=9.08 p99_ms=12.36
+samples=2274 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- normal release after profile cleanup ---
+exe_sha256=F62161C42E44D5D7E7778F405BA7CCB0C2241CA90B6C0C2E109D1B87871D0A48
+offline_render_before_after=identical png_sha256=28F93CDF9C1E09381DDD36ECC7C7164645016DD1466B992D288EB64F52E4B8ED

@@ -1,0 +1,34 @@
+2026-12-30 · Windows x64 · ComfyUI 0.45.0 · 项目专用 CPU 测试服务 18189
+
+一、读取与撤销
+本机原件仅在内存中解析并回读。对照版本使用合成候选，只编译，不发送工作流。
+测试覆盖未确认时不载入分级，载入不自动搜索，单独保存分类、同步具名表和撤销。
+test app::board_tests::boardfix_local_compile ... boardfix_local eligible=1 query_roundtrip=1 compiled=1 list_draw_compiled=1 submitted=0 files_written=0
+test app::board_tests::gallery_settings_draft_undo ... ok
+test board::settings::tests::settings_preserve_format_and_reject_unknowns ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.64s
+
+二、专用合成路由与真实排队回执
+gallery_query_to_batch 使用已验证的测试插件、固定合成查询和两张 64×48 图片。
+待选非空、候选不足时保持原节点。成功时将整页写入候选，反序列化再编译。
+按种子连续执行两次，核对像素和提示词，再从第一条历史恢复并重新编译。
+test app::board_tests::gallery_query_to_batch ... board_draw_batch submitted=2 sampled=2,1 seeds=42,43 next=44 rgb=match text=match history=match candidates=unchanged
+gallery_query_to_batch selected_guard=ok insufficient=blocked undo=ok restored=ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 557 filtered out; finished in 3.59s
+没有访问外部图库。固定候选抽取不能证明原扩展插件的站点随机算法与此一致。
+
+三、原生窗口显存采样
+依次为 --board-search-probe --hidden 和 --board-conversion-probe --hidden。
+前端进程，两个合成缩略图。只覆盖上述场景，不含桌面合成、模型和后端。
+与编译同时运行，帧率仅供参考。
+board_search visible_pair_frames=1429
+probe: 1430 frames in 12.00s size=2160x1350 fps=119.1 p50_ms=7.42 p95_ms=14.62 p99_ms=27.86
+samples=1430 peak_local_bytes=0 peak_nonlocal_bytes=0
+board_search visible_pair_frames=1197
+probe: 1198 frames in 12.01s size=2160x1350 fps=99.8 p50_ms=8.36 p95_ms=18.21 p99_ms=33.62
+samples=1198 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+四、release + metrics 单线程回归与本机目录快照
+test result: ok. 486 passed; 0 failed; 72 ignored; 0 measured; 0 filtered out; finished in 85.38s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 557 filtered out; finished in 0.34s

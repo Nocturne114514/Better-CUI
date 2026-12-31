@@ -1,0 +1,80 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=1b5d75f3c5aa65d833a74ec5c8907e4aa120eb69533aefaae39ea8f7ca0d3df7
+metrics sha256=bbbb1e0b9529a2286a1cca13da9ed2688f70c0f6aac8f138034f1356827987b4
+reference sha256=6e98a8a5198692495228132c8a6b5ffa1ae007fea53ac99ebc323f44b6a60d01
+CPU preview after execution sha256=6a77feea2ca5e0c8963e78aaccec539dd00d2cc2e0624e880dbb8cffe64ba64e
+offline PNG, release and metrics sha256=98a071f22a6ec467513febefc9da60d9cc4f73ea6c1c0d00f075f90582499a31
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 635 passed; 0 failed; 100 ignored; 0 measured; 0 filtered out; finished in 37.85s
+PASS files=78 graphs=89 nodes=460 links=409
+
+port_layout_original types=46 nodes=60 inputs=235 outputs=77 submitted=0
+running 6 tests
+test app::tests::port_layout_multiline_edit ... ok
+test app::tests::text_layout_backend ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+samples=40 peak_local_bytes=0 peak_nonlocal_bytes=0
+text_layout_backend nodes=4 linked=2 replacements=2 preview=match unchanged=true
+ok
+test canvas::slots::tests::port_layout_catalog ... port_layout_rust catalog=true nodes=60 ports=312 positions=match
+ok
+test canvas::slots::tests::port_layout_explicit_slots_and_collapse ... ok
+test canvas::slots::tests::port_layout_local_text ... port_layout_local_text nodes=56 blocks=61 saved_widget_ports=88 offline_and_catalog=match_rows
+ok
+test canvas::slots::tests::port_layout_original ... port_layout_rust catalog=false nodes=60 ports=312 positions=match
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 729 filtered out; finished in 0.89s
+Isolated /object_info snapshot
+running 1 test
+test canvas::slots::tests::port_layout_catalog ... port_layout_rust catalog=true nodes=60 ports=312 positions=match
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 734 filtered out; finished in 0.03s
+
+Browser graphToPrompt comparison with CPU server (no user documents)
+text-layout nodes=4 source=match browser_resaved=match
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+boundary-fields nodes=5 source=match browser_resaved=match
+text-layout final release input and browser-resaved exports match reference
+
+local input content hashes unchanged, catalog audit unchanged, user submissions=0
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+workflow=6 scope=root nodes=27 links=19 groups=1
+window_max_ms=5.92 over_16_67_ms=0 raster_max_ms=3.19 acquire_max_ms=0.08 submit_max_ms=3.91
+probe: 3790 frames in 7.00s size=2160x1350 fps=541.4 p50_ms=1.45 p95_ms=3.21 p99_ms=3.73
+samples=3790 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=11 scope=0 nodes=5 links=6 groups=0
+window_max_ms=5.86 over_16_67_ms=0 raster_max_ms=2.48 acquire_max_ms=0.09 submit_max_ms=4.13
+probe: 4299 frames in 7.00s size=2160x1350 fps=614.1 p50_ms=1.52 p95_ms=2.38 p99_ms=2.94
+samples=4299 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=11 scope=1 nodes=5 links=6 groups=0
+window_max_ms=10.21 over_16_67_ms=0 raster_max_ms=9.01 acquire_max_ms=0.14 submit_max_ms=2.07
+probe: 2066 frames in 7.00s size=2160x1350 fps=295.1 p50_ms=3.28 p95_ms=4.17 p99_ms=5.59
+samples=2066 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=12 scope=root nodes=59 links=58 groups=8
+window_max_ms=7.63 over_16_67_ms=0 raster_max_ms=6.74 acquire_max_ms=0.15 submit_max_ms=1.43
+probe: 2280 frames in 7.00s size=2160x1350 fps=325.6 p50_ms=3.10 p95_ms=4.33 p99_ms=4.90
+samples=2280 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=17 scope=root nodes=18 links=20 groups=4
+window_max_ms=17.75 over_16_67_ms=3 raster_max_ms=15.11 acquire_max_ms=0.18 submit_max_ms=1.46
+probe: 1140 frames in 7.00s size=2160x1350 fps=162.8 p50_ms=5.72 p95_ms=9.37 p99_ms=13.52
+samples=1140 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+hidden_scenes=5 samples=13575 peak_local_bytes=0 peak_nonlocal_bytes=0 p95_range_ms=2.38-9.37

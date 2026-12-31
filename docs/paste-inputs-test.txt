@@ -1,0 +1,65 @@
+2026-12-30    Windows x64    ComfyUI v0.45.0 / frontend 1.58.5    Ctrl+Shift+V 保留可用上游
+画布、所有控件和本次前端图像渲染均使用 CPU。独立隔离服务只监听 127.0.0.1:18189。
+先运行 .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+
+原版前端对照
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/paste_inputs.py
+  0 渐变合成及预览，1 共用分线点，2 移动末端点，3 移动两点，4 分支，5 子图实例。
+  每组对比三次。Rust 文本、原版片段导入 Rust、Rust HTML 回贴原版。
+  规范化节点编号并比较节点类型、坐标、端点、输入输出槽位和分线点路径。
+  connected_paste 0 nodes 8 links 9 points 0 matches=3
+  connected_paste 1 nodes 8 links 9 points 3 matches=3
+  connected_paste 2 nodes 8 links 9 points 4 matches=3
+  connected_paste 3 nodes 8 links 9 points 5 matches=3
+  connected_paste 4 nodes 11 links 10 points 0 matches=3
+  connected_paste 5 nodes 6 links 7 points 3 matches=3
+
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/clipboard_roundtrip.py
+  clipboard_exchange case=gradient nodes=6 api=match layout=match browser_repaste=match
+  clipboard_exchange case=subgraph nodes=4 api=match layout=match browser_repaste=match
+  clipboard_exchange case=reroutes nodes=7 api=match layout=match browser_repaste=match
+  clipboard_exchange case=routed-subgraph nodes=5 api=match layout=match browser_repaste=match
+  clipboard_exchange case=states nodes=9 api=match layout=match browser_repaste=match
+
+本地工作流
+  设置 BETTER_CUI_TEXT_WORKFLOWS 指向已有工作流目录。只在内存中粘贴。
+  cargo test --locked clipboard_ -- --nocapture
+  clipboard_connected files=16 inputs=71 formats=2 submitted=0
+  clipboard_local files=17 root_nodes=340 defs=11 formats=2 submitted=0
+  clipboard_exact=68 partial=53
+  test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 431 filtered out; finished in 1.17s
+
+  有可用输入的根图各取一个输入最多的节点，核对来源、槽位、输出反向引用与目标。
+  另用全选测试覆盖 17 份工作流。两份旧图原有的输出索引错误未写回或自动修复。
+  Windows 系统剪贴板以及硬件按键没有参与自动化回放。
+
+原生窗口回放
+  cargo run --release --locked --features metrics -- --clipboard-probe --hidden
+  通过和桌面相同的渲染与粘贴处理器回放 32 帧循环，包括仅复制预览节点、
+  保留上游、同帧松开修饰键、撤销和重做。每轮回到初始文档时核对完整内容。
+  clipboard_hidden=true
+  clipboard_cycles=609 nodes=5 definitions=1 points=6 undo=match redo=match
+  probe: 19497 frames in 12.00s size=2160x1350 fps=1624.7 p50_ms=0.32 p95_ms=2.42 p99_ms=3.34
+  samples=19497 peak_local_bytes=0 peak_nonlocal_bytes=0
+  只统计本机前端进程采样值，排除桌面合成器及推理后端。
+
+原生光栅与计量校准
+  设置 BETTER_CUI_WORKFLOW_TRACE 为工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  full_frames=504 groups=112 group_frames=784 rgba=match
+  tour files=17 graphs=28
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 423 filtered out; finished in 33.93s
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离回归
+  设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录，BETTER_CUI_SHOT_DETECT=1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -MMAudio -Impact -VideoSR -PaintBrowser
+  clipboard_connected files=16 inputs=71 formats=2 submitted=0
+  test result: ok. 444 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 130.99s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  完整编译 12/17，17 份用户工作流 SHA-256 集合一致。未运行 tiny_live_inference_roundtrip。
+  普通发行版 SHA-256 3e4eb6ec1e196eb01443d76e473af60a8972d40243241e1fd33548ad7faac42d
+  清理前后渐变示例离线截图 SHA-256 6ed67f07b13d3b8a04877f47ff552240105a32ded06bff714402ff5a036930d8

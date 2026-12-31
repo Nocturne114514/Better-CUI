@@ -1,0 +1,55 @@
+子图多行控件与具名字段重排    Windows x64    2026-12-30
+普通发行版 SHA-256   5C6C794E36140351D679E47ED50C0FD341D94ED479C091171A42F2B3AC93B5EF
+docs/boundary-fields.png   2EB6663084CAC5824CCD2D5DFCAB795ECE68E36985C36B905ACF1C7465307F43
+
+复核命令
+  .\target\release\Better-CUI.exe examples/boundary-fields.json --render target/verify-boundary-fields.png
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\serve-compat.ps1 -ShotDetect
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 394 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 95.36s
+  本轮未执行独立的 tiny_live_inference_roundtrip。
+  test app::boundary_tests::boundary_alias_and_historical_order ... ok
+  test app::boundary_tests::boundary_execution_and_edit ... boundary_execution width=448 height=256 text=match
+  test app::boundary_tests::boundary_order_moves_and_unpack ... ok
+  test app::boundary_tests::boundary_sort_local ... boundary_local instances=3 fields=33 reordered=30 unpacked=3 submitted=0
+  test app::tests::boundary_inline_with_preview ... ok
+  .\target\test-venv\Scripts\python.exe -s -X utf8 scripts/compat/compare.py --edits
+  boundary-fields nodes=5 source=match browser_resaved=match
+  boundary-compressed nodes=5 source=match browser_resaved=match
+  合成示例的宽度、文字和高度三个控件分别有不同的值，具名副本按字母排序。
+  原版在隔离浏览器内加载和重开，Rust 比较原文件及原版重存文件的完整执行图。
+  测试同时验证两种端口布局的文本编辑、撤销、预览位置、移动、删除与展开。
+
+本机工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  api_exportable=13/17 drafts=1
+  port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+  subgraph_audit instances=11 expanded=11 repacked=11
+  test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=157 connected=8 paste_and_undo=394
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  只读加载原文件，17 份源文件 SHA-256 集合不变。只在内存中排序多参数实例、压缩未连线端口、比较边界和展开结果。
+  本轮未将真实工作流送至后端，没有验证缺失插件的运行结果。
+
+渲染与显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 16.67s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --hidden --scene 6 root --inspect 267
+  workflow=6 scope=root nodes=27 links=19 groups=1
+  tour_inspector=true
+  tour_hidden=true minimap=true
+  probe: 2997 frames in 7.00s size=2160x1350 fps=428.1 p50_ms=2.10 p95_ms=3.64 p99_ms=4.75
+  samples=2997 peak_local_bytes=0 peak_nonlocal_bytes=0
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --hidden --scene 8 root --inspect 112
+  workflow=8 scope=root nodes=5 links=3 groups=3
+  tour_inspector=true
+  tour_hidden=true minimap=true
+  probe: 2026 frames in 7.01s size=2160x1350 fps=289.2 p50_ms=3.04 p95_ms=5.10 p99_ms=8.69
+  samples=2026 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  序号依赖当前目录的排序，其他目录需按本机工作流调整。DXGI 仅测前端进程，
+  未计入桌面合成器、后端和模型。采样不能排除两次读数之间的瞬时分配。
+  清理 release 编译缓存后重新启动。发行版和重新渲染的 PNG 哈希均与清理前相同。

@@ -1,0 +1,103 @@
+2026-12-30 Windows x64 / CPU renderer / ComfyUI v0.45.0 frontend 1.58.5
+Original vs recursive JSON sort of /object_info, no changes to array order.
+Example gradient, node 1. Wrong parameters never submitted.
+Prior release SHA256 BE74B3F7CFF625E912B7949A3E45119754C0C15610F29F1EB18380C2E7386002
+Prior release, live order    width=768 height=512 batch_size=1 color=1645127
+Prior release, sorted order  width=1645127 height=1 batch_size=768 color=512
+Sorted order before fix, PNG SHA256 DF6962BC3CE880736ECFAFF001B012BE6B33C93356D72ABC7817DD6B5EDAE543
+Corrected live and sorted, metrics and ordinary release, PNG SHA256 2DD6E783607F7C9BCAD6F798670FD762B4E27DBE096BBE1685EF2D197ABCD6C1
+Both match the original live-order image. Rechecked export with both builds.
+
+cargo test --locked --release --features metrics -- input_order snapshot_server_roundtrip --include-ignored --nocapture --test-threads=1
+test app::catalog_tests::order::input_order_canvas_pointer_and_undo ... ok
+test app::catalog_tests::order::input_order_force_input_and_dynamic_branches ... ok
+test app::catalog_tests::order::input_order_missing_injected_and_duplicate_fields ... ok
+test app::catalog_tests::order::input_order_nested_saved_ports ... ok
+test app::catalog_tests::order::input_order_real_catalog ... input_order types=1176 reordered=794 files=17 scopes=28 nodes=495 params_match=13 compiled=12 submitted=0
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 1.25s
+
+Metrics build SHA256 AC6AA737A8AFA3203FEA90D5D23252D48BA854A1785788AF0973E346111130DC
+scripts/compat/input_order.py --exe <metrics> --workflows <local>
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+Only synthetic examples in Edge. Local workflows were rendered offline.
+params_match compares complete API nodes before filename and dynamic prompt expansion.
+No local workflow submitted. No missing plugin registered by this change.
+
+Diagnostics concurrent with cargo build, VRAM readings only.
+--catalog <sorted> examples/gradient.json --api-preview --probe --hidden
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3071250 total_rows=3071250
+probe: 2275 frames in 12.00s size=2160x1350 fps=189.6 p50_ms=4.41 p95_ms=9.73 p99_ms=14.54
+samples=2275 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--catalog <sorted> <local audio workflow> --check-branches --probe --hidden
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1364850 total_rows=1364850
+probe: 1011 frames in 12.05s size=2160x1350 fps=83.9 p50_ms=6.28 p95_ms=36.97 p99_ms=48.42
+samples=1011 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--catalog <sorted> <local TextGenerate workflow> --api-preview --probe --hidden
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1464750 total_rows=1464750
+probe: 1085 frames in 12.03s size=2160x1350 fps=90.2 p50_ms=5.98 p95_ms=33.32 p99_ms=44.83
+samples=1085 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Same commands after cargo and browser tests exited, same order
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3071250 total_rows=3071250
+probe: 2275 frames in 12.00s size=2160x1350 fps=189.6 p50_ms=3.85 p95_ms=11.31 p99_ms=15.76
+samples=2275 peak_local_bytes=0 peak_nonlocal_bytes=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1853550 total_rows=1853550
+probe: 1373 frames in 12.00s size=2160x1350 fps=114.4 p50_ms=6.21 p95_ms=19.77 p99_ms=29.75
+samples=1373 peak_local_bytes=0 peak_nonlocal_bytes=0
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=2438100 total_rows=2438100
+probe: 1806 frames in 12.01s size=2160x1350 fps=150.4 p50_ms=6.03 p95_ms=10.24 p99_ms=13.97
+samples=1806 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Combined DXGI samples=9825, frontend process only.
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+test result: ok. 564 passed; 0 failed; 80 ignored; 0 measured; 0 filtered out; finished in 88.24s
+
+Ordinary release SHA256 C55AC97E1EFC28FE1C17C44E7D303DA62DB30C0AB2867F33C6DB0A404D3D1045
+scripts/compat/input_order.py
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+Input hashes matched before and after offline audit.

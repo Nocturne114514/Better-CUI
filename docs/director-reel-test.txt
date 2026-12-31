@@ -1,0 +1,52 @@
+H3 源视频裁剪和 CPU 播放    Windows x64    2026-12-30
+普通发行版 SHA-256   B1A82128387A3A50710C12611B9DA6ED3B08DE2B3D0D5E842999B53CDAC0C504
+docs/director-reel.png   DEDCAF6B6EE00ECA7A228AD8D13BCC8E550845C416DF1FFBD826F7FAAC5228D8
+
+运行方式
+  .\target\release\Better-CUI.exe examples/director-reel.json --director --preview examples/timing.mp4
+  示例仅用于本地预览和编辑，视频来自仓库内合成测试片。未运行 MiniMax H3 权重。
+
+常规与隔离测试
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 379 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 81.05s
+  本轮未执行独立的 tiny_live_inference_roundtrip。
+  test app::tests::director_reel_pointer_seek_trim_and_undo ... ok
+  鼠标依次操作下一帧、设入点、保留选区、释放预览和应用。再次裁剪后为 11 帧，
+  第一个源帧编号 3（从 0 起算），第二段从逻辑帧 4 开始。撤销后整份工作流相等。
+
+实际工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  choice_local graphs=28 available=261 edited_undone=179 missing=81 guarded=1 linked_widgets_excluded=112 submitted=0
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  未向任何后端提交实际工作流。17 个原文件 SHA-256 集合保持不变。
+
+导演台与原版浏览器
+  .\scripts\director.ps1
+  test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 1.16s
+  test app::tests::director_reel_pointer_seek_trim_and_undo ... ok
+  test director::reel::tests::director_reel_cuts_and_vfr ... director_reel vfr=12/12 logical=12 source=21 fps=8.43 segments=5,7
+  test director::reel::tests::director_reel_sparse_and_invalid ... ok
+  test director::reel::tests::director_reel_upload_and_fetch ... director_reel_upload bytes=match frames=21
+  director-reel nodes=3 source=match browser_resaved=match
+  director_reel flush logical=12 source=21 frame_map=match added_empty_frames=2 other_fields=match
+  仅对隔离服务上传合成测试片，回读后逐字节比较，没有向模型提交执行请求。
+  保留区间 [2,20)，再删除逻辑区间 [5,11)，得到源帧 2..6 和 13..19，均从 0 计数。
+  按源帧号除以 8.43 定位，以 PTS 推算解码序号，与画面中的五位格子编码逐个比较。
+  原版 graphToPrompt、Rust 编译及浏览器重存后编译的执行图相等。
+  原版 flushTimelineSync 在两处 videoClips[0] 写回空 frames 数组，其他字段相等。
+
+渲染和显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 360 filtered out; finished in 14.45s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/director-reel.json --director --preview examples/timing.mp4 --probe --hidden
+  director_reel frames=118 loops=8 gap_seeks=8 logical_frames=12
+  retained=95449 partial=93 rows_drawn=252822 total_rows=129150450
+  probe: 95667 frames in 12.00s size=2160x1350 fps=7972.1 p50_ms=0.11 p95_ms=0.18 p99_ms=0.38
+  samples=95667 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  前端播放隐藏窗口采用进程内解码，静音。UI 的重绘与显存采样次数不同于视频画面数。
+  DXGI 只测本次前端进程，未包含桌面合成器、后端和模型，不能排除两次采样间的瞬时分配。
+  清理 release 编译缓存后再次启动。发行版和重新渲染的 PNG 哈希均与清理前相同。

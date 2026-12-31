@@ -1,0 +1,87 @@
+WebM 与 MKV 恢复工作流
+Windows x64，ComfyUI 0.45.0，前端包 1.58.5，Edge 无头对照。
+构建和复核命令见 embedded.md。正式版 SHA-256 0e3bae96235c52c21f1ab0079b22761c8cdd90976f0bcb2ca78fb4a2f5f89a0e
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo build --release --locked
+
+常规测试使用 release、metrics、单线程及 18189 隔离服务。此后增补的只读本地测试单列。
+test result: ok. 460 passed; 0 failed; 65 ignored; 0 measured; 0 filtered out; finished in 43.98s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 524 filtered out; finished in 0.25s
+
+本地工作流与控件专项，含与常规回归重叠的内存容器测试，不能直接加总。
+17 份真实工作流在内存中序列化后嵌入 WebM 全局标签，逐字段比较并进行 CPU 绘制。
+本地样本不是历史视频，也不经过 FFmpeg。所有原件的 SHA-256 保持不变。
+test app::original_tests::embedded_ebml_drag_play_and_restore ... embedded_video type=webm drag=match duplicate=focus viewer=match source=unchanged invalid=unchanged disconnected=unchanged plain=preview submitted=0
+embedded_video type=mkv drag=match duplicate=focus viewer=match source=unchanged invalid=unchanged disconnected=unchanged plain=preview submitted=0
+test graph::ebml::tests::embedded_ebml_local_corpus ... embedded_ebml_local files=17 rendered=17 over_16k=15 fields=match writes=0 submitted=0
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 521 filtered out; finished in 0.67s
+
+正式版与原版浏览器对照。WebM 通过原版 handleFile 读取，MKV 使用同一份 API JSON
+作为原版参照，核对省略可选控件后原版补出的默认值，不表示浏览器直接接受 MKV。
+embedded_browser type=png mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=png mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webp mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webp mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mp4 mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=mp4 mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=webm mode=prompt nodes=6 execution=match source=unchanged
+embedded_browser type=webm mode=both nodes=4 execution=match source=unchanged
+embedded_browser type=mkv original_input=api_json optional_defaults=match source=unchanged
+embedded_browser type=mp4 legacy_upload=canvas_only inputs=match
+embedded_examples rgb_pixels=393216 canvas=byte_identical field_types=match source=unchanged
+
+临时 CPU 服务 18193，核心节点生成 4 份 128 × 96 的合成四帧短片。
+WebM 用 SaveWEBM，MKV 用 CreateVideo 和 SaveVideo，显式传入可选默认值。
+FFprobe 校验标签，正式版直接从输出视频恢复执行图并检查输入与连线。
+完整画布写入自定义中文标题和位置。比较渲染图时用相同的显示文件名，
+视频副本仍为原容器字节，两张图的 PNG 文件完全一致。不同原文件名的首次对照中，
+除标题栏差异外，WebM 节点标题有 8 个像素的蓝色分量相差 1 级。
+embedded_output type=webm codec=vp9 frames=4 layout=False render=reconstructed inputs=match source=unchanged
+embedded_output type=webm codec=vp9 frames=4 layout=True render=match inputs=match source=unchanged
+embedded_output type=mkv codec=h264 frames=4 layout=False render=reconstructed inputs=match source=unchanged
+embedded_output type=mkv codec=h264 frames=4 layout=True render=match inputs=match source=unchanged
+
+用内置计时样例验证离线恢复。BETTER_CUI_INTERNAL_ONLY=1，FFmpeg 目录指向不存在的位置。
+两种格式的完整画布渲染和执行图导出与常规模式逐字节相同。诊断回放拒绝覆盖进程内限制。
+Error: 仅 WebM 或 MKV 支持此回放模式，请先取消 BETTER_CUI_INTERNAL_ONLY=1
+
+隐藏窗口诊断版，先打开视频，播放后点击打开工作流并平移缩放。前端和播放解码进程分列。
+每个回放都要求前端和解码进程至少一次有效采样，未出现缺失读数。启动期尚未登记和
+结束期已退出单列，不按零值填补。首帧预读、FFprobe、桌面合成和采样间瞬态不在结论内。
+WebM 同时有完整画布和执行图
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_and_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=5032 canvas_frames=2689 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=10424700 total_rows=10424700
+window_max_ms=19.39 over_16_67_ms=3 raster_max_ms=11.97 acquire_max_ms=0.22 submit_max_ms=1.94
+slowest_1pct_mean_ms n=78 gap=6.907 ui=2.665 multiline=0.000 tessellate=0.245 raster=3.856 acquire=0.000 present=0.118 submit=0.078 query=0.037 outside=0.024
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.09/0.80 tessellate=0.03/0.23 raster=0.67/2.30 composite=0.00/0.00 present=0.03/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.05 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 7722 frames in 12.00s size=2160x1350 fps=643.4 p50_ms=0.84 p95_ms=3.40 p99_ms=4.30
+samples=7722 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=15
+decoder_samples=4974 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+
+MKV 只有执行图
+poster_decoder=ffmpeg_cpu gpu_scope=frontend_and_playback_separate
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+embedded_hidden=true image_frames=5962 canvas_frames=3107 nodes=6 links=5 tabs=2 export=match submitted=0
+retained=0 partial=0 rows_drawn=12244500 total_rows=12244500
+window_max_ms=19.06 over_16_67_ms=4 raster_max_ms=10.00 acquire_max_ms=0.07 submit_max_ms=3.50
+slowest_1pct_mean_ms n=91 gap=6.582 ui=2.097 multiline=0.000 tessellate=0.277 raster=4.095 acquire=0.000 present=0.093 submit=0.073 query=0.017 outside=0.019
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.07/0.77 tessellate=0.02/0.22 raster=0.58/1.88 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.01/0.05 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 9070 frames in 12.00s size=2160x1350 fps=755.7 p50_ms=0.71 p95_ms=2.93 p99_ms=3.81
+samples=9070 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=2 terminating_skipped=1 starting_unavailable=20
+decoder_samples=5264 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)

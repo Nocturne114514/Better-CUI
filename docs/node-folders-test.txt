@@ -1,0 +1,47 @@
+Better-CUI 文件夹外观和管理  Windows x64  2026-12-31
+scripts/compat/node_stars.py
+临时多用户服务 127.0.0.1:18199，ComfyUI v0.45.0，前端 1.58.5。Edge 无头，禁用 GPU、外站和提交。
+原版 store 和 Rust 侧栏分别用两个临时账号操作相同路径和样式。另一个账号作为隔离对照。
+原版将删除的属性置为 undefined。对照 JSON 序列化结果、两个账号落盘的路径列表和样式对象，
+以及重新打开原版后读到的值。改名只移动被改名目录的样式键，子目录样式仍在旧路径。
+original_folder rename=ok delete=ok style=ok child_style_keys= ['分镜/补光/', '镜头/']
+original_bookmarks folder=ok nested=ok root=ok
+folder_ui style=match rename=match cancel=ok delete=match
+shelf_server_stars add=ok remove=ok refresh=ok conflict=protected profiles=isolated nested_menu=ok submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 780 filtered out; finished in 0.25s
+folder_disk order=exact styles=exact deleted_style=absent other_settings=kept
+original_reopen exact=true unknown_and_duplicate=kept customization=kept other_user=unchanged submitted=0
+
+cargo fmt --all -- --check PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings PASS
+cargo test --offline --release --locked --features metrics shelf_ -- --nocapture --test-threads=1
+test app::picker::shelf::folders::tests::shelf_folder_preserve_and_validate ... ok
+test app::picker::shelf::tests::shelf_folder_button_and_cancel ... ok
+test app::picker::shelf::tests::shelf_local_documents ... shelf_local files=17 graphs=28 links=541 undo=match redo=match submitted=0
+test app::picker::shelf::tests::shelf_original_positions ... shelf_reference cases=7 type=match position=match selected=match undo=match redo=match submitted=0
+folders_exact=68 partial=67
+shelf_exact=68 partial=48
+test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 771 filtered out; finished in 0.85s
+同一 release + metrics 测试程序 --test-threads=1
+test result: ok. 678 passed; 0 failed; 103 ignored; 0 measured; 0 filtered out; finished in 41.15s
+17 份本机工作流只做内存编辑和审计。新旧离线审计输出逐字节一致，未提交执行。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+examples PASS files=79 graphs=90 nodes=465 links=412
+release_sha256=DEC969E03611FABF2FACA8BE5B93B46A29A5465B9E1627F010C408E885226871
+metrics_sha256=B3D498B4AD8CBCD6001FBE484D1E6C7F6CBEF7B8A9BE15706D15CE98F6006CCC
+offline_panel_release_metrics=match sha256=89F77C156B71BA8D488366D8D0F8AB2B914A4D19645E6FC615F26C854C6AEC4E
+
+诊断版 --node-library-probe target/filmqa-info.json --folders，1,176 类离线目录。
+隐藏窗口反复选择 8 个图标、6 种颜色、保存并重开面板。只测前端进程，未计桌面合成器、浏览器、后端和模型。
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+folder_cycles=487 icons=8 colors=6 save=match submitted=0
+retained=6340 partial=9267 rows_drawn=1710808 total_rows=21072150
+window_max_ms=4.36 over_16_67_ms=0 raster_max_ms=2.08 acquire_max_ms=0.09 submit_max_ms=1.46
+probe: 15609 frames in 12.00s size=2160x1350 fps=1300.7 p50_ms=0.72 p95_ms=1.32 p99_ms=1.55
+samples=15609 peak_local_bytes=0 peak_nonlocal_bytes=0

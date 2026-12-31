@@ -1,0 +1,55 @@
+H3 源视频工作区     Windows x64     2026-12-30
+普通发行版 SHA-256   4F38FFBF6DF4BA4EB47369E5DD4EA66271EEDE2BBF1AF069D88F80736EB53829
+docs/director-video.png   5A7CC7741A6309DCC623675E08E13BDC27DA68C0FC3A8A9D111675549A0B0A3F
+
+常规检查
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 371 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 80.90s
+  单独的 tiny_live_inference_roundtrip 未在本轮执行。
+  上述完整回归在增加 --director --probe --hidden 入口前执行。增加后另跑静态检查、离线测试和窗口采样。
+  cargo test --release --locked   331 passed   0 failed   41 ignored
+
+真实文件只读，未提交或保存
+  PASS files=17 graphs=28 nodes=495 links=541
+  本地编译通过 12/17。17 份 JSON 的 SHA-256 集合与操作前一致。
+  choice_local graphs=28 available=261 edited_undone=179 missing=81 guarded=1 linked_widgets_excluded=112 submitted=0
+  1 个可识别的导演台实例在内存中依次切到 v2v、rv2v、v2v、r2v、i2v、mixed、t2v、r2v。
+  回到原始模式后执行分段一致。画布下拉可调整和撤销的数量从 178 增到 179。
+  81 个当前选项缺失，另有 1 个切换会移除已连接的动态输入，保持原值。
+
+隔离前端原版回放
+  .\scripts\director.ps1
+  director_frames cases=2700 fps=6 upstream=match
+  director-initial nodes=3 source=match browser_resaved=match
+  director_ranges ends=[124, 214, 389] selection=[]
+  director-edited nodes=3 source=match browser_resaved=match
+  director_remount focus=2->0 restored=2 run_selection=unchanged
+  director_ranges ends=[90, 265, 508] selection=[1, 2]
+  director_video transitions=3 widgets=match timelines=match
+  director-video-0 nodes=3 source=match browser_resaved=match
+  director-video-1 nodes=3 source=match browser_resaved=match
+  director-video-2 nodes=3 source=match browser_resaved=match
+  director-video-3 nodes=3 source=match browser_resaved=match
+  director_video flush 3 segments=3 ends=123,245,389 selection=0,2 full_timeline=match
+  director-video-4 nodes=3 source=match browser_resaved=match
+  director_video flush 4 segments=3 ends=123,245,389 selection=0,2 full_timeline=match
+  仅使用本仓库内置图。原版与 Rust 分别从 t2v 切换到 v2v、rv2v 再返回 t2v。
+  逐个比较全部控件，timeline_data 解码后比较完整 JSON。
+  五个视频相关样例还分别比较原始执行图和浏览器保存后重新编译的执行图。
+  两个含切分的例子通过原版强制刷新后全时间线对照。没有上传素材或运行模型。
+  Rust 测试另用合成视频元数据核对尺寸与帧映射，指针回放验证切分、应用和撤销。
+
+软件渲染和显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 352 filtered out; finished in 14.03s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/director-video.json --director --probe --hidden
+  probe: 112107 frames in 12.00s size=2160x1350 fps=9342.2 p50_ms=0.09 p95_ms=0.17 p99_ms=0.44
+  samples=112107 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照   positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  112107 次采样中有 112106 次复用画面，计数不能解释为交互或播放帧率。
+  采样仅覆盖隐藏的静态导演台窗口运行期间的 Rust 前端进程，不包括模型、浏览器和系统合成。
+  未在此测量中播放视频或执行模型，不能排除采样之间出现的瞬时显存分配。
+  清理构建缓存后，发行版和示例重绘 PNG 的 SHA-256 均相同。

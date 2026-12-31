@@ -1,0 +1,43 @@
+Windows x64 · ComfyUI 0.45.0 隔离 CPU 服务 · Rust release / metrics
+1. 浏览器原版客户端用本地拦截记录请求，未向服务器提交生成或取消。
+2. 回环 HTTP 测试核对单次 POST 的路径和 job_ids。分别验证 true、false、缺字段、404。
+3. 双窗口用同一隔离后端真实排队，模拟点击只选等待、返回、全选本页、确认取消。
+4. 运行项进入错误终态，两个等待项未启动，其他客户端按原 ID 完成并交付预览。
+5. 仅对测试进程离屏绘制确认页后做 8 次显存查询，未测窗口提交、驱动采样间隙和后端。
+6. 优先批次测试独立执行，确认没有误中断其他任务。
+
+
+browser_default=tail browser_front_batch=2 browser_ctrl_shift_enter=front posted_to_backend=0
+browser_cancel_batch=2 requests=1 empty_selection=ignored posted_to_backend=0
+
+test jobs::cancellation::tests::batch_cancel_forgets_unconfirmed_entries_but_keeps_receipt ... ok
+test jobs::cancellation::tests::batch_cancel_posts_one_request_and_never_falls_back ... ok
+test jobs::cancellation::tests::batch_cancel_tracks_ids_and_requires_new_confirmation_on_start ... ok
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 539 filtered out; finished in 0.01s
+
+running 1 test
+test app::tests::batch_cancel_two_windows ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+samples=8 peak_local_bytes=0 peak_nonlocal_bytes=0
+batch_cancel windows=2 submitted=4 selected=3 interrupted=1 dequeued=2 other_output=match repeated=no_op
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 5.24s
+
+running 1 test
+test app::tests::priority_upstream_batch_interrupt_and_preview ... queue_order=1,4,3,2 interrupted=1 priority_batch=2 last_preview=2 foreign_cancel=refused
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 2.64s
+
+test jobs::cancellation::tests::batch_cancel_forgets_unconfirmed_entries_but_keeps_receipt ... ok
+test jobs::cancellation::tests::batch_cancel_posts_one_request_and_never_falls_back ... ok
+test jobs::cancellation::tests::batch_cancel_tracks_ids_and_requires_new_confirmation_on_start ... ok
+test result: ok. 473 passed; 0 failed; 70 ignored; 0 measured; 0 filtered out; finished in 47.47s
+
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.26s
+cargo fmt --check 和全特性全目标 Clippy 通过。清理前后渐变画布截图相同。
+普通发行版 SHA-256 0759BE59A8C3AED79278D019D54393B48112B162DE7E9A2F2A7CE930290E40BA

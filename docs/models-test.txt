@@ -1,0 +1,36 @@
+test app::tests::compat_upstream_fixture_model_library ... native_model_output=3.0000
+instance_model_output=2.0000
+library_entries=8 previews=7 strength_output=3.7500 trigger=(calibration:1.25), blue, mist
+test app::tests::model_library_trigger_chip_pointer ... ok
+test models::library::tests::model_library_dual_clip_and_gguf_select_exact_field ... ok
+test models::library::tests::model_library_paths_and_duplicate_titles ... ok
+test models::library::tests::model_library_search_and_cache_bound ... ok
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.97s
+model_audit files=12 bindings=90 changed=67 unavailable=23 rejected=0 via_parent=6
+output_index_audit repaired_copies=2 ports=4
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=1/17 missing=64
+
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+promoted nodes=6 source=match browser_resaved=match
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+model_entries=8 previews=7
+probe: 636 frames in 12.01s size=2160x1350 fps=53.0 p50_ms=18.39 p95_ms=23.12 p99_ms=26.07
+samples=636 peak_local_bytes=0 peak_nonlocal_bytes=0

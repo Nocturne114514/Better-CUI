@@ -1,0 +1,82 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=04f68dcd6fd73b757e5cf4bc48933728cdb8542210f5c943e9ec7368b71f8936
+metrics sha256=737bb4ff37e71437412a6ef17e4043aec9f8e501a6d9e05e270a672d1eae76cf
+reference sha256=b20d0b8c22140d04f274a3f4d14e58b6936ba99f5a427d10c58ec76a0151c8a0
+advances sha256=95addd44de5a74f1d2117191bf584584df01e097765effcf398706ec63e04e92
+states preview PNG, release and metrics sha256=c13ea3a0ea12d81d8c930fb5357b930854f0a66c2bb5c4ddd9c6548a6bc0cf9a
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 634 passed; 0 failed; 98 ignored; 0 measured; 0 filtered out; finished in 28.56s
+PASS files=77 graphs=88 nodes=456 links=406
+
+fold_layout_mouse move=5 pan=3 wire=1 submitted=0
+fold_layout_original nodes=15 glyphs=224 pairs=4837 submitted=0
+running 5 tests
+test app::tests::fold_layout_mouse_and_history ... ok
+test app::tests::state_controls_local_graphs ... state_controls graphs=28 nodes=495 pinned=24 bypass=138 collapsed=32
+ok
+test canvas::fold::tests::fold_layout_local ... fold_layout_local nodes=32 max_delta=0
+ok
+test canvas::fold::tests::fold_layout_original ... ok
+test canvas::fold::tests::fold_layout_sources ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 727 filtered out; finished in 2.66s
+running 1 test
+test app::tests::state_controls_pixels ... state_controls pixels=393216 invert_max_delta=1 horizontal_flip=match
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 731 filtered out; finished in 1.46s
+keyboard commands=6 pinned_collapse=ignored state=match
+gradient commands=8 nodes=6 state=match reopened=match
+subgraph commands=4 nodes=6 state=match reopened=match
+shared instances=2 internal_toggles=2 state=match reopened=match
+states nodes=7 source=match browser_resaved=match
+enabled nodes=9 source=match browser_resaved=match
+
+local input content hashes unchanged, catalog audit unchanged, user submissions=0
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+workflow=3 scope=root nodes=22 links=26 groups=7 collapsed=1
+window_max_ms=6.91 over_16_67_ms=0 raster_max_ms=4.33 acquire_max_ms=0.09 submit_max_ms=0.57
+probe: 2328 frames in 7.00s size=2160x1350 fps=332.5 p50_ms=2.76 p95_ms=4.22 p99_ms=5.04
+samples=2328 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=4 scope=root nodes=15 links=11 groups=1 collapsed=2
+window_max_ms=11.80 over_16_67_ms=0 raster_max_ms=3.86 acquire_max_ms=0.11 submit_max_ms=3.49
+probe: 2289 frames in 7.00s size=2160x1350 fps=327.0 p50_ms=2.92 p95_ms=4.18 p99_ms=4.86
+samples=2289 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=6 scope=root nodes=27 links=19 groups=1 collapsed=10
+window_max_ms=9.75 over_16_67_ms=0 raster_max_ms=6.93 acquire_max_ms=0.20 submit_max_ms=1.37
+probe: 2097 frames in 7.00s size=2160x1350 fps=299.5 p50_ms=2.72 p95_ms=6.08 p99_ms=6.62
+samples=2097 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=10 scope=root nodes=24 links=32 groups=3 collapsed=3
+window_max_ms=9.34 over_16_67_ms=0 raster_max_ms=4.82 acquire_max_ms=0.15 submit_max_ms=0.94
+probe: 1961 frames in 7.00s size=2160x1350 fps=280.0 p50_ms=3.14 p95_ms=6.02 p99_ms=6.72
+samples=1961 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=11 scope=root nodes=19 links=23 groups=3 collapsed=2
+window_max_ms=9.47 over_16_67_ms=0 raster_max_ms=4.37 acquire_max_ms=0.09 submit_max_ms=1.00
+probe: 1970 frames in 7.00s size=2160x1350 fps=281.4 p50_ms=3.48 p95_ms=4.52 p99_ms=5.72
+samples=1970 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=12 scope=root nodes=59 links=58 groups=8 collapsed=8
+window_max_ms=3.94 over_16_67_ms=0 raster_max_ms=2.08 acquire_max_ms=0.20 submit_max_ms=1.13
+probe: 4646 frames in 7.00s size=2160x1350 fps=663.7 p50_ms=1.47 p95_ms=1.87 p99_ms=2.14
+samples=4646 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=13 scope=root nodes=27 links=38 groups=3 collapsed=2
+window_max_ms=4.70 over_16_67_ms=0 raster_max_ms=3.35 acquire_max_ms=0.07 submit_max_ms=1.19
+probe: 5077 frames in 7.00s size=2160x1350 fps=725.2 p50_ms=1.17 p95_ms=2.57 p99_ms=3.04
+samples=5077 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+workflow=17 scope=root nodes=18 links=20 groups=4 collapsed=4
+window_max_ms=10.27 over_16_67_ms=0 raster_max_ms=4.24 acquire_max_ms=0.09 submit_max_ms=0.58
+probe: 2175 frames in 7.00s size=2160x1350 fps=310.6 p50_ms=3.00 p95_ms=4.73 p99_ms=5.86
+samples=2175 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+hidden_scenes=8 collapsed=32 samples=22543 peak_local_bytes=0 peak_nonlocal_bytes=0 p95_range_ms=1.87-6.08

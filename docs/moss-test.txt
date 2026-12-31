@@ -1,0 +1,70 @@
+--- 旧程序，同一个隔离目录 ---
+catalog_audit blocked=14 no_output=1 other_errors=1 required_types=43 inactive_only_types=11
+compiled=1/17 missing=54
+PASS files=17 graphs=28 nodes=495 links=541
+--- 新程序，常规回归和只读检查 ---
+test app::moss_tests::moss_autogrow_migrates_following_wires ... ok
+test app::moss_tests::moss_autogrow_slots_and_required_inputs ... ok
+test app::moss_tests::moss_custom_weights_history ... ok
+test app::moss_tests::moss_named_template_and_limit ... ok
+test app::moss_tests::moss_upstream_merge_and_compare ... moss_preset=Base-preserve weights=51 matched
+moss_preset=Balanced weights=51 matched
+moss_preset=SFT-detail weights=51 matched
+moss_preset=Custom weights=51 matched
+compare_batches=1+2,0+2,1+0 matched
+moss_local compiled=19 summary=match submitted=0
+test app::tests::compare_canvas_split_and_batches ... ok
+test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 46.45s
+catalog_audit blocked=14 no_output=1 other_errors=0 required_types=43 inactive_only_types=11
+compiled=2/17 missing=54
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版重存对照 ---
+moss-0 nodes=4 source=match browser_resaved=match
+moss=0 visible=3 info=match stale_refresh=match
+moss-1 nodes=4 source=match browser_resaved=match
+moss=1 visible=3 info=match stale_refresh=match
+moss-2 nodes=4 source=match browser_resaved=match
+moss=2 visible=3 info=match stale_refresh=match
+moss-3 nodes=4 source=match browser_resaved=match
+moss=3 visible=54 info=match stale_refresh=match
+moss-4 nodes=4 source=match browser_resaved=match
+moss=4 visible=3 info=match stale_refresh=match
+compare-images nodes=7 source=match browser_resaved=match
+compare-compacted nodes=7 source=match browser_resaved=match
+compare_view=match autogrow=3,2,3 order=match
+--- 图像对比 ---
+compare_images=3 size=768x512 batches=2
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=2793150 total_rows=2793150
+ui=0.37/0.45 tessellate=0.16/0.20 raster=4.00/5.20 composite=0.00/0.00 present=0.90/1.72 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.89/1.71 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 2069 frames in 12.00s size=2160x1350 fps=172.4 p50_ms=5.82 p95_ms=7.07 p99_ms=7.88
+samples=2069 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- MOSS 图表 ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=8052750 total_rows=8052750
+ui=0.15/0.23 tessellate=0.06/0.14 raster=0.71/1.04 composite=0.00/0.00 present=0.78/1.45 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.77/1.44 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 5965 frames in 12.00s size=2160x1350 fps=497.1 p50_ms=1.89 p95_ms=2.87 p99_ms=3.71
+samples=5965 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成权重推理 ---
+sampling_frames=570 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2724 frames in 12.00s size=2160x1350 fps=227.0 p50_ms=4.46 p95_ms=6.00 p99_ms=7.32
+samples=2724 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 186 filtered out; finished in 0.76s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理 3484 个构建文件，约 1.1 GiB，恢复并复核发行程序 ---
+exe_sha256=6205B67C6549475E67ECA2EAC87442FABDD8D4235DC6306F421849AA420A548E
+before_after_png=match sha256=F948E712C1B2489AF31157A644320F3C4A4BCA31920C1B2263C83F298B7FD98D

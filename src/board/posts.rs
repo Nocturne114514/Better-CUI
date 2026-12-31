@@ -1,0 +1,476 @@
+//! 仅调用用户选择的 ComfyUI 插件接口。工作流中的 URL 不进入查询，
+//! 缩略图只从同一后端的 image_proxy 读取。搜索词与结果不写入日志或缓存文件。
+use crate::{backend, graph::*};
+use anyhow::{Context, Result, ensure};
+use serde_json::{Value as V, json};
+use std::collections::HashSet;
+use ureq::Agent;
+use url::Url;
+
+pub const RATINGS: [&str; 4] = ["general", "sensitive", "questionable", "explicit"];
+pub const CATEGORIES: [&str; 5] = ["artist", "copyright", "character", "general", "meta"];
+pub const LIMIT: usize = 40;
+#[derive(Clone, PartialEq)]
+pub struct Query {
+    pub source: &'static str,
+    pub text: String,
+    pub ratings: [bool; 4],
+    pub filter: super::filter::Filter,
+}
+impl Default for Query {
+    fn default() -> Self {
+        Self {
+            source: "danbooru",
+            text: String::new(),
+            ratings: [true, false, false, false],
+            filter: Default::default(),
+        }
+    }
+}
+
+impl Query {
+    /// 上游把全选或空选都编码成空字符串；部分选择按复选框顺序发送。
+    fn rating(&self) -> String {
+        if !self.ratings.contains(&false) {
+            return String::new();
+        }
+        RATINGS
+            .into_iter()
+            .zip(self.ratings)
+            .filter_map(|(name, on)| on.then_some(name))
+            .collect::<Vec<_>>()
+            .join(",")
+    }
+
+    pub(super) fn params(&self, base: &str, page: u32, detail: Option<&str>) -> Result<Url> {
+        // 详情按唯一 ID 查询，不能再附加列表日期或起始页。
+        let mut url = Url::parse(&format!("{base}/danbooru_gallery/posts"))?;
+        let mut params = url.query_pairs_mut();
+        params
+            .append_pair("source", self.source)
+            .append_pair("gelbooru_display_all_site_content", "0")
+            .append_pair("search[rating]", &self.rating());
+        if let Some(id) = detail {
+            params
+                .append_pair("search[tags]", &format!("id:{id}"))
+                .append_pair("force_public_detail", "1")
+                .append_pair("limit", "1")
+                .append_pair("page", "1");
+        } else {
+            let mut tags = api_tags(&self.text);
+            if let Some(date) = self.filter.search()?.1 {
+                if !tags.is_empty() {
+                    tags.push(' ');
+                }
+                tags.push_str(&date);
+            }
+            params
+                .append_pair("search[tags]", &tags)
+                .append_pair("page", &page.to_string())
+                .append_pair("limit", &LIMIT.to_string());
+        }
+        drop(params);
+        Ok(url)
+    }
+}
+
+/// 搜索框按逗号划分标签。原版将标签内部的空白转成下划线，含冒号的搜索表达式除外。
+fn api_tags(text: &str) -> String {
+    text.split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|s| {
+            let tag = s.replace(r"\(", "(").replace(r"\)", ")");
+            if tag.contains(':') {
+                tag
+            } else {
+                tag.split_whitespace().collect::<Vec<_>>().join("_")
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+fn normalized(tag: &str) -> String {
+    tag.replace(r"\(", "(")
+        .replace(r"\)", ")")
+        .split(|c: char| c.is_whitespace() || c == ',')
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join("_")
+        .trim_matches('_')
+        .to_lowercase()
+}
+
+#[derive(Clone)]
+pub struct Post {
+    pub id: String,
+    pub preview: String,
+    pub(super) original: String,
+    tags: [Vec<String>; 5],
+}
+pub struct Format {
+    pub categories: [bool; 5],
+    pub spaces: bool,
+    pub escape: bool,
+}
+impl Default for Format {
+    fn default() -> Self {
+        Self {
+            categories: [false, true, true, true, false],
+            spaces: true,
+            escape: true,
+        }
+    }
+}
+
+impl Format {
+    /// 插件搜索补全和选图提示词使用同一套括号转义、下划线设置。
+    pub(super) fn tag(&self, tag: &str) -> String {
+        let mut out = if self.spaces {
+            tag.replace('_', " ")
+        } else {
+            tag.to_owned()
+        };
+        if self.escape {
+            out = out.replace('(', r"\(").replace(')', r"\)");
+        }
+        out
+    }
+}
+
+impl Post {
+    /// 去重发生在分类筛选之前，空分类集合与全选相同。只保存原图地址，
+    /// 不能让缩略图在真正推理时悄悄替代原图。
+    pub fn selection(&self, fmt: &Format) -> V {
+        let mut out = vec![];
+        for (i, group) in self.tags.iter().enumerate() {
+            if !fmt.categories[i] && fmt.categories.contains(&true) {
+                continue;
+            }
+            out.extend(group.iter().map(|tag| fmt.tag(tag)));
+        }
+        json!({"post_id":self.id,"prompt":out.join(", "),"image_url":self.original})
+    }
+}
+
+/// 允许这两个站点的媒体域及子域。外部 URL 只作为代理参数，不直接发给 HTTP 客户端。
+fn media(value: &V) -> Option<&str> {
+    let raw = value.as_str()?;
+    let url = Url::parse(raw).ok()?;
+    let host = url.domain()?;
+    (matches!(url.scheme(), "https" | "http")
+        && url.username().is_empty()
+        && url.password().is_none()
+        && ["donmai.us", "gelbooru.com"]
+            .iter()
+            .any(|d| host == *d || host.ends_with(&format!(".{d}"))))
+    .then_some(raw)
+}
+fn original(p: &V) -> Option<&str> {
+    ["file_url", "large_file_url"]
+        .into_iter()
+        .filter_map(|k| media(&p[k]))
+        .find(|&s| {
+            p["_gelbooru_preview_only"] != true
+                && !(p["source_site"] == "gelbooru" && p["preview_file_url"] == s)
+        })
+}
+fn categories(p: &V) -> [Vec<&str>; 5] {
+    let mut seen = HashSet::new();
+    let mut groups = CATEGORIES.map(|c| {
+        text(&p[format!("tag_string_{c}")])
+            .split_whitespace()
+            .filter(|&s| seen.insert(s))
+            .collect::<Vec<_>>()
+    });
+    if seen.is_empty() {
+        groups[3] = text(&p["tag_string"])
+            .split_whitespace()
+            .filter(|&s| seen.insert(s))
+            .collect();
+    }
+    groups
+}
+struct Rules {
+    blocked: HashSet<String>,
+    filtered: HashSet<String>,
+}
+impl Rules {
+    /// 黑名单匹配整条记录，提示词过滤只影响单个标签。任何一次读取失败均停止本页，
+    /// 避免用户已屏蔽的记录在后端故障期间被展示。
+    fn fetch(client: &Agent, base: &str) -> Result<Self> {
+        let b = get(client, &format!("{base}/danbooru_gallery/blacklist"))?;
+        let f = get(client, &format!("{base}/danbooru_gallery/filter_tags"))?;
+        let strings = |v: &V| -> Result<Vec<String>> {
+            v.as_array()
+                .context("插件未返回列表")?
+                .iter()
+                .map(|x| x.as_str().map(str::to_owned).context("无效图库规则"))
+                .collect()
+        };
+        Ok(Self {
+            blocked: strings(&b["blacklist"])?
+                .iter()
+                .map(|s| s.trim().to_lowercase())
+                .collect(),
+            filtered: if f["filter_enabled"] == false {
+                HashSet::new()
+            } else {
+                strings(&f["filter_tags"])?
+                    .iter()
+                    .map(|s| normalized(s))
+                    .collect()
+            },
+        })
+    }
+    fn parse(&self, p: &V) -> Option<Post> {
+        let id = key(&p["id"]);
+        if !id.parse::<u64>().is_ok_and(|i| i > 0) {
+            return None;
+        }
+        let original = original(p)?;
+        let ext = p["file_ext"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+            .or_else(|| original.split(['?', '#']).next()?.rsplit('.').next())?;
+        if !matches!(
+            ext.to_lowercase().as_str(),
+            "jpg" | "jpeg" | "png" | "webp" | "tif" | "tiff" | "bmp"
+        ) {
+            return None;
+        }
+        let groups = categories(p);
+        if groups
+            .iter()
+            .flatten()
+            .copied()
+            .chain(text(&p["tag_string"]).split_whitespace())
+            .any(|t| self.blocked.contains(&t.to_lowercase()))
+        {
+            return None;
+        }
+        let tags = groups.map(|g| {
+            g.into_iter()
+                .filter(|t| !self.filtered.contains(&normalized(t)))
+                .map(str::to_string)
+                .collect()
+        });
+        let mut preview = media(&p["preview_file_url"])?.to_owned();
+        if p["source_site"] != "gelbooru"
+            && let Some(md5) = p["md5"].as_str()
+        {
+            preview.push_str(if preview.contains('?') { "&v=" } else { "?v=" });
+            preview.push_str(md5);
+        }
+        Some(Post {
+            id,
+            original: original.to_owned(),
+            preview,
+            tags,
+        })
+    }
+}
+
+fn get(client: &Agent, url: &str) -> Result<V> {
+    Ok(client
+        .get(url)
+        .call()?
+        .body_mut()
+        .with_config()
+        .limit(8 << 20)
+        .read_json()?)
+}
+fn posts(client: &Agent, base: &str, q: &Query, page: u32, detail: Option<&str>) -> Result<V> {
+    let url = q.params(base, page, detail)?;
+    let data = get(client, url.as_str())?;
+    ensure!(data.is_array(), "图库返回的结果格式不正确");
+    Ok(data)
+}
+
+/// 只保留当前页。Gelbooru 的简略记录可能没有原图和分类，按 ID 取详情，
+/// 仅合并相同 ID。取消后不再发起后续详情或缩略图请求。
+pub fn search(
+    client: &Agent,
+    base: &str,
+    q: &Query,
+    page: u32,
+    cancelled: impl Fn() -> bool,
+) -> Result<(Vec<Post>, bool)> {
+    if cancelled() {
+        return Ok((vec![], false));
+    }
+    let rules = Rules::fetch(client, base)?;
+    if cancelled() {
+        return Ok((vec![], false));
+    }
+    let data = posts(client, base, q, page, None)?;
+    let mut out = Vec::new();
+    let mut ids = HashSet::new();
+    for p in list(&data).iter().take(LIMIT) {
+        if cancelled() {
+            break;
+        }
+        let id = key(&p["id"]);
+        if id.parse::<u64>().is_err() || !ids.insert(id.clone()) {
+            continue;
+        }
+        let mut p = p.clone();
+        if q.source == "gelbooru"
+            && p["_gelbooru_hydrated"] != true
+            && (original(&p).is_none()
+                || [0, 1, 2, 4]
+                    .iter()
+                    .all(|&i| text(&p[format!("tag_string_{}", CATEGORIES[i])]).is_empty()))
+        {
+            let detail = posts(client, base, q, 1, Some(&id))?;
+            let Some(item) = list(&detail)
+                .iter()
+                .find(|v| key(&v["id"]) == id)
+                .and_then(V::as_object)
+            else {
+                continue;
+            };
+            p.as_object_mut().context("无效条目")?.extend(item.clone());
+        }
+        if let Some(post) = rules.parse(&p) {
+            out.push(post)
+        }
+    }
+    // 有记录但全部被黑名单过滤时，仍允许翻页。只有后端确实返回空数组才到末页。
+    Ok((out, !list(&data).is_empty()))
+}
+
+pub fn thumbnail(client: &Agent, base: &str, p: &Post) -> Result<egui::ColorImage> {
+    let mut url = Url::parse(&format!("{base}/danbooru_gallery/image_proxy"))?;
+    url.query_pairs_mut().append_pair("url", &p.preview);
+    let bytes = client
+        .get(url.as_str())
+        .call()?
+        .body_mut()
+        .with_config()
+        .limit(8 << 20)
+        .read_to_vec()?;
+    Ok(backend::decode_scaled(&bytes, 180)?.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn gallery_filters_media_and_tag_categories() {
+        let rules = Rules {
+            blocked: HashSet::from(["skip".to_owned()]),
+            filtered: HashSet::from(["omit_me".to_owned()]),
+        };
+        let mut p = json!({"id":11,"file_url":"https://cdn.donmai.us/sky.png","preview_file_url":"https://cdn.donmai.us/preview.jpg","tag_string_artist":"a","tag_string_general":"a low_clouds sunset_(sky) OMIT_ME"});
+        let post = rules.parse(&p).unwrap();
+        assert_eq!(
+            post.selection(&Format::default())["prompt"],
+            r"low clouds, sunset \(sky\)"
+        );
+        let raw = Format {
+            categories: [false; 5],
+            spaces: false,
+            escape: false,
+        };
+        assert_eq!(
+            post.selection(&raw)["prompt"],
+            "a, low_clouds, sunset_(sky)"
+        );
+        p["_gelbooru_preview_only"] = json!(true);
+        assert!(rules.parse(&p).is_none());
+        p["_gelbooru_preview_only"] = json!(false);
+        p["tag_string"] = json!("SKIP");
+        assert!(rules.parse(&p).is_none());
+        p["tag_string"] = json!("");
+        p["preview_file_url"] = json!("https://donmai.us.example.invalid/preview.jpg");
+        assert!(rules.parse(&p).is_none());
+        assert_eq!(
+            api_tags(r"blue sky, tree \(leaf\), order:rank"),
+            "blue_sky tree_(leaf) order:rank"
+        );
+    }
+
+    #[test]
+    fn gallery_gelbooru_details_and_empty_page() -> Result<()> {
+        let base = "http://127.0.0.1:18189";
+        if std::env::var("BETTER_CUI_TEST_SERVER").as_deref() != Ok(base) {
+            return Ok(());
+        }
+        ensure!(
+            backend::catalog(base)?[super::super::CLASS]["python_module"]
+                == "custom_nodes.better_board_fixture",
+            "需要图库合成测试服务"
+        );
+        let mut q = Query {
+            source: "gelbooru",
+            text: r"blue sky, tree \(leaf\)".into(),
+            ..Default::default()
+        };
+        let c = backend::http();
+        let (page, more) = search(&c, base, &q, 1, || false)?;
+        assert!(more);
+        assert_eq!(page.len(), 2);
+        assert_eq!(
+            page[1].selection(&Format::default())["prompt"],
+            r"test series, tree \(leaf\)"
+        );
+        assert_eq!(thumbnail(&c, base, &page[1])?.resolution(), [64, 48]);
+        assert!(!search(&c, base, &q, 2, || false)?.1);
+        assert!(search(&c, base, &q, 1, || true)?.0.is_empty());
+        q.text = "fixture_error".into();
+        assert!(search(&c, base, &q, 1, || false).is_err());
+        println!("gallery_gelbooru details=2 page2=empty cancelled=discarded error=reported");
+        Ok(())
+    }
+}
+
+/// 导出的是合成请求的参数，不访问图库。浏览器在同一时区运行上游
+/// URLSearchParams 逻辑，逐项核对字段和值（查询参数的顺序无关）。
+#[cfg(test)]
+#[test]
+fn gallery_filter_query_matrix() -> Result<()> {
+    use super::filter::Filter;
+    let mut cases = Vec::new();
+    for filter in [
+        Filter::All,
+        Filter::Page("23".into()),
+        Filter::Dates("2024-03-01T00:30".into(), "2024-03-02T23:45".into()),
+        Filter::Dates("2024-01-01T00:00".into(), String::new()),
+        Filter::Dates(String::new(), "2024-09-30T23:59".into()),
+    ] {
+        let mut raw = json!("{}");
+        filter.write(&mut raw)?;
+        assert!(Filter::read(&raw) == filter);
+        let saved: V = serde_json::from_str(raw.as_str().unwrap())?;
+        for mask in 0..16 {
+            let q = Query {
+                text: r"blue sky, tree \(leaf\)".into(),
+                filter: filter.clone(),
+                ratings: std::array::from_fn(|i| mask & (1 << i) != 0),
+                ..Default::default()
+            };
+            let (page, _) = filter.search()?;
+            let base = "http://127.0.0.1:18189";
+            let url = q.params(base, page, None)?;
+            let params = url
+                .query_pairs()
+                .map(|(k, v)| (k.into_owned(), V::String(v.into_owned())))
+                .collect::<serde_json::Map<_, _>>();
+            assert_eq!(params["page"], page.to_string());
+            let detail = q.params(base, page, Some("101"))?;
+            assert!(
+                detail
+                    .query_pairs()
+                    .any(|(k, v)| k == "search[tags]" && v == "id:101")
+            );
+            cases.push(json!({"filter":saved,"mask":mask,"params":params}));
+        }
+    }
+    if let Some(dir) = std::env::var_os("BETTER_CUI_BOARD_CASES") {
+        let file = std::fs::File::create_new(std::path::PathBuf::from(dir).join("filters.json"))?;
+        serde_json::to_writer(file, &cases)?;
+    }
+    println!("gallery_filter cases={} details=unfiltered", cases.len());
+    Ok(())
+}

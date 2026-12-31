@@ -1,0 +1,87 @@
+inline_submit latest_match=true lines=10 saved=match
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=143 connected=7 paste_and_undo=376
+browser_to_rust pixels=32768 max_error=1 erase=restored
+raster_exact=18 measured=16 tiled=0 before_ms=31.184 after_ms=8.736 median_speedup=3.57x
+raster_exact=18 measured=16 tiled=0 before_ms=17.145 after_ms=4.752 median_speedup=3.61x
+raster_exact=18 measured=16 tiled=0 before_ms=35.367 after_ms=9.526 median_speedup=3.71x
+raster_exact=18 measured=16 tiled=18 before_ms=29.613 after_ms=9.663 median_speedup=3.06x
+raster_exact=18 measured=16 tiled=0 before_ms=32.716 after_ms=7.520 median_speedup=4.35x
+raster_exact=18 measured=16 tiled=0 before_ms=25.652 after_ms=6.254 median_speedup=4.10x
+raster_exact=18 measured=16 tiled=0 before_ms=31.357 after_ms=7.364 median_speedup=4.26x
+raster_exact=18 measured=16 tiled=0 before_ms=12.681 after_ms=4.984 median_speedup=2.54x
+raster_exact=18 measured=16 tiled=0 before_ms=28.867 after_ms=7.565 median_speedup=3.82x
+raster_exact=18 measured=16 tiled=0 before_ms=39.652 after_ms=10.685 median_speedup=3.71x
+raster_exact=18 measured=16 tiled=0 before_ms=15.212 after_ms=5.011 median_speedup=3.04x
+raster_exact=18 measured=16 tiled=0 before_ms=20.982 after_ms=4.452 median_speedup=4.71x
+raster_exact=18 measured=16 tiled=0 before_ms=28.952 after_ms=6.211 median_speedup=4.66x
+raster_exact=18 measured=16 tiled=0 before_ms=25.852 after_ms=5.854 median_speedup=4.42x
+raster_exact=18 measured=16 tiled=0 before_ms=13.627 after_ms=2.959 median_speedup=4.61x
+raster_exact=18 measured=16 tiled=0 before_ms=28.035 after_ms=6.257 median_speedup=4.48x
+raster_exact=18 measured=16 tiled=0 before_ms=24.271 after_ms=5.917 median_speedup=4.10x
+raster_exact=18 measured=16 tiled=0 before_ms=29.989 after_ms=6.591 median_speedup=4.55x
+raster_exact=18 measured=16 tiled=0 before_ms=14.058 after_ms=3.089 median_speedup=4.55x
+raster_exact=18 measured=16 tiled=0 before_ms=14.320 after_ms=3.967 median_speedup=3.61x
+raster_exact=18 measured=16 tiled=0 before_ms=18.485 after_ms=4.186 median_speedup=4.42x
+raster_exact=18 measured=16 tiled=0 before_ms=17.733 after_ms=4.357 median_speedup=4.07x
+raster_exact=18 measured=16 tiled=0 before_ms=24.375 after_ms=4.843 median_speedup=5.03x
+raster_exact=18 measured=16 tiled=0 before_ms=24.471 after_ms=5.617 median_speedup=4.36x
+raster_exact=18 measured=16 tiled=0 before_ms=35.639 after_ms=7.724 median_speedup=4.61x
+raster_exact=18 measured=16 tiled=0 before_ms=13.600 after_ms=2.965 median_speedup=4.59x
+raster_exact=18 measured=16 tiled=0 before_ms=11.516 after_ms=2.544 median_speedup=4.53x
+raster_exact=18 measured=16 tiled=0 before_ms=27.813 after_ms=6.478 median_speedup=4.29x
+test native::checks::packed_window_matches_offscreen_after_resize_and_overlay ... ok
+test native::checks::retained_rows_match_independent_renderer ... retained_renderer_exact=38 identical=17 partial=18
+retained_window_exact=52 pixels=67486014 partial=41 drawn=18947 total=46854 full_us=3931 incremental_us=3498
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=8264 p95_us=14602 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=3076 p95_us=6467 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=8674 p95_us=15650 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=3732 p95_us=7879 kept=121 partial=68 drawn=17812 total=264600
+phase=camera path=full frames=168 p50_us=13163 p95_us=32116 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=12263 p95_us=32184 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 104 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 148.84s
+compiled=1/17 missing=64
+PASS files=17 graphs=28 nodes=495 links=541
+
+提示词输入与调权
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+text_cycles=297 history=1 submissions=0
+retained=1 partial=1485 rows_drawn=374220 total_rows=2014200
+ui=0.63/1.07 tessellate=0.67/1.11 raster=2.42/6.18 composite=0.00/0.00 present=2.32/5.36 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1492 frames in 12.01s size=2160x1350 fps=124.2 p50_ms=7.17 p95_ms=12.24 p99_ms=17.53
+samples=1492 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+透明图片查看器
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=1263600 total_rows=1263600
+ui=0.19/0.46 tessellate=0.04/0.10 raster=1.57/4.44 composite=3.34/9.48 present=3.80/11.56 pack_after_blit=1.37/3.27 ms (p50/p95)
+probe: 936 frames in 12.00s size=2160x1350 fps=78.0 p50_ms=10.23 p95_ms=25.03 p99_ms=43.55
+samples=936 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+遮罩和彩绘
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mask_segments=396 paint_segments=526 width=1120 height=700
+retained=0 partial=0 rows_drawn=1244700 total_rows=1244700
+ui=0.57/1.24 tessellate=0.13/0.30 raster=1.81/7.36 composite=2.71/7.03 present=3.31/10.00 pack_after_blit=1.21/2.71 ms (p50/p95)
+probe: 922 frames in 12.00s size=2160x1350 fps=76.8 p50_ms=10.14 p95_ms=23.88 p99_ms=51.61
+samples=922 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+100 节点交叉连线
+synthetic nodes=100 edges=90
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=907200 total_rows=907200
+ui=1.37/6.26 tessellate=2.64/9.40 raster=8.09/17.58 composite=0.00/0.00 present=1.91/7.49 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 672 frames in 12.02s size=2160x1350 fps=55.9 p50_ms=15.16 p95_ms=35.88 p99_ms=84.66
+samples=672 peak_local_bytes=0 peak_nonlocal_bytes=0

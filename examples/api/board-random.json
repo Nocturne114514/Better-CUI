@@ -1,0 +1,17 @@
+{
+  "1": {
+    "class_type": "DanbooruGalleryNode",
+    "inputs": {
+      "random_mode": true,
+      "random_count": 2,
+      "seed": 9007199254740991,
+      "selection_data": "{}",
+      "filter_data": "{\"startTime\":null,\"endTime\":null,\"startPage\":null}",
+      "search_query": "blue_sky",
+      "search_rating": "general",
+      "search_categories": "[]",
+      "source": "danbooru",
+      "danbooru_gallery_widget": ""
+    }
+  }
+}

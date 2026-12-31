@@ -1,0 +1,47 @@
+离线控件与具名字段重排    Windows x64    2026-12-30
+普通发行版 SHA-256   10540CF56796EE3501D4A525CBEBB72F80ED1429DA1F3B54388A64563107A164
+docs/saved-controls.png   D764BB78B3B1202C77E58BC4DB90165232DD8D1A2F036FF91B2765F976085105
+
+复核命令
+  .\target\release\Better-CUI.exe examples/saved-controls.json --render target/saved-controls-check.png
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\serve-compat.ps1 -ShotDetect
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 387 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 129.46s
+  本轮未执行独立的 tiny_live_inference_roundtrip。
+  test app::tests::saved_controls_inline_history ... ok
+  test app::tests::saved_controls_order_and_wires ... ok
+  test app::tests::saved_controls_real_roundtrip ... saved_local nodes=14 fields=71 wired=4 submitted=0
+  合成示例按字母排列具名副本。测试在三个文本框里粘贴未闭合的 JSON 文本，逐次保存、
+  回读与撤销。比较全图，包括布尔值、生成策略和超过 JS 安全整数范围的种子。
+
+本机工作流
+  PASS files=17 graphs=28 nodes=495 links=541
+  api_exportable=13/17 drafts=1
+  test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=157 connected=8 paste_and_undo=394
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  只读加载原文件，17 份源文件 SHA-256 集合不变。重排、粘贴和撤销在内存中完成。
+  本轮未将真实工作流送至后端，没有验证缺失插件的运行结果。
+
+渲染与显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 368 filtered out; finished in 16.93s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --hidden --scene 6 root --inspect 300
+  workflow=6 scope=root nodes=27 links=19 groups=1
+  tour_inspector=true
+  tour_hidden=true minimap=true
+  probe: 3836 frames in 7.00s size=2160x1350 fps=547.9 p50_ms=1.58 p95_ms=2.91 p99_ms=5.02
+  samples=3836 peak_local_bytes=0 peak_nonlocal_bytes=0
+  cargo run --release --locked --features metrics -- --probe-dir $env:BETTER_CUI_TEXT_WORKFLOWS --hidden --scene 9 root --inspect 7332
+  workflow=9 scope=root nodes=31 links=24 groups=4
+  tour_inspector=true
+  tour_hidden=true minimap=true
+  probe: 2054 frames in 7.00s size=2160x1350 fps=293.3 p50_ms=2.65 p95_ms=6.86 p99_ms=8.01
+  samples=2054 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  序号依赖当前目录的排序，其他目录需按本机工作流调整。DXGI 仅测前端进程，
+  未计入桌面合成器、后端和模型。采样不能排除两次读数之间的瞬时分配。
+  清理 release 编译缓存后重新启动。发行版和重新渲染的 PNG 哈希均与清理前相同。

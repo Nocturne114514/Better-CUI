@@ -1,0 +1,36 @@
+--- approved ---
+test app::states::state_controls_nested_instances_and_cycle ... ok
+test app::tests::state_controls_bridge ... ok
+test app::tests::state_controls_group_header ... ok
+test app::tests::state_controls_local_graphs ... state_controls graphs=28 nodes=495 pinned=24 bypass=138 collapsed=32
+test app::tests::state_controls_pin_drag_and_history ... ok
+test app::tests::state_controls_pixels ... state_controls pixels=393216 invert_max_delta=1 horizontal_flip=match
+test app::tests::state_controls_shared_and_bad_flags ... ok
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 33.21s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser ---
+keyboard commands=6 pinned_collapse=ignored state=match
+gradient commands=8 nodes=6 state=match reopened=match
+subgraph commands=4 nodes=6 state=match reopened=match
+shared instances=2 internal_toggles=2 state=match reopened=match
+states nodes=7 source=match browser_resaved=match
+enabled nodes=9 source=match browser_resaved=match
+--- meter ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+retained=0 partial=0 rows_drawn=3474900 total_rows=3474900
+ui=0.47/0.77 tessellate=0.31/0.67 raster=2.27/3.16 composite=0.00/0.00 present=0.92/3.01 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2574 frames in 12.00s size=2160x1350 fps=214.5 p50_ms=4.38 p95_ms=6.64 p99_ms=8.41
+samples=2574 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- trace ---
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=2749 p95_us=5068 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=1209 p95_us=2093 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=2908 p95_us=4796 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=1362 p95_us=2942 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=4062 p95_us=8491 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=3923 p95_us=8429 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 4.92s

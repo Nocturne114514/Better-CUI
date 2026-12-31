@@ -1,0 +1,114 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MossJSONPage",
+      "title": "MossJSONPage · 雨后邮局",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        550,
+        570
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "widget": {
+            "name": "json_text"
+          },
+          "link": null
+        },
+        {
+          "name": "layout_override",
+          "type": "STRING",
+          "widget": {
+            "name": "layout_override"
+          },
+          "link": null
+        },
+        {
+          "name": "seed_override",
+          "type": "INT",
+          "widget": {
+            "name": "seed_override"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PROMPT",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": [],
+          "slot_index": 3
+        },
+        {
+          "name": "STEPS",
+          "type": "INT",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "CFG",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 5
+        },
+        {
+          "name": "REPORT",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 6
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 7
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MossJSONPage"
+      },
+      "widgets_values": [
+        "{\n  \"characters\": [\n    {\n      \"name\": \"阿澄\",\n      \"appearance\": \"一名穿芥黄色防雨外套的邮差，袖口折起。\\n深蓝帆布包上别着一枚小小的银色叶片，手里握着一封淡绿色的信。\"\n    },\n    {\n      \"name\": \"阿榛\",\n      \"appearance\": \"戴圆框眼镜的钟表匠，身穿灰绿色围裙，手中拿着铜制钥匙。\"\n    }\n  ],\n  \"panels\": [\n    {\n      \"scene_en\": \"雨停了，邮差推开老街邮局的木门。\\n玻璃上还挂着细密的水珠，街对面钟楼的倒影微微晃动。\",\n      \"composition\": \"中景，透过玻璃看向街角\",\n      \"actors\": [\n        \"阿澄\"\n      ],\n      \"lines\": [\n        {\n          \"speaker\": \"阿澄\",\n          \"text\": \"今天有一封寄给整条街的信。\"\n        }\n      ]\n    },\n    {\n      \"scene_en\": \"钟表匠放下手里的钥匙，展开一张褪色的街区地图。\",\n      \"actors\": [\n        \"阿榛\"\n      ],\n      \"composition\": \"俯拍，手与地图的特写\"\n    },\n    {\n      \"scene_en\": \"两人站在钟楼下面，云缝里落下一束暖光。\",\n      \"actors\": [\n        \"阿澄\",\n        \"阿榛\"\n      ],\n      \"composition\": \"远景，低角度仰拍\"\n    }\n  ],\n  \"layout\": {\n    \"style\": \"水彩\",\n    \"layout_id\": \"page_3\",\n    \"seed\": 9007199254740993,\n    \"steps\": 24,\n    \"cfg\": 4.500\n  },\n  \"extra\": {\n    \"draft\": true\n  }\n}\n",
+        "",
+        -1
+      ],
+      "widgets_values_named": {
+        "json_text": "{\n  \"characters\": [\n    {\n      \"name\": \"阿澄\",\n      \"appearance\": \"一名穿芥黄色防雨外套的邮差，袖口折起。\\n深蓝帆布包上别着一枚小小的银色叶片，手里握着一封淡绿色的信。\"\n    },\n    {\n      \"name\": \"阿榛\",\n      \"appearance\": \"戴圆框眼镜的钟表匠，身穿灰绿色围裙，手中拿着铜制钥匙。\"\n    }\n  ],\n  \"panels\": [\n    {\n      \"scene_en\": \"雨停了，邮差推开老街邮局的木门。\\n玻璃上还挂着细密的水珠，街对面钟楼的倒影微微晃动。\",\n      \"composition\": \"中景，透过玻璃看向街角\",\n      \"actors\": [\n        \"阿澄\"\n      ],\n      \"lines\": [\n        {\n          \"speaker\": \"阿澄\",\n          \"text\": \"今天有一封寄给整条街的信。\"\n        }\n      ]\n    },\n    {\n      \"scene_en\": \"钟表匠放下手里的钥匙，展开一张褪色的街区地图。\",\n      \"actors\": [\n        \"阿榛\"\n      ],\n      \"composition\": \"俯拍，手与地图的特写\"\n    },\n    {\n      \"scene_en\": \"两人站在钟楼下面，云缝里落下一束暖光。\",\n      \"actors\": [\n        \"阿澄\",\n        \"阿榛\"\n      ],\n      \"composition\": \"远景，低角度仰拍\"\n    }\n  ],\n  \"layout\": {\n    \"style\": \"水彩\",\n    \"layout_id\": \"page_3\",\n    \"seed\": 9007199254740993,\n    \"steps\": 24,\n    \"cfg\": 4.500\n  },\n  \"extra\": {\n    \"draft\": true\n  }\n}\n",
+        "layout_override": "",
+        "seed_override": -1
+      }
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "version": 0.4
+}

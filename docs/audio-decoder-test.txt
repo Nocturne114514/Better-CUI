@@ -1,0 +1,56 @@
+Better-CUI / Windows x64 / 2026-12-31 / FFmpeg 8.1.1 / NVIDIA GeForce RTX 5060 Laptop GPU / Intel UHD Graphics
+Rust 测试进程使用 DXGI，子进程用 WDDM 查询。所有有效样本均须覆盖各适配器的两个内存组。
+不含采样间隙、系统混音器、桌面合成和生成样例所用的工具进程。没有触发真实声卡播放。
+在改动前的一次 VP9 对照中，FFprobe 取得 11 个样本后返回一次无效参数，计量失败。
+当时读线程尚未完成。修订后用同一进程句柄和驱动确认退出，查询恢复或超时仍判缺测。
+
+standard_exe_sha256=88A489E5E5EBA61851ABDD58FC6C3C8C6BCEF07CD9C7F8CC1BEADB069A9777D5
+metrics_exe_sha256=6B637710582825F8682E63D1549F606DF6E21BE45FA14126D7A3A466DA790E4D
+test_exe_sha256=EB13E63F426B8DAD211A586E7DA0936D5BC6109CF6EFBFD132D6D27586D99F83
+opus_viewer_png_sha256=4FA584F8E113C132AC0DDF28D9DDE0EAA2A99CE8697FACB4D01891626447C9F5
+cargo fmt --all -- --check PASS
+cargo clippy --offline --locked --release --all-features --all-targets -- -D warnings PASS
+cargo test --release --locked --offline --features metrics -- --test-threads=1
+test result: ok. 695 passed; 0 failed; 112 ignored; 0 measured; 0 filtered out; finished in 32.38s
+
+scripts/compat/audio_decoder.py --edge
+edge media_duration=3.2565 pcm_duration=3.25 rate=48000 frames=156000
+test media::audio::external_audio_waveform_and_playback ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+ffprobe_decoder_samples=10 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+waveform_samples=29 peak_local_bytes=0 peak_nonlocal_bytes=0
+waveform_decoder_streams=1 terminating_skipped=1 starting_unavailable=11
+waveform_decoder_samples=13 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+audio_play_samples=348 peak_local_bytes=0 peak_nonlocal_bytes=0
+audio_play_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+audio_play_decoder_samples=299 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+audio_play frames=156000 impulses=[12000, 84000, 155000] tail=ok output_device=false
+audio_seek_samples=249 peak_local_bytes=0 peak_nonlocal_bytes=0
+audio_seek_decoder_streams=1 terminating_skipped=1 starting_unavailable=13
+audio_seek_decoder_samples=198 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+audio_seek frames=108000 impulses=[36000, 107000] tail=ok output_device=false
+waveform_pixels=327680 match=true temp_files_released=2
+test media::decode::waveform_short_reads_and_incomplete_tail ... ok
+test media::timing_tests::external_poster_matches_and_releases_files ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ffprobe_samples=27 peak_local_bytes=0 peak_nonlocal_bytes=0
+ffprobe_decoder_streams=1 terminating_skipped=1 starting_unavailable=12
+ffprobe_decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_samples=34 peak_local_bytes=0 peak_nonlocal_bytes=0
+poster_decoder_streams=1 terminating_skipped=1 starting_unavailable=13
+poster_decoder_samples=16 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+poster_pixels=230400 match=true temp_files_released=2
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 804 filtered out; finished in 1.45s
+
+单独复测 5 轮，每行顺序为 Opus 探测、波形、播放、跳转、VP9 探测、首帧。
+run=1 samples=[9, 12, 299, 199, 10, 12] starting=[11, 11, 11, 12, 11, 15] ending=[1, 1, 1, 1, 1, 1]
+run=2 samples=[10, 12, 299, 198, 9, 13] starting=[12, 11, 12, 11, 11, 11] ending=[1, 1, 1, 1, 1, 1]
+run=3 samples=[9, 12, 299, 198, 10, 13] starting=[10, 12, 11, 13, 11, 12] ending=[1, 1, 1, 1, 1, 1]
+run=4 samples=[9, 11, 299, 198, 11, 14] starting=[10, 11, 11, 12, 13, 11] ending=[1, 1, 1, 1, 1, 1]
+run=5 samples=[10, 13, 299, 197, 10, 13] starting=[16, 14, 12, 13, 11, 10] ending=[1, 1, 1, 1, 1, 1]
+processes=30 valid=2707 starting_unavailable=352 terminating_skipped=30 missing=0 decoder_peak_local_bytes=0 decoder_peak_nonlocal_bytes=0
+
+非零对照使用独立 CUDA 进程。读数含上下文，不用来推算显存物理总量。
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test metrics::decoder_memory_positive_control ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 806 filtered out; finished in 4.17s

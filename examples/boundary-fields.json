@@ -1,0 +1,550 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "EmptyImage",
+      "pos": [
+        20,
+        100
+      ],
+      "size": [
+        235,
+        155
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "纯色底图",
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        512,
+        320,
+        1,
+        1443340
+      ],
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "104707b6-b9e9-4c43-9204-69d45eb62b16",
+      "pos": [
+        330,
+        100
+      ],
+      "size": [
+        480,
+        305
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "画幅与文字",
+      "properties": {
+        "Node name for S&R": "104707b6-b9e9-4c43-9204-69d45eb62b16"
+      },
+      "widgets_values": [
+        448,
+        "将底图反相，并缩放至指定画幅。\n第二行说明会跟随实例保存。",
+        256
+      ],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          },
+          "label": "宽度"
+        },
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          },
+          "label": "画面说明"
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          },
+          "label": "高度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values_named": {
+        "height": 256,
+        "value": "将底图反相，并缩放至指定画幅。\n第二行说明会跟随实例保存。",
+        "width": 448
+      }
+    },
+    {
+      "id": 3,
+      "type": "PreviewImage",
+      "pos": [
+        885,
+        100
+      ],
+      "size": [
+        268,
+        290
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "预览",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        65,
+        140
+      ]
+    }
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "104707b6-b9e9-4c43-9204-69d45eb62b16",
+        "version": 1,
+        "revision": 0,
+        "config": {},
+        "state": {
+          "lastNodeId": 8,
+          "lastLinkId": 9,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        },
+        "name": "画幅与文字",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -255,
+            90,
+            145,
+            190
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            690,
+            110,
+            120,
+            60
+          ]
+        },
+        "inputs": [
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d83",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              3
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d85",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              5
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "宽度"
+          },
+          {
+            "id": "60bb2f06-3ab6-4910-8580-54e9905d1b07",
+            "name": "value",
+            "type": "STRING",
+            "linkIds": [
+              7
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "画面说明"
+          },
+          {
+            "id": "60bb2f06-3ab6-4910-8580-54e9905d1b08",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              8
+            ],
+            "pos": [
+              0,
+              0
+            ],
+            "label": "高度"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "c3c33315-b279-40a1-a4df-4c3417783d86",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              6
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 5,
+            "type": "ImageInvert",
+            "pos": [
+              0,
+              110
+            ],
+            "size": [
+              240,
+              95
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 4,
+            "title": "反相 · 旁路",
+            "properties": {
+              "Node name for S&R": "ImageInvert"
+            },
+            "widgets_values": [],
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  4
+                ],
+                "slot_index": 0
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "type": "ImageScale",
+            "pos": [
+              336,
+              100
+            ],
+            "size": [
+              240,
+              196
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "title": "缩放",
+            "properties": {
+              "Node name for S&R": "ImageScale"
+            },
+            "widgets_values": [
+              "bilinear",
+              128,
+              256,
+              "disabled"
+            ],
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 4
+              },
+              {
+                "name": "upscale_method",
+                "type": "COMBO",
+                "link": null,
+                "widget": {
+                  "name": "upscale_method"
+                }
+              },
+              {
+                "name": "width",
+                "type": "INT",
+                "link": 5,
+                "widget": {
+                  "name": "width"
+                }
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "link": 8,
+                "widget": {
+                  "name": "height"
+                }
+              },
+              {
+                "name": "crop",
+                "type": "COMBO",
+                "link": null,
+                "widget": {
+                  "name": "crop"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  6
+                ],
+                "slot_index": 0
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              -18,
+              395
+            ],
+            "size": [
+              275,
+              170
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "inputs": [
+              {
+                "name": "value",
+                "type": "STRING",
+                "link": 7,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  9
+                ],
+                "slot_index": 0
+              }
+            ],
+            "widgets_values": [
+              "说明"
+            ]
+          },
+          {
+            "id": 8,
+            "type": "PreviewAny",
+            "pos": [
+              340,
+              406
+            ],
+            "size": [
+              254,
+              160
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "PreviewAny"
+            },
+            "inputs": [
+              {
+                "name": "source",
+                "type": "*",
+                "link": 9
+              }
+            ],
+            "outputs": [],
+            "widgets_values": []
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 5,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 6,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 9,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 6,
+            "target_slot": 3,
+            "type": "INT"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  }
+}

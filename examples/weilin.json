@@ -1,0 +1,260 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "WeiLinPromptUIWithoutLora",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "光线",
+      "inputs": [
+        {
+          "name": "opt_text",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "opt_clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "positive"
+          }
+        },
+        {
+          "name": "auto_random",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "auto_random"
+          }
+        },
+        {
+          "name": "temp_str",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "temp_str"
+          }
+        },
+        {
+          "name": "random_template",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "random_template"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WeiLinPromptUIWithoutLora"
+      },
+      "widgets_values": [
+        "morning light",
+        false,
+        "[{\"id\": 1, \"text\": \"sunlight\", \"translate\": \"日光\", \"isHidden\": false, \"isPunctuation\": false}]",
+        "",
+        null
+      ],
+      "widgets_values_named": {
+        "positive": "morning light",
+        "auto_random": false,
+        "temp_str": "[{\"id\": 1, \"text\": \"sunlight\", \"translate\": \"日光\", \"isHidden\": false, \"isPunctuation\": false}]",
+        "random_template": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "WeiLinPromptUIWithoutLora",
+      "pos": [
+        390,
+        0
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "场景",
+      "inputs": [
+        {
+          "name": "opt_text",
+          "type": "*",
+          "link": 1
+        },
+        {
+          "name": "opt_clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "positive"
+          }
+        },
+        {
+          "name": "auto_random",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "auto_random"
+          }
+        },
+        {
+          "name": "temp_str",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "temp_str"
+          }
+        },
+        {
+          "name": "random_template",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "random_template"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WeiLinPromptUIWithoutLora"
+      },
+      "widgets_values": [
+        "{\"prompt\":\"misty forest\"}",
+        false,
+        "[]",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "positive": "{\"prompt\":\"misty forest\"}",
+        "auto_random": false,
+        "temp_str": "[]",
+        "random_template": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "ShowText|pysssss",
+      "pos": [
+        780,
+        0
+      ],
+      "size": [
+        300,
+        230
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "合并结果",
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

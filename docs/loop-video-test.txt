@@ -1,0 +1,73 @@
+--- 改动前，同一插件目录 ---
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=14 inactive_only_types=11
+compiled=12/17 missing=25
+PASS files=17 graphs=28 nodes=495 links=541
+--- 改动后，用户图未排队 ---
+test app::loop_video_tests::loop_video_preserves_paired_input_numbers ... ok
+test app::loop_video_tests::loop_video_time_and_connected_values ... ok
+test app::loop_video_tests::loop_video_timeline_repair ... ok
+test app::loop_video_tests::loop_video_upstream ... loop_local nodes=3 linked=12 appended=1 timeline_undo=1 submitted=0
+loop_refs disconnected=0 order=image,video,audio,video,audio matched
+loop_refs disconnected=3 order=image,audio,video,audio matched
+loop_refs disconnected=4 order=image,video,audio matched
+loop_decode views=1 frames=34 phase=match audio_seconds=1.425
+loop_decode views=2 frames=34 phase=match audio_seconds=1.425
+loop_interpolate factor=2 frames=4 fps=48.0 seam=distinct
+loop_interpolate factor=3 frames=6 fps=72.0 seam=distinct
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=155 connected=8 paste_and_undo=391
+test result: ok. 220 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 74.45s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=14 inactive_only_types=11
+compiled=12/17 missing=25
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 浏览器，原文件与重存文件 ---
+loop_defaults=5 match
+refs-0 nodes=4 source=match browser_resaved=match
+disconnected=0 order=image,video,audio,video,audio match
+refs-3 nodes=4 source=match browser_resaved=match
+disconnected=3 order=image,audio,video,audio match
+refs-4 nodes=4 source=match browser_resaved=match
+disconnected=4 order=image,video,audio match
+probe-1 nodes=7 source=match browser_resaved=match
+views=1 frames=34 pixels=104448 changed=0 audio=11400@8000
+probe-2 nodes=7 source=match browser_resaved=match
+views=2 frames=34 pixels=104448 changed=0 audio=11400@8000
+cycle-2 nodes=9 source=match browser_resaved=match
+factor=2 frames=4 pixels=163840 changed=0 start=match
+cycle-3 nodes=9 source=match browser_resaved=match
+factor=3 frames=6 pixels=245760 changed=0 start=match
+--- 额外的 CPU 逐帧检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 208 filtered out; finished in 14.00s
+raster_exact=504
+--- 本机工作流，主图 ---
+ui=0.47/0.94 tessellate=0.40/0.73 raster=2.70/4.09 composite=0.00/0.00 present=1.12/2.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2266 frames in 12.00s size=2160x1350 fps=188.8 p50_ms=5.11 p95_ms=7.49 p99_ms=8.47
+samples=2266 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 本机工作流，音频时间线 ---
+ui=0.65/1.55 tessellate=0.39/0.94 raster=2.35/3.40 composite=0.00/0.00 present=1.07/2.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2325 frames in 12.00s size=2160x1350 fps=193.7 p50_ms=4.87 p95_ms=7.22 p99_ms=8.56
+samples=2325 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 闭环插帧及控制视频，实际执行 ---
+loop_frames=4 size=256x160 fps=48
+ui=0.24/0.40 tessellate=0.17/0.26 raster=2.63/3.79 composite=0.00/0.00 present=0.91/1.80 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2680 frames in 12.00s size=2160x1350 fps=223.3 p50_ms=4.22 p95_ms=6.18 p99_ms=6.95
+samples=2680 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=604 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.23/0.57 tessellate=0.12/0.18 raster=3.19/4.22 composite=0.00/0.00 present=0.84/1.79 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2630 frames in 12.01s size=2160x1350 fps=219.1 p50_ms=4.57 p95_ms=6.25 p99_ms=7.32
+samples=2630 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.76s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+windows=4 samples_total=9901
+--- 清理后复核 ---
+exe_sha256=659C138EB36B64230FE9CECBEC8ADDE5ACC2AF88522646DFA4F1FFE41BBE1270
+before_after_png=match sha256=08EDDF83FE19DCE8CCE72520EA079306FE3BFD1E18AEBF7CAB3755662FB4373D

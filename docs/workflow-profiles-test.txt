@@ -1,0 +1,53 @@
+工作流用户、收藏和同名文件隔离
+Windows x64，ComfyUI 0.45.0，前端 1.58.5。服务为独立 CPU 测试副本。
+正式版 SHA-256 c7720195f519090525ac7aa9314ef9c9d057b46adc1040f8b9259d1334aa67ac
+正式版与诊断版在同一合成服务、同一画布下的截图文件一致。
+PNG SHA-256 1e7693a969850038ee213f79c4f5b081a44db01c70239b0b1c4ba0bef7726fa3
+
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo build --release --locked
+常规测试使用 release、metrics、单线程和 18189 测试服务。专项结果与常规回归有重叠。
+test result: ok. 457 passed; 0 failed; 64 ignored; 0 measured; 0 filtered out; finished in 53.53s
+
+本地 17 个工作流只做内存编译、导出检查和绘制，全部原件 SHA-256 保持不变。
+编译依据为测试后端的节点目录，包含隔离测试声明，未执行用户工作流。
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 520 filtered out; finished in 0.26s
+
+单用户 18191，scripts/compat/workflow_library.py
+只有合成渐变示例经明确测试步骤提交过一次。
+test app::library::tests::library_local_corpus ... library_local files=17 rendered=17 writes=0 sent=0
+test app::library::tests::library_server_roundtrip ... library_real folders=ok encoded_name=ok dedup=ok save_as=ok save=ok conflict=protected late_edit=dirty local_detach=ok duplicate=protected api=ok close=ok submitted=0
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 515 filtered out; finished in 1.06s
+library_browser rust_opened=true nodes=6 links=5 inputs=match saved=true submitted=0
+test app::library::tests::library_browser_saved ... library_browser_saved files=15 loaded=match submitted=1 automatic=0 rgb=match pixels=393216
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 520 filtered out; finished in 1.53s
+
+多用户 18192，scripts/compat/workflow_library.py --multi
+在全新的临时用户目录下，Rust 通过控件选择用户、点星标、写入同名画布并创建用户。
+原版无头 Edge 分别通过用户选择页进入两个目录，通过原版接口读回各自的画布和收藏，
+再用原版收藏管理器修改第二位用户的收藏。Rust 重新读取并核对。没有提交推理。
+test app::library::tests::library_multi_user ... library_multi_user separate_tabs=ok isolated_writes=ok duplicate=protected wrong_user=blocked favorites=isolated missing_index=created corrupt_index=protected created_user=ok submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 520 filtered out; finished in 0.18s
+library_profile_browser users=2 opened=match bookmarks=match nested=match writes=2 submitted=0
+test app::library::tests::library_browser_profile ... library_browser_profile users=2 nested=ok removed=ok isolated=ok invalid_id=blocked submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 520 filtered out; finished in 0.02s
+
+在已有收藏的同一个临时服务中另行连续复测两次，均通过 library_multi_user。
+侧栏回放只读，含平移、缩放、搜索、进入目录及排序。下列采样限于前端进程，
+不包括桌面合成、浏览器或模型，不能推断未覆盖操作或两次采样之间的占用。
+Better-CUI.exe examples/gradient.json --server http://127.0.0.1:18192 --workflows --workflow-user studio_a --probe --hidden
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+library_files=13 rows=9 rows_painted=32168 transitions=23 submitted=0
+retained=0 partial=0 rows_drawn=4981500 total_rows=4981500
+window_max_ms=32.52 over_16_67_ms=5 raster_max_ms=14.34 acquire_max_ms=0.12 submit_max_ms=4.56
+slowest_1pct_mean_ms n=37 gap=10.478 ui=4.762 multiline=0.000 tessellate=0.535 raster=4.487 acquire=0.000 present=0.574 submit=0.551 query=0.019 outside=0.120
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.82/1.23 tessellate=0.27/0.63 raster=1.87/2.40 composite=0.00/0.00 present=0.05/0.20 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.17 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 3690 frames in 12.00s size=2160x1350 fps=307.4 p50_ms=3.13 p95_ms=4.11 p99_ms=5.03
+samples=3690 peak_local_bytes=0 peak_nonlocal_bytes=0

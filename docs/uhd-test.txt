@@ -1,0 +1,100 @@
+--- Windows x64，CPU OpenH264，已禁用外部解码器 ---
+fixture=3840x2160 fps=30 frames=150 duration=5s has_b_frames=2 silent=true
+fixture_sha256=CECE666B7992E91BE2C6C2FA1F14C47B582A2292CA3C1185E9525E2E34E38E54
+NASM version 3.02 compiled on Jun 28 2026
+OpenH264 CPU assembly enabled.
+--- 全帧、缩小、预读、模拟卡顿和无窗口播放 ---
+test media::avc::checks::uhd_clock_stall_reaches_tail ... uhd_stall updates=8 tail=match stopped=1
+test media::avc::checks::uhd_full_movie_and_seeks ... uhd_conversion path=previous p50_us=122494 p95_us=148475
+uhd_conversion path=current p50_us=8434 p95_us=11498
+uhd_movie frames=150 pixels=313920000 changed=0 poster_checks=8 hover_checks=8 seeks=8 stale=0
+test media::avc::checks::uhd_paced_playback ... uhd_paced first_ms=158 elapsed_ms=6113 frames=150 wait_ms=947.8 tail=match
+test media::avc::checks::uhd_parallel_movie ... uhd_parts start=0 frames=150 pixels=311040000 changed=0 timestamps=match
+test media::avc::checks::uhd_reduction_and_fallback ... uhd_small samples=126 changed=0
+test media::avc::checks::uhd_segment_reorder_and_cancel ... uhd_parts start=0 frames=21 pixels=295680 changed=0 timestamps=match
+uhd_parts start=0.08 frames=20 pixels=281600 changed=0 timestamps=match
+vfr_stream source=reorder order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_seek source=reorder exact=21 seeks=9 steps=41 tail_ms=10
+vfr_seek source=lag exact=21 seeks=9 steps=41 tail_ms=10
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 295 filtered out; finished in 48.00s
+--- 原始版本 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=75 loops=2 duration=5.000s muted=true
+ui=0.18/0.38 tessellate=0.04/0.07 raster=1.47/2.62 composite=0.00/0.00 present=1.44/3.06 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2955 frames in 12.00s size=2160x1350 fps=246.2 p50_ms=3.69 p95_ms=6.30 p99_ms=8.78
+samples=2955 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 合并色彩转换和缩放 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=200 loops=2 duration=5.000s muted=true
+ui=0.16/0.59 tessellate=0.04/0.07 raster=1.31/2.47 composite=0.00/0.00 present=1.23/2.94 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3185 frames in 12.00s size=2160x1350 fps=265.4 p50_ms=3.51 p95_ms=5.82 p99_ms=7.00
+samples=3185 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 启用解码库汇编 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=222 loops=2 duration=5.000s muted=true
+ui=0.18/0.67 tessellate=0.04/0.07 raster=1.50/2.59 composite=0.00/0.00 present=1.43/3.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3010 frames in 12.00s size=2160x1350 fps=250.8 p50_ms=3.76 p95_ms=5.99 p99_ms=7.09
+samples=3010 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 分段预读和媒体时钟等待 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=269 loops=1 duration=5.000s muted=true
+video_buffering_ms=2596.9 max_expired_ms=13.6
+ui=0.19/0.80 tessellate=0.05/0.08 raster=1.59/2.96 composite=0.00/0.00 present=1.50/3.45 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2820 frames in 12.01s size=2160x1350 fps=234.9 p50_ms=4.00 p95_ms=6.57 p99_ms=8.52
+samples=2820 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 最终向量打包 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=321 loops=2 duration=5.000s muted=true
+video_buffering_ms=735.7 max_expired_ms=6.4
+ui=0.15/0.63 tessellate=0.04/0.07 raster=1.22/2.48 composite=0.00/0.00 present=1.10/2.73 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3466 frames in 12.00s size=2160x1350 fps=288.8 p50_ms=3.20 p95_ms=5.57 p99_ms=7.48
+samples=3466 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 暂停释放改动后，3840×2160 ---
+decoder=in_process_openh264
+indexed_frames=150 variable=false
+media_frames=307 loops=2 duration=5.000s muted=true
+video_buffering_ms=1181.8 max_expired_ms=9.8
+ui=0.17/0.68 tessellate=0.04/0.07 raster=1.46/2.61 composite=0.00/0.00 present=1.30/2.85 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3264 frames in 12.00s size=2160x1350 fps=271.9 p50_ms=3.50 p95_ms=5.60 p99_ms=6.73
+samples=3264 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 暂停释放改动后，1920×1080 对照 ---
+decoder=in_process_openh264
+indexed_frames=450 variable=false
+media_frames=356 loops=0 duration=15.000s muted=true
+video_buffering_ms=0.0 max_expired_ms=0.0
+ui=0.13/0.58 tessellate=0.03/0.07 raster=1.16/2.48 composite=0.00/0.00 present=0.96/2.54 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3767 frames in 12.00s size=2160x1350 fps=313.9 p50_ms=2.94 p95_ms=5.32 p99_ms=6.62
+samples=3767 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 高分辨率视频暂停释放与恢复，编译负载下的复测 ---
+test media::avc::checks::uhd_clock_stall_reaches_tail ... uhd_stall updates=9 tail=match stopped=1
+test media::avc::checks::uhd_full_movie_and_seeks ... uhd_conversion path=previous p50_us=100959 p95_us=238570
+uhd_conversion path=current p50_us=9384 p95_us=17888
+uhd_pause frame=59 release=match resumed=match clock=after_frame
+uhd_movie frames=150 pixels=313920000 changed=0 poster_checks=8 hover_checks=8 seeks=8 stale=0
+test media::avc::checks::uhd_paced_playback ... uhd_paced first_ms=123 elapsed_ms=5324 frames=150 wait_ms=195.0 tail=match
+test media::avc::checks::uhd_parallel_movie ... uhd_parts start=0 frames=150 pixels=311040000 changed=0 timestamps=match
+test media::avc::checks::uhd_reduction_and_fallback ... uhd_small samples=126 changed=0
+test media::avc::checks::uhd_segment_reorder_and_cancel ... uhd_parts start=0 frames=21 pixels=295680 changed=0 timestamps=match
+uhd_parts start=0.08 frames=20 pixels=281600 changed=0 timestamps=match
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 295 filtered out; finished in 50.25s
+--- 全量回归、用户文件只读检查、原生对照与非零显存对照 ---
+browser_orientations=6 pixels=196608 max_delta<=1 three_layers_restored=yes
+test app::tests::priority_upstream_batch_interrupt_and_preview ... queue_order=1,4,3,2 interrupted=1 priority_batch=2 last_preview=2 foreign_cancel=refused
+test result: ok. 306 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 100.84s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 292 filtered out; finished in 19.48s
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test metrics::decoder_memory_positive_control ... ok
+--- 普通发行版缓存清理后复核 ---
+exe_sha256=D52989ECCED257F7898EFFA0CBCBD884C770B19B780B2D28BD71E04883375098
+before_after_png=match sha256=B803EC89C61E0821D16214881B26C9996BD6576049245014EA12DE1643636E11

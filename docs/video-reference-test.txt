@@ -1,0 +1,63 @@
+2026-12-30  Better-CUI | VideoTrim 和 VideoCrop 原片匹配与独立预览
+Windows x64，隔离 ComfyUI 0.45.0 CPU，前端 1.58.5，端口 18189。复测步骤见 video-edit.md。
+只提交内置合成示例及其参数变体，不加载模型或提交用户工作流。
+
+原版浏览器与 Rust 对照。核对原始工作流、浏览器重存、API 导入重开与执行参数。
+各提交一次相同执行图，解码后比较 24 对 RGB 帧的尺寸、时间戳和 SHA-256。
+隔离服务在连接关闭回调中记录过 WinError 10054，三组任务仍成功返回，帧数、内容和时间戳均已核对。
+同一服务可以复用后端缓存，此处验证编译和预览一致性，未证明媒体编码器独立运行两次。
+video_browser case=demo api=match resave=match import=match frames=4+2+2 pixels=match crop=(384, 256)
+video_browser case=edited api=match resave=match import=match frames=4+2+2 pixels=match crop=(448, 288)
+video_browser case=odd api=match resave=match import=match frames=4+2+2 pixels=match crop=(672, 64)
+
+使用 egui 鼠标事件确认、取消并调整参数。核对入队次数、提交目标和后端历史，检查原图与草稿。
+剪辑节点只拿到两帧时，将画布参数归零也不能复用短片。显式请求后取回四帧，保持正式结果。
+裁剪节点临时取回全幅视频，并保留上游的一秒截取。重跑无关分支保留缓存，覆盖来源时释放。
+首次检查发现历史记录中的 fps=2.0 和画布的 fps=2 导致原片漏匹配。归一化后复测历史重开。
+重新请求和清理媒体时均检查本地旧文件释放。来源校验依据参数和连线，不检查同名文件内容。
+本机根图的 VIDEO 端口逐个连接原生临时预览、按分支编译并撤销。只操作内存副本。
+test app::output_tests::video_edit_local_ports ... video_local files=17 video_ports=3 compiled=3 undo=match submitted=0 written=0
+video_edit pointer=move,resize,start,end crop=448x288 frames=2 named=match history=match
+video_edit port=VIDEO preview=VideoTrim full=768x512 frames=4 undo=match clear_media=released
+test app::video_editor::tests::video_edit_reference_queue ... video_reference full=4 trimmed=2 after_reset=none cancelled=0 submitted=1 repeats=3 seeds=unchanged draft=kept output=preserved
+video_reference crop=768x512 upstream_trim=2 branch=isolated
+video_reference moved=reused upstream=invalidated tab=isolated history=trimmed,full resubmitted=0 clear_media=released
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 614 filtered out; finished in 5.53s
+
+常规回归与独立目录快照。默认忽略的测试未计入常规通过数。
+test result: ok. 541 passed; 0 failed; 79 ignored; 0 measured; 0 filtered out; finished in 67.44s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 619 filtered out; finished in 0.40s
+
+普通发行版只读检查。运行前后 17 个 JSON 的 SHA-256 集合相同。
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+cargo fmt --check、全功能全目标 Clippy -D warnings、cargo build --release --locked 通过。
+原边界框布局离线截图仍逐字节相同。
+Better-CUI.exe SHA-256 6B5C871762D8C993BC65F4A58419797C683F46A94BE1A3136B596C3CB3AA6B22
+video-reference-trim.png SHA-256 05A1948A1E0B8CE4577D85AF6B2AA24205B82C0EC207979217A19A972373BBB8
+video-reference-crop.png SHA-256 6CF9AF3DE41AEEFE4959DEBBDF031B0C192A2CDD0AE9A20814F58FB8374502E4
+
+第一轮。每个窗口开始测量前提交一次无模型合成图。
+video_edit=trim frames=4942 decoded=24 unchanged=true submitted=1
+window_max_ms=17.34 over_16_67_ms=2 raster_max_ms=16.94 acquire_max_ms=0.08 submit_max_ms=4.87
+probe: 4942 frames in 12.00s size=2160x1350 fps=411.8 p50_ms=2.20 p95_ms=3.49 p99_ms=4.15
+samples=4942 peak_local_bytes=0 peak_nonlocal_bytes=0
+video_edit=crop frames=63614 decoded=24 unchanged=true submitted=1
+window_max_ms=15.52 over_16_67_ms=0 raster_max_ms=14.89 acquire_max_ms=0.10 submit_max_ms=6.91
+probe: 63614 frames in 12.00s size=2160x1350 fps=5301.1 p50_ms=0.12 p95_ms=0.45 p99_ms=0.72
+samples=63614 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+单独复测
+video_edit=trim frames=7124 decoded=24 unchanged=true submitted=1
+window_max_ms=11.99 over_16_67_ms=0 raster_max_ms=11.69 acquire_max_ms=0.08 submit_max_ms=5.37
+probe: 7124 frames in 12.00s size=2160x1350 fps=593.7 p50_ms=1.60 p95_ms=2.07 p99_ms=3.28
+samples=7124 peak_local_bytes=0 peak_nonlocal_bytes=0
+video_edit=crop frames=89176 decoded=24 unchanged=true submitted=1
+window_max_ms=11.36 over_16_67_ms=0 raster_max_ms=11.46 acquire_max_ms=0.07 submit_max_ms=4.68
+probe: 89176 frames in 12.00s size=2160x1350 fps=7431.3 p50_ms=0.09 p95_ms=0.31 p99_ms=0.58
+samples=89176 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+四次共 164,856 次 DXGI 前端进程采样，本地与非本地峰值均为 0 B。
+decoded 为实际更新播放纹理的帧数。probe 为窗口提交计数，含重复画面，不能代表视频解码帧率。
+只覆盖所测场景和采样时刻，不包含桌面合成、浏览器对照和模型后端。

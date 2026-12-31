@@ -1,0 +1,115 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MMAudioTimelineSampler",
+      "title": "音频时间线 · 雨中车站",
+      "pos": [
+        72,
+        102
+      ],
+      "size": [
+        485,
+        408
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mmaudio_model",
+          "type": "MMAUDIO_MODEL",
+          "link": null
+        },
+        {
+          "name": "feature_utils",
+          "type": "MMAUDIO_FEATUREUTILS",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "timeline",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "timeline"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        24,
+        "0-3.5: 近处雨滴，落在车站的金属棚顶\n  左侧起初很轻，逐渐变密。\n  远处持续有低沉的风声。\n\n1-4: 远处响起汽笛\n  从右向左穿过，保留雨声。\n\n4-7: 车轮压过接缝\n  节奏由快转慢，回声逐渐变短。\n  最后两下更清晰。\n\n7.5-10: 刹车声由近及远\n  雨声减弱。\n\n10-12: 车门打开\n  短促的放气声，随后是脚步声。",
+        42,
+        "fixed",
+        20,
+        4.5
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "timeline": "0-3.5: 近处雨滴，落在车站的金属棚顶\n  左侧起初很轻，逐渐变密。\n  远处持续有低沉的风声。\n\n1-4: 远处响起汽笛\n  从右向左穿过，保留雨声。\n\n4-7: 车轮压过接缝\n  节奏由快转慢，回声逐渐变短。\n  最后两下更清晰。\n\n7.5-10: 刹车声由近及远\n  雨声减弱。\n\n10-12: 车门打开\n  短促的放气声，随后是脚步声。",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 20,
+        "cfg": 4.5
+      }
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

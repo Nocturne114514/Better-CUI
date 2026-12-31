@@ -1,0 +1,54 @@
+--- 原版图库控件回读与标签函数对照 ---
+board-search nodes=3 source=match browser_resaved=match
+gallery_browser filtered=match order=match tags=match original_urls=match
+--- 图库已保存的列表及旁路回归 ---
+board-pair nodes=3 source=match browser_resaved=match
+board-reverse nodes=3 source=match browser_resaved=match
+board-text nodes=3 source=match browser_resaved=match
+board-empty nodes=3 source=match browser_resaved=match
+board-bypass nodes=3 source=match browser_resaved=match
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::board_tests::gallery_cancel_and_stale_target ... ok
+test app::board_tests::gallery_fixture_append_without_duplicates ... ok
+test app::board_tests::gallery_search_clicks_and_execution ... gallery_search clicked=102,101 ordered=101,102 images=2 prompts=match undo=match
+test board::posts::tests::gallery_filters_media_and_tag_categories ... ok
+test board::posts::tests::gallery_gelbooru_details_and_empty_page ... gallery_gelbooru details=2 page2=empty cancelled=discarded error=reported
+test media::timing_tests::vfr_keyboard_step_preserves_gallery_navigation ... ok
+test result: ok. 283 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 69.74s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 271 filtered out; finished in 12.39s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 287 filtered out; finished in 3.53s
+--- 本机随机图库节点，使用隔离服务的节点目录，未执行 ---
+ui=1.09/2.06 tessellate=0.23/0.43 raster=1.67/3.05 composite=0.00/0.00 present=1.14/2.40 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2408 frames in 12.00s size=2160x1350 fps=200.6 p50_ms=4.67 p95_ms=7.76 p99_ms=9.39
+samples=2408 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 图库搜索，合成缩略图 ---
+board_search visible_pair_frames=1457
+ui=2.12/3.99 tessellate=0.21/0.33 raster=3.49/5.49 composite=0.00/0.00 present=1.39/2.57 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1458 frames in 12.00s size=2160x1350 fps=121.5 p50_ms=7.72 p95_ms=12.54 p99_ms=20.64
+samples=1458 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型的父图预览 ---
+sampling_frames=883 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+exposed_parent=7 live=7:3 final=7:5 both_presented=true
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.25/0.45 tessellate=0.12/0.21 raster=3.96/8.05 composite=0.00/0.00 present=1.05/2.00 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2049 frames in 12.01s size=2160x1350 fps=170.7 p50_ms=5.89 p95_ms=10.46 p99_ms=12.65
+samples=2049 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 283 filtered out; finished in 0.91s
+exposed_browser source=7:3,7:5 routes=match independent_pack=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=5915
+--- 清理后复核 ---
+exe_sha256=4A49C20FF4407E1215458FB1ED58472B827C1F78D9572D4D3BC0094ED5E60858
+before_after_png=match sha256=07CDD74722578229BC7B31375F7FAEC6397BF61F86C425E9DA5166F094D43852

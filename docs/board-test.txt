@@ -1,0 +1,44 @@
+--- 上一版在固定选图后端的检查，未识别随机版不兼容 ---
+catalog_audit blocked=9 no_output=1 other_errors=0 required_types=34 inactive_only_types=11
+compiled=7/17 missing=45
+PASS files=17 graphs=28 nodes=495 links=541
+--- 当前程序在相同节点目录的检查和执行，用户图只读 ---
+test app::tests::board_local_fit_read_only ... board_fit old_zoom_max=0.005 new_zoom=0.361 original_height=1165550.125 visible_height=938 unchanged=true submitted=0
+board_local adjusted=1
+test app::tests::board_selection_edit_history_and_resize ... ok
+test app::tests::history_selection_uses_identity_after_reorder_and_delete ... ok
+test board::tests::board_static_and_extended_inputs ... ok
+test result: ok. 204 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 55.14s
+board_images=2 texts=2 order=match
+catalog_audit blocked=9 no_output=1 other_errors=0 incompatible=1 required_types=34 inactive_only_types=11
+compiled=6/17 missing=45
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版前端序列化已保存选择 ---
+board-pair nodes=3 source=match browser_resaved=match
+board-reverse nodes=3 source=match browser_resaved=match
+board-text nodes=3 source=match browser_resaved=match
+board-empty nodes=3 source=match browser_resaved=match
+board-bypass nodes=3 source=match browser_resaved=match
+--- 实际工作流离线窗口 ---
+probe: 2772 frames in 12.00s size=2160x1350 fps=231.0 p50_ms=4.07 p95_ms=6.06 p99_ms=7.38
+samples=2772 peak_local_bytes=0 peak_nonlocal_bytes=0
+local_workflow_sha256=unchanged submission=0
+--- 合成图库窗口 ---
+board_images=2 texts=2 order=match
+probe: 2218 frames in 12.01s size=2160x1350 fps=184.7 p50_ms=4.98 p95_ms=7.31 p99_ms=15.21
+samples=2218 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA 推理，合成权重 ---
+sampling_frames=555 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2667 frames in 12.00s size=2160x1350 fps=222.2 p50_ms=4.49 p95_ms=6.00 p99_ms=7.63
+samples=2667 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.80s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理前后的发行版 ---
+exe_sha256=F8B70D5A53B0860E8E2C25F53E8D84B382E823C887893CDDA401AC02B7A06320
+before_after_png=match sha256=D3A2F98EDEC92B6568F25D177701080969A91EC3D279C7306561D18FA20E4E8A

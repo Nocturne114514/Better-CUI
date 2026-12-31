@@ -1,0 +1,55 @@
+--- 常规测试及工作流只读审计，未提交用户工作流 ---
+test app::execution::tests::progress_instance_click_and_back ... ok
+test app::execution::tests::progress_stale_route_preserves_scope ... ok
+test app::exposure_tests::progress_repair_bridge ... ok
+test app::output_tests::runpath_local_preview_candidates ... runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+test native::checks::progress_pixels_reset_on_finish ... progress_pixels=[90, 270, 90, 0]
+test result: ok. 292 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 118.59s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+test native::checks::progress_pixels_reset_on_finish ... progress_pixels=[90, 270, 90, 0]
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 279 filtered out; finished in 28.33s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 296 filtered out; finished in 5.35s
+--- CUDA 小模型，两层子图，原生窗口和独立原版对照 ---
+sampling_frames=171 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=16
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.39/0.72 tessellate=0.19/0.32 raster=6.62/13.56 composite=0.00/0.00 present=1.51/3.58 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1172 frames in 12.00s size=2160x1350 fps=97.7 p50_ms=9.11 p95_ms=17.59 p99_ms=27.68
+samples=1172 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 小模型，原版独立打包、重跑、像素对照 ---
+tiny-cuda-nested-native-pack nodes=6 source=match browser_resaved=match
+tiny-cuda-nested-rust-pack nodes=6 source=match browser_resaved=match
+tiny-cuda-nested-fixed nodes=6 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+--- SDXL 原版打包及修复后回读，未进行二次推理像素对照 ---
+checkpoint-subgraph-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-subgraph-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-subgraph-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+--- SDXL 冷启动窗口超时，未计通过 ---
+sampling_frames=43598 received=0 metadata=0 presented_previews=0 progress=0 final_visible=false
+Error: 采样未完成 · 执行中 · #1   0%
+--- SDXL 后端最终结果，独立核对历史和 PNG ---
+sdxl_history=success submission=match nodes=10 seed=12345 preview=11:5 size=512x384 png=decoded
+sdxl_backend {"device": "cuda:0", "unet": 8, "decoder": 1, "cuda_allocated": 5219016704, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 384, 512, 3]}
+embedded_workflow True
+--- SDXL 冷启动及小模型两次推理的耗时 ---
+[INFO] Prompt executed in 00:21:07
+[INFO] Prompt executed in 0.64 seconds
+[INFO] Prompt executed in 0.32 seconds
+--- 清理后复核 ---
+exe_sha256=2862C35AFFB7289DCB7BFBA10AA6031A201B429A55F123988E1C4C5C3D2FBD28
+before_after_png=match sha256=11DCE7FA2D8015E42122B81EAED631B5D196F62EE9B160024D59319736B967F7

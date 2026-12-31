@@ -1,0 +1,53 @@
+MossJSONPage · 分镜结构编辑 · Windows x64 · 2026-12-30
+Rust release / metrics，所有实际样本仅在内存中修改，不写入原件，不提交给 ComfyUI。
+指针测试通过 egui RawInput 触发按下和释放，覆盖新增、复制、删除确认、应用和撤销。
+结构测试另检验重排、缺少 lines 键、对白独立编辑、角色引用、重名冲突、原始转义和 64 位种子。
+本机实际样本测试只记录结构统计。新增角色、复制分镜和增加对白后回读，撤销后与源文档比较。
+
+cargo test --release --locked --features metrics storyboard_ -- --nocapture --test-threads=1
+test app::story::tests::storyboard_byte_exact_and_atomic ... ok
+test app::story::tests::storyboard_local_roundtrip ... story_local stories=1 panels=3 characters=2 lines=1 original=byte_exact single_field=match reorder=match duplicate_line_role=match undo=match submitted=0
+test app::story::tests::storyboard_pointer_apply_cancel_undo ... ok
+test app::story::tests::storyboard_probe_and_actor_limit ... ok
+test app::story::tests::storyboard_structure_limits_and_conflicts ... ok
+test app::story::tests::storyboard_structure_pointer_roundtrip ... ok
+test app::story::tests::storyboard_structure_raw_preservation ... ok
+test app::story::tests::storyboard_unknown_fields_and_invalid_data ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.05s
+
+隔离服务启动后进行常规回归和工作流目录检查
+test result: ok. 470 passed; 0 failed; 69 ignored; 0 measured; 0 filtered out; finished in 64.79s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 538 filtered out; finished in 0.77s
+
+窗口回放使用 --inspect <节点编号> --storyboard --probe --hidden，在分镜和侧栏间切换。
+每次打开前后比较源字节。显存覆盖前端窗口提交期间，排除后端、系统合成器、采样间隙。
+以下分别为项目示例和一份本地样本的读数。
+
+demo
+storyboard_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+storyboard_frames=8032
+probe: 8032 frames in 12.00s size=2160x1350 fps=669.2 p50_ms=1.38 p95_ms=2.28 p99_ms=2.87
+samples=8032 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_unchanged=true
+
+local
+storyboard_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+storyboard_frames=4799
+probe: 4799 frames in 12.00s size=2160x1350 fps=399.8 p50_ms=2.32 p95_ms=4.29 p99_ms=7.54
+samples=4799 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_unchanged=true
+
+cargo fmt --check 通过
+cargo clippy --release --locked --all-features --all-targets -- -D warnings 通过
+未验证同版插件的执行、布局规则或生成结果。
+普通发行版 SHA-256 9A416598CEB9820BA60687F07BADAEC3174F76D01F844D245E7912A0608093FE
+清理前后，分镜示例和渐变画布各自渲染 PNG 完全一致。

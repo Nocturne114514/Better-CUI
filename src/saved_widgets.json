@@ -1,0 +1,40 @@
+{
+  "H3ConcatManifest": {
+    "manifest_path":["STRING"], "manifest_json":["STRING",{"multiline":true}],
+    "output_dir":["STRING"], "filename":["STRING"], "delete_sources":["BOOLEAN"],
+    "verify":["BOOLEAN"], "skip_signature_check":["BOOLEAN"], "segment_dir":["STRING"]
+  },
+  "llama_cpp_instruct_adv": {
+    "preset_prompt":["COMBO"], "custom_prompt":["STRING",{"multiline":true}],
+    "system_prompt":["STRING",{"multiline":true}], "input_mode":["COMBO"],
+    "max_frames":["INT"], "video_size":["COMBO"], "seed":["INT"]
+  },
+  "llama_cpp_parameters": {
+    "max_tokens":["INT"], "top_k":["INT"], "top_p":["FLOAT"], "min_p":["FLOAT"],
+    "typical_p":["FLOAT"], "temperature":["FLOAT"], "repeat_penalty":["FLOAT"],
+    "frequency_penalty":["FLOAT"], "presence_penalty":["FLOAT"], "mirostat_mode":["INT"],
+    "mirostat_eta":["FLOAT"], "mirostat_tau":["FLOAT"], "image_min_tokens":["INT"], "image_max_tokens":["INT"]
+  },
+  "MMAudioMuxToSource": {
+    "source_video":["STRING"], "output_name":["STRING"], "audio_bitrate":["STRING"]
+  },
+  "MMAudioModelLoader": {"mmaudio_model":["COMBO"], "base_precision":["COMBO"]},
+  "MMAudioFeatureUtilsLoader": {
+    "vae_model":["COMBO"], "synchformer_model":["COMBO"], "clip_model":["COMBO"],
+    "mode":["COMBO"], "precision":["COMBO"]
+  },
+  "LayerUtility: ImageReel": {
+    "image1_text":["STRING"], "image2_text":["STRING"], "image3_text":["STRING"],
+    "image4_text":["STRING"], "reel_height":["INT"], "border":["INT"]
+  },
+  "LayerUtility: ImageReelComposit": {
+    "font_file":["COMBO"], "font_size":["INT"], "border":["INT"], "color_theme":["COMBO"]
+  },
+  "DLSS5NeuralRender": {
+    "style":["COMBO"], "intensity":["FLOAT"], "local_tone":["FLOAT"], "local_struct":["FLOAT"],
+    "output_view":["COMBO"], "output_mix":["FLOAT"], "gpu_gen":["COMBO"]
+  },
+  "DenoMiniMaxH3AccLoader": {"acc_lora":["COMBO"]},
+  "MiniMaxH3LoRACompatibilityLoaderT8Advanced": {"lora_name":["COMBO"], "strength_model":["FLOAT"]},
+  "PathchSageAttentionKJ": {"sage_attention":["COMBO"], "allow_compile":["BOOLEAN"]}
+}

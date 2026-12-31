@@ -1,0 +1,55 @@
+--- 改动前，同一插件目录 ---
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=12 inactive_only_types=11
+compiled=12/17 missing=23
+PASS files=17 graphs=28 nodes=495 links=541
+--- 改动后，用户图未排队 ---
+test app::tests::director_canvas_drag_apply_cancel_undo ... ok
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=155 connected=8 paste_and_undo=391
+test director::tests::director_create_matches_original_widget_slots ... ok
+test director::tests::director_duration_grid_and_reopen ... ok
+test director::tests::director_local_roundtrip ... director_local edited=1 other_workspaces=preserved submitted=0
+test director::tests::director_sync_mode_fps_prompt ... ok
+test director::tests::director_workspace_and_external_guard ... ok
+test result: ok. 229 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 70.38s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=12 inactive_only_types=11
+compiled=12/17 missing=23
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原版时间线和 Rust 保存回读 ---
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 224 filtered out; finished in 0.14s
+director_frames cases=2700 fps=6 upstream=match
+director-initial nodes=3 source=match browser_resaved=match
+director_ranges ends=[124, 214, 389] selection=[]
+director-edited nodes=3 source=match browser_resaved=match
+director_remount focus=2->0 restored=2 run_selection=unchanged
+director_ranges ends=[90, 265, 508] selection=[1, 2]
+--- 额外的 CPU 逐帧检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 217 filtered out; finished in 12.17s
+raster_exact=504
+--- 本机工作流，主图 ---
+ui=0.43/3.28 tessellate=0.20/0.69 raster=1.18/3.05 composite=0.00/0.00 present=1.10/1.98 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2708 frames in 12.00s size=2160x1350 fps=225.6 p50_ms=3.48 p95_ms=8.57 p99_ms=9.95
+samples=2708 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 本机工作流，分段导演台 ---
+ui=0.17/0.26 tessellate=0.12/0.19 raster=0.12/0.19 composite=0.00/0.00 present=1.25/2.13 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 6154 frames in 12.00s size=2160x1350 fps=512.7 p50_ms=1.87 p95_ms=2.99 p99_ms=3.85
+samples=6154 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- CUDA 合成扩散模型 ---
+sampling_frames=611 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.24/0.60 tessellate=0.13/0.17 raster=3.09/4.20 composite=0.00/0.00 present=0.91/1.78 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2628 frames in 12.00s size=2160x1350 fps=219.0 p50_ms=4.57 p95_ms=6.20 p99_ms=7.41
+samples=2628 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.82s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=11490
+--- 清理后复核 ---
+exe_sha256=406F5E095AF3ACA2DC6D18B60D9907A327F901ADA35E63FBA6D5E7242E786D92
+before_after_png=match sha256=325B828C59E34D606EA57D9D636691E0B870C807B898F8710499AF28550DB948

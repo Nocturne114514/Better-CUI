@@ -1,0 +1,50 @@
+2026-12-30  Better-CUI | CreateBoundingBoxes
+Windows x64，隔离 ComfyUI 0.45.0 CPU，前端 1.58.5，端口 18189。
+只提交合成布局示例，没有运行本机工作流或加载用户模型。复测步骤见 boxes.md。
+
+原版 Vue 节点实际鼠标事件，Rust 节点和放大草稿两种视图，逐步对照像素位置和元数据。
+另比较重存工作流和从 API 恢复的画布。旧动态提示词用例修正为像素宽高和 metadata。
+box_browser gestures=9 views=2 geometry=match metadata=match
+box_resaved api=match submitted=0
+box_roundtrip rust=match browser=match submitted=0
+dynamic_browser cases=104 fields=match template=match submitted=0
+dynamic_graph mode=boxes api=match submitted=0
+
+修改前后各执行一次。首框 (96,128,320,480) 移至 (160,32,320,480) 后，
+布局表由 [167,94,792,406] 变为 [42,156,667,469]。另核对其他框、标题、历史、文本预览。
+test app::box_editor::tests::box_layout_canvas_and_draft ... ok
+test app::box_editor::tests::box_layout_constraints_and_conflicts ... ok
+test app::partial_tests::box_layout_queue ... box_queue edited=false regions=3 bounds=match text=match preview=match history=match
+box_queue edited=true regions=3 bounds=match text=match preview=match history=match
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 607 filtered out; finished in 2.40s
+
+常规回归与目录快照。忽略项未计入常规通过数。
+test result: ok. 535 passed; 0 failed; 76 ignored; 0 measured; 0 filtered out; finished in 52.37s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 610 filtered out; finished in 0.30s
+
+普通发行版审计。17 个 JSON 的 SHA-256 集合在运行前后相同。
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+cargo fmt --check、全功能全目标 Clippy -D warnings 和 cargo build --release --locked 通过。
+发行版与测量版的两张截图分别逐字节一致。
+Better-CUI.exe SHA-256 7502633A08715936AFD100CCA465B23C7D4E662F5C341F9DEF3A507832398A71
+boxes.png SHA-256 19FFE6CFBD9955EEEDDBD9E5BEE935D8A4D878127FD8BBDA345337965ED823CA
+boxes-node.png SHA-256 7483639038EB2F269EA8EB8950044708D5047BE5E0A13D81147B739254BFE353
+
+隐藏窗口移动临时框的动画与构建同时进行。box_editor frames 表示 UI 调用，显存采样计数按提交帧。
+box_editor frames=9177 unchanged=true submitted=0
+retained=0 partial=9175 rows_drawn=3807981 total_rows=12387600
+window_max_ms=11.22 over_16_67_ms=0 raster_max_ms=3.02 acquire_max_ms=0.10 submit_max_ms=9.79
+probe: 9176 frames in 12.00s size=2160x1350 fps=764.6 p50_ms=1.20 p95_ms=2.00 p99_ms=2.40
+samples=9176 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+单独复测
+box_editor frames=12395 unchanged=true submitted=0
+retained=0 partial=12393 rows_drawn=5006685 total_rows=16731900
+window_max_ms=7.05 over_16_67_ms=0 raster_max_ms=2.13 acquire_max_ms=0.10 submit_max_ms=5.96
+probe: 12394 frames in 12.00s size=2160x1350 fps=1032.8 p50_ms=0.95 p95_ms=1.22 p99_ms=1.46
+samples=12394 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+两轮共 21,570 次 DXGI 前端进程采样，两项峰值 0 B。只覆盖所测场景与采样时刻，不含桌面合成和后端。
+隐藏窗口速度不代表显示器实际帧率。实际拖动在上方的独立指针用例中验证。

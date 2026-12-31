@@ -1,0 +1,51 @@
+--- 同一份内置 API 渐变样例，旧版与新版 ---
+Error: 找不到 nodes，请打开画布格式工作流
+required_missing=0 {}
+missing=0 {}
+compiled=6 · no submission
+gradient_json=byte_identical
+--- 原版导入和重开，合成图，无提交 ---
+api_import_browser graph=gradient nodes=6 links=5 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=subgraph nodes=4 links=2 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=preview-ports nodes=4 links=0 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=reroute-branches nodes=8 links=7 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=batch nodes=12 links=14 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=video nodes=13 links=15 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=collision nodes=4 links=1 layout=match wiring=match reopen=match export=match source=unchanged
+api_import_browser graph=empty nodes=0 links=0 layout=match wiring=match reopen=match export=match source=unchanged
+--- Rust 文件、编辑、合成预览、用户工作流内存转换 ---
+test api_import::tests::api_import_collision_and_literal ... ok
+test api_import::tests::api_import_dynamic_and_growing ... ok
+test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+test api_import::tests::api_import_unknown_and_rejected_links ... ok
+test app::output_tests::api_import_isolated_preview ... api_import_preview pixels=393216 rgb=match
+test app::output_tests::api_import_open_edit_paste_undo ... api_import_ui open=match edit=match save=match paste=match undo=match invalid=unchanged
+--- API 样例恢复画布后打开导出窗口 ---
+api_hidden=true
+api_preview nodes=6 outputs=1 paints=5524 submitted=0 unchanged=true
+retained=0 partial=0 rows_drawn=7457400 total_rows=7457400
+ui=0.39/0.71 tessellate=0.13/0.21 raster=1.36/2.42 composite=0.00/0.00 present=0.02/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 5524 frames in 12.00s size=2160x1350 fps=460.3 p50_ms=1.95 p95_ms=3.35 p99_ms=4.61
+samples=5524 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 59 节点原始工作流主画布 ---
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+ui=0.17/0.29 tessellate=0.15/0.39 raster=1.16/1.76 composite=0.00/0.00 present=0.02/0.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4190 frames in 7.00s size=2160x1350 fps=598.6 p50_ms=1.56 p95_ms=2.34 p99_ms=3.15
+single_scene=complete
+samples=4190 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 独立进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 339 filtered out; finished in 1.79s
+--- 原生绘制对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 317 filtered out; finished in 14.63s
+--- 隔离服务回归、工作流结构及编译 ---
+test result: ok. 335 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 73.41s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 清理缓存前后普通发行版 ---
+exe_sha256=F9DFD8EDA8ACAA8B0438F264D9DEDC754D014E3A97412B7A94E72774A4BA9C7A
+before_after_png=match sha256=F2AA18B46773DEC24F9435DC3EFBC91A4D233DB09D24B03056A4F32CC12C6F22

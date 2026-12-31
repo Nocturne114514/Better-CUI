@@ -1,0 +1,50 @@
+subgraph_image=384x256 seed=314160
+test app::tests::repair_requires_consistent_targets_and_undo_restores_input ... ok
+test app::tests::subgraph_edit_pixels ... subgraph_edit=packed pixels=393216 matched
+subgraph_edit=nested pixels=393216 matched
+subgraph_edit=inner-unpacked pixels=393216 matched
+subgraph_edit=unpacked pixels=393216 matched
+subgraph_promoted=120 pixels=393216 matched
+test app::tests::subgraph_pointer_and_navigation ... ok
+test app::tests::subgraph_promote_with_mouse ... ok
+test app::tests::subgraph_shared_definition_and_failure_rollback ... ok
+test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.44s
+output_index_audit repaired_copies=2 ports=4
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=1/17 missing=64
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+promoted nodes=6 source=match browser_resaved=match
+independent_subgraph_edits=4 matched promoted=120
+
+subgraph
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 606 frames in 12.02s size=2160x1350 fps=50.4 p50_ms=19.18 p95_ms=25.09 p99_ms=27.29
+samples=606 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+compat-promoted
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 417 frames in 12.02s size=2160x1350 fps=34.7 p50_ms=27.46 p95_ms=38.00 p99_ms=42.20
+samples=417 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+compat-nested
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 562 frames in 12.02s size=2160x1350 fps=46.8 p50_ms=20.26 p95_ms=27.97 p99_ms=32.62
+samples=562 peak_local_bytes=0 peak_nonlocal_bytes=0

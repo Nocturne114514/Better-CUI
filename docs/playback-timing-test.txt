@@ -1,0 +1,146 @@
+2026-12-30  Windows x64  预览暂停释放、视频间隔和显存复测
+本机硬件适配器包括 NVIDIA GeForce RTX 5060 Laptop GPU 和 Intel UHD Graphics。
+普通程序与计量程序独立构建。普通程序不记录逐帧时间。
+
+
+窗口测试
+  .\scripts\build-video.ps1 -FetchNasm -Metrics
+  生成横屏素材的命令见 portrait.md。30 秒、30 fps、H.264，静音。
+  SHA256 0A1D3939FA0A9C53FB14D76CD20EFDE9AE43BC7744CFE57597D75F62B9DDBA6B
+  BETTER_CUI_INTERNAL_ONLY=1  新版另启用 BETTER_CUI_VIDEO_TRACE=1
+  Better-CUI.exe --video-probe-hidden <本地素材> --full
+  每轮播放前独立解码尾帧作为参考，首帧等待从播放器请求开始。
+  显示窗口持续平移缩放，提交数与视频独立交付帧数分开统计。
+  历史上同片出现过 152.3 ms 长间隔，见 portrait-test.txt。此次四轮均未复现。
+
+横屏基线第一轮
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=92.1 max_gap_ms=37.1 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=0.0 max_expired_ms=0.0
+  probe: 21712 frames in 30.12s size=2160x1350 fps=720.9 p50_ms=1.37 p95_ms=2.24 p99_ms=3.39
+  samples=21712 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+横屏基线第二轮
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=102.6 max_gap_ms=36.8 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=2.3 max_expired_ms=1.2
+  probe: 26351 frames in 30.14s size=2160x1350 fps=874.4 p50_ms=1.01 p95_ms=2.00 p99_ms=3.11
+  samples=26351 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+横屏新版第一轮
+  lane=0 segment_first_max_ms=106.62 decode_next_max_ms=48.26 convert_max_ms=4.61
+  lane=1 segment_first_max_ms=105.51 decode_next_max_ms=47.51 convert_max_ms=4.47
+  lane_wait_first_ms=103.06 lane_wait_next_max_ms=40.70
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=103.9 max_gap_ms=36.2 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  max_hold_overrun_ms=2.87 max_buffering_per_gap_ms=1.60
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=1.6 max_expired_ms=1.6
+  window_max_ms=7.15 over_16_67_ms=0 raster_max_ms=3.27 acquire_max_ms=0.07 submit_max_ms=4.82
+  probe: 28438 frames in 30.13s size=2160x1350 fps=943.7 p50_ms=0.97 p95_ms=1.78 p99_ms=2.25
+  samples=28438 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+横屏新版第二轮
+  lane=0 segment_first_max_ms=115.26 decode_next_max_ms=64.19 convert_max_ms=5.73
+  lane=1 segment_first_max_ms=118.71 decode_next_max_ms=58.81 convert_max_ms=5.08
+  lane_wait_first_ms=94.29 lane_wait_next_max_ms=36.50
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=95.8 max_gap_ms=37.3 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  max_hold_overrun_ms=3.95 max_buffering_per_gap_ms=0.00
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=0.0 max_expired_ms=0.0
+  window_max_ms=11.38 over_16_67_ms=0 raster_max_ms=2.89 acquire_max_ms=0.07 submit_max_ms=8.05
+  probe: 26636 frames in 30.13s size=2160x1350 fps=884.1 p50_ms=1.03 p95_ms=1.89 p99_ms=2.48
+  samples=26636 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+examples/timing.mp4 基线，按平均帧长判定
+  video_complete=true display=320x176 preview=320x176 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=29.7 max_gap_ms=290.2 gaps_over_1_5_frames=5 max_loop_gap_ms=0.0
+  indexed_frames=21 variable=true
+  media_frames=21 loops=0 duration=2.490s muted=true
+  video_buffering_ms=0.0 max_expired_ms=0.0
+  probe: 3751 frames in 2.55s size=2160x1350 fps=1469.6 p50_ms=0.61 p95_ms=0.96 p99_ms=1.72
+  samples=3751 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+examples/timing.mp4 新版，按上一帧应显示时长判定
+  video_complete=true display=320x176 preview=320x176 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=25.6 max_gap_ms=290.0 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  max_hold_overrun_ms=1.62 max_buffering_per_gap_ms=0.00
+  indexed_frames=21 variable=true
+  media_frames=21 loops=0 duration=2.490s muted=true
+  video_buffering_ms=0.0 max_expired_ms=0.0
+  window_max_ms=2.21 over_16_67_ms=0 raster_max_ms=1.49 acquire_max_ms=0.08 submit_max_ms=1.51
+  probe: 3773 frames in 2.55s size=2160x1350 fps=1479.9 p50_ms=0.62 p95_ms=0.93 p99_ms=1.32
+  samples=3773 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+暂停、单帧与连续恢复
+  cargo test --release --locked --features metrics media:: -- --test-threads=1 --nocapture
+  test media::animation::tests::vhs_variable_delays_transparency_and_static_webp ... ok
+  test media::timing_tests::cadence_uses_previous_hold_and_separates_loop ... ok
+  test media::timing_tests::paused_seek_releases_and_resume_reopens_stream ... pause=retained single_frame=4 disconnected=true resume_pending=4,5 resume_paused=4
+  test result: ok. 18 passed; 0 failed; 1 ignored; 0 measured; 416 filtered out; finished in 4.59s
+
+外部软件解码专测
+  使用系统 FFmpeg 和 ffprobe。直接打开解码管道，不显示窗口，不按播放时钟限速。
+  cargo test --release --locked --features metrics external_pause_stops_after_one_frame -- --ignored --nocapture
+  首轮使用 examples/timing.mp4，第二轮使用以下合成 WebM。
+  ffmpeg -v error -n -hwaccel none -i examples/timing.mp4 -an -vf fps=25 -c:v libvpx-vp9 -threads 2 target/stutter-external.webm
+  第二轮运行前将 BETTER_CUI_TEST_VP9 设为 target/stutter-external.webm。
+  每个模式单独计量。samples 为测试进程，decoder_samples 为该模式的 FFmpeg 子进程。
+  启动期未登记及退出中的不可用样本单列。缺测、非零用量或没有有效子进程读数均不能通过。
+  测量范围不包括探测、封面、音频、桌面合成器、推理后端或采样间隙。
+
+avc
+  external playing=false frames=1 closed=true
+  samples=12 peak_local_bytes=0 peak_nonlocal_bytes=0
+  decoder_streams=1 terminating_skipped=2 starting_unavailable=0
+  decoder_samples=10 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+  external playing=true frames=21 closed=true
+  samples=44 peak_local_bytes=0 peak_nonlocal_bytes=0
+  decoder_streams=1 terminating_skipped=3 starting_unavailable=11
+  decoder_samples=30 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 434 filtered out; finished in 0.17s
+
+vp9
+  external playing=false frames=1 closed=true
+  samples=13 peak_local_bytes=0 peak_nonlocal_bytes=0
+  decoder_streams=1 terminating_skipped=2 starting_unavailable=0
+  decoder_samples=11 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+  external playing=true frames=63 closed=true
+  samples=85 peak_local_bytes=0 peak_nonlocal_bytes=0
+  decoder_streams=1 terminating_skipped=3 starting_unavailable=11
+  decoder_samples=71 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 434 filtered out; finished in 0.24s
+
+CUDA 子进程正对照
+  positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+隔离环境回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  将 BETTER_CUI_TEXT_WORKFLOWS 设为本机工作流目录，BETTER_CUI_SHOT_DETECT 设为 1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 428 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 90.55s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+
+  17 份工作流原始文件 SHA-256 集合一致，无用户工作流提交。独立推理测试 tiny_live_inference_roundtrip 未运行。
+
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 408 filtered out; finished in 16.48s
+
+  外部软件解码专测追加显存采样后又运行了 cargo fmt --check 和全目标 Clippy。
+  普通发行版 SHA-256 ed499cb405303d7858f759919e6080c067e75094506a3041ff51308dce73b095
+  清理前后本地 4K 查看器截图 SHA-256 a412522698f335a13d0e6947ca690ead4576bdbd8eb0c531768d42428d62e848

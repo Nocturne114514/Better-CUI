@@ -1,0 +1,47 @@
+LoRA Manager 跨图触发词和重名检查    Windows x64    2026-12-30
+普通发行版 SHA-256    54ED0FD86781C90D19B9C1031E000D23EDD90D14A4C5128384542E2F80A002C6
+docs/nested-triggers.png    0EDB6DBF2BA669F66C4ED6AB68651FEDE9F7C3245C272206C45435C14FF3B841
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  在另一窗口设置 BETTER_CUI_TEXT_WORKFLOWS 为工作流目录。可选的 BETTER_CUI_TEST_LORA_NAMES 指向 LoRA 目录。
+  $env:BETTER_CUI_TRIGGER_EXPORT = '1'
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  包括 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  test result: ok. 424 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 116.33s
+  test app::trigger_tests::compat_upstream_fixture_nested_triggers ... nested_triggers source=9:8:2:2 stale=discarded click=match manual_undo=match auto_undo=match output=(calibration:1.25) model=1.7500
+  test app::trigger_tests::nested_triggers_reject_runtime_overrides ... ok
+  test app::trigger_tests::nested_triggers_shared_and_disconnected ... ok
+  test models::library::tests::model_library_merged_collision ... ok
+  test models::library::tests::model_library_local_names ... real_lora_names=31 original_ambiguous=0 native_paths=match injected_collision=detected weights_read=0
+  library_entries=8 previews=7 strength_output=3.7500 trigger=(calibration:1.25), blue, mist
+  model_audit files=13 bindings=91 changed=67 unavailable=24 rejected=0 via_parent=6
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  仅运行隔离服务的合成模型与固定文本。未启动 18190 上的独立推理用例 tiny_live_inference_roundtrip。
+  17 份本机工作流 SHA-256 集合未变，不保存原件，不向后端提交。模型目录只读文件名，未加载任何个人权重。
+  目录重名测试使用内存中的附加选项。截图的 A/蓝色 #2.pt 是演示用下拉项，不会写入服务端。
+  前端直接点击触发词节点的同步按钮，核对两次历史操作。联动测试从加载器侧修改，再撤销一次。
+  BETTER_CUI_TRIGGER_EXPORT 只导出合成用例，拒绝覆盖 target/xlora-nested.json 和 target/xlora-view.png。
+
+原版路径对照
+  .\target\test-venv\Scripts\python.exe -B -s -X utf8 scripts/compat/trigger_paths.py
+  nested_browser=original loader=9:8:2 slot=2 toggle=10:6 sink=7 path=match
+  nested_browser=reopened loader=9:8:2 slot=2 toggle=10:6 sink=7 path=match
+  隔离服务不含 Manager 的 Vue 控件。这里只对照原版 graphToPrompt 里的节点、连线和实例路径。
+  触发词开关和权重由 Rust 编辑并经隔离后端实际执行，未验证所有第三方前端脚本。
+
+窗口与显存
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 402 filtered out; finished in 19.06s
+  cargo run --release --locked --features metrics -- target/xlora-nested.json --subgraph 0 --inspect 2 --models --server http://127.0.0.1:18189 --probe --hidden
+  本轮用同一构建的独立 metrics 副本运行。加载普通测试目录，未加截图中的额外重名条目。
+  model_entries=8 previews=7
+  ui=0.34/0.72 tessellate=0.16/0.31 raster=2.41/3.87 composite=0.00/0.00 present=0.04/0.33 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 3592 frames in 12.00s size=2160x1350 fps=299.3 p50_ms=3.06 p95_ms=5.01 p99_ms=5.91
+  samples=3592 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  清理 1.2 GiB 构建缓存，恢复普通发行版。用同一子图在普通模型目录重新渲染，清理前后截图 SHA-256 一致。
+  前端进程 DXGI 读数不含 Python、桌面合成器或浏览器，未覆盖采样间隔。窗口帧率不等于显示器刷新率。

@@ -1,0 +1,64 @@
+--- 改动前，同一插件目录 ---
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=13 inactive_only_types=11
+compiled=12/17 missing=24
+PASS files=17 graphs=28 nodes=495 links=541
+--- 改动后，用户图未排队 ---
+test app::tests::controls_local_files ... controls_local rtx=4 protected=1 easy=3 rgthree=1 skipped=0
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=155 connected=8 paste_and_undo=391
+test app::tests::rgseed_pointer_and_undo ... ok
+test app::tests::rgseed_submission_and_nested_paths ... ok
+test app::tests::rgseed_upstream ... ok
+test result: ok. 223 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 72.13s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=13 inactive_only_types=11
+compiled=12/17 missing=24
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 浏览器，原文件与重存文件 ---
+rgseed nodes=2 source=match browser_resaved=match
+rgseed_prequeue api=workflow=last steps=6 buttons=3 match
+--- 额外的 CPU 逐帧检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 10.85s
+raster_exact=504
+--- 本机工作流，主图 ---
+ui=0.41/1.05 tessellate=0.20/0.52 raster=1.22/2.62 composite=0.00/0.00 present=0.96/1.81 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3576 frames in 12.00s size=2160x1350 fps=297.9 p50_ms=3.35 p95_ms=5.68 p99_ms=6.63
+samples=3576 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- SDXL 实际采样 ---
+sampling_frames=1486 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":5219016704,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,384,512,3]}
+ui=0.90/1.76 tessellate=0.21/0.38 raster=2.84/5.07 composite=0.00/0.00 present=0.93/1.92 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2099 frames in 12.00s size=2160x1350 fps=174.9 p50_ms=5.57 p95_ms=8.25 p99_ms=12.85
+samples=2099 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- SDXL 原版重跑 ---
+checkpoint nodes=10 source=match browser_resaved=match
+reference backend {'device': 'cuda:0', 'unet': 8, 'decoder': 1, 'cuda_allocated': 5219016704, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 384, 512, 3]}
+device=cuda rgb_pixels=196608 changed=0 max_delta=0 mean=0.000000
+--- CUDA 合成扩散模型 ---
+sampling_frames=572 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.23/0.57 tessellate=0.12/0.21 raster=3.20/4.62 composite=0.00/0.00 present=0.87/1.86 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2596 frames in 12.01s size=2160x1350 fps=216.2 p50_ms=4.58 p95_ms=6.86 p99_ms=8.55
+samples=2596 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.80s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=8271
+--- PNG 原图元数据 ---
+png_prompt_workflow seed=match sampler_link=match loader=match
+--- 首次超时、预热后复测、原版独立重跑 ---
+[INFO] Prompt executed in 302.97 seconds
+[INFO] Prompt executed in 7.87 seconds
+[INFO] Prompt executed in 6.82 seconds
+--- 首次冷启动，超时不计通过 ---
+sampling_frames=65556 received=0 metadata=0 presented_previews=0 progress=0 final_visible=false
+--- 仅调整时限后的离线回归 ---
+test result: ok. 189 passed; 0 failed; 35 ignored; 0 measured; 0 filtered out; finished in 0.57s
+--- 清理后复核 ---
+exe_sha256=58006D304121CF327383BDDDB042421527ABBB70C6A3B3DE2A9EAAC8FAE617A4
+before_after_png=match sha256=95C5A66859D0DEE4E45B50B0E8D5DDBB71D67AEA115B484A628516D82E493B00

@@ -1,0 +1,66 @@
+1024×1024 SDXL 出图与静态查看器    Windows x64    2026-12-30
+普通发行版 SHA-256    CE3AA514F78DB5D17EF4C8C4337A3F663FBE2FD1C84BFC042DF53ECEA95A6041
+docs/sdxl-pixels.png    76DD8F2368243F1DAB9C15FAE139D30FD8607AC43D6A79CD0D235CB7C7F7EF9F
+
+一、隔离 CUDA 推理与原版对照
+  .\target\test-venv\Scripts\python.exe -B -s -X utf8 scripts/compat/checkpoint_local.py $source --cuda $cuda --megapixel
+  $source 为单个本地 SDXL 权重，$cuda 为隔离的 CUDA Python 依赖目录。仅运行项目自带的固定种子静物图。
+  18189 和 18190 都应空闲。脚本拒绝覆盖同名产物，重跑前请保留或移走两份 checkpoint-1024 文件。
+  此次推理在加入查看器实际像素按钮和最后一步失败退出处理前完成，第二节用此次出图验收新版查看器。
+  前端使用隐藏的真实窗口，走正常像素提交。原版浏览器独立转换执行图并经同一后端再次采样。
+  sequential_copy bytes=6938047466 sha256=match seconds=71.31
+  sampling_frames=4935 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+  preview_size=512x512
+  exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=349
+  backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":5222424576,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+  ui=0.64/1.17 tessellate=0.16/0.29 raster=1.85/5.48 composite=0.00/0.00 present=0.04/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 5042 frames in 17.25s size=2160x1350 fps=292.3 p50_ms=2.88 p95_ms=6.83 p99_ms=9.47
+  samples=5042 peak_local_bytes=0 peak_nonlocal_bytes=0
+  checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+  checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+  checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+  native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+  exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+  nested_png workflow=match execution=match full_resolution=decoded
+  reference backend {'device': 'cuda:0', 'unet': 8, 'decoder': 1, 'cuda_allocated': 5220065280, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+  device=cuda rgb_pixels=1048576 changed=0 max_delta=0 mean=0.000000
+  temporary_model=removed backend=stopped
+  原始出图 SHA-256    98DF41FB8FC708D06E438BC7B33DD74DF451E9856218DBF64D3E40AD009D4DEC
+  原始样例图及其执行数据只用于校验，交付目录仅保留查看器截图。校验后清理临时出图和工作流。
+
+二、实际像素查看与窗口提交
+  .\target\release\Better-CUI.exe --preview target/checkpoint-1024-result.png --viewer --actual-size --render target/pixels.png
+  .\target\test-venv\Scripts\python.exe -B -s scripts/compat/actual_pixels.py target/checkpoint-1024-result.png target/pixels.png
+  以视口左右背景确定裁切范围，所有可见 RGB 像素与原图逐个比对，窗口外像素不参与。
+  viewer_origin=208,43 source_top=105 rows=814 visible_rgb_pixels=833536 changed=0
+  cargo run --release --locked --features metrics -- --preview target/checkpoint-1024-result.png --viewer --actual-size --probe --hidden
+  本次使用独立复制的同构建 metrics 程序，以免覆盖普通发行版。数字按窗口物理像素计算。
+  actual_size_frames=239937 total=239937
+  retained=237812 partial=0 rows_drawn=2868750 total_rows=323914950
+  ui=0.02/0.02 tessellate=0.01/0.01 raster=0.01/0.01 composite=0.00/0.00 present=0.01/0.01 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 239937 frames in 12.00s size=2160x1350 fps=19994.4 p50_ms=0.04 p95_ms=0.06 p99_ms=0.42
+  samples=239937 peak_local_bytes=0 peak_nonlocal_bytes=0
+  239,937 次提交中有 237,812 次复用上一帧，实际重绘 2,125 帧。总帧率不能用作全帧重绘速度。
+  同一窗口的模拟 DPI 输入为 100%、125%、150%、175%、200%，逐像素检查 257×97 棋盘格。
+  5001×17 静态图片用来验证旧缩略解码结果被丢弃，回到适应时释放额外大图。
+  test gallery::tests::pixels_follow_monitor_and_pan ... ok
+  test gallery::tests::actual_size_supersedes_pending_thumbnail_and_releases_on_fit ... ok
+
+三、隔离回归与只读检查
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一窗口将 BETTER_CUI_TEXT_WORKFLOWS 指向本机工作流目录，BETTER_CUI_SHOT_DETECT 设为 1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  test app::partial_tests::partial_local_audit ... branch_groups files=17 compiled=13 multiple=7 partial_multiple=1 submitted=0
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  test result: ok. 419 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 100.29s
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份原件的 SHA-256 集合未变，未提交用户的工作流。tiny_live_inference_roundtrip 单独使用 18190，本轮未运行。
+  .\target\test-venv\Scripts\python.exe -B -s -X utf8 scripts/compat/checkpoint_tests.py -v
+  Ran 5 tests in 0.046s
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 397 filtered out; finished in 15.80s
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  DXGI 读数只覆盖前端进程，不包括模型、桌面合成和浏览器。窗口帧率不等于显示器刷新率。
+  清理 release 缓存后检查发行版 SHA-256，重新离屏渲染的 PNG 与文档截图哈希一致。

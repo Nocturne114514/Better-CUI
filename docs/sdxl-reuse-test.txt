@@ -1,0 +1,135 @@
+Windows x64 / ComfyUI 0.45.0 / SDXL 1024x1024 / seed 12345 / 8 steps / isolated localhost
+Rust native window + CPU preview + 1:1 viewer + PNG upload + selected branch + independent browser submission
+Build directory G:/Cache/Better-CUI/cargo
+release SHA256=D6CAFB567D4D3803E84F611AECEF00DCC267F8FF16CEF1BE99F5A366674C6A47
+
+A. Dynamic CFG, reserve_vram=1.0, before the node ETA change
+metrics SHA256=817E9634FD7997D45C4DAB21155BB573E24269FA1BC8F6801A089ACB0D95EF88
+checkpoint_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=76094 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x512
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=25441
+backend={"device":"cuda:0","unet":15,"decoder":1,"cuda_allocated":5222424576,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+viewer_buffer_pixels=1048576 rgb_mismatches=0
+reuse_branch_nodes=2 submissions=2 reload_rgb_exact=1048576
+exposed_probe depth=0 visible_mesh_frames=1
+retained=2156 partial=2 rows_drawn=102894746 total_rows=105806250
+window_max_ms=140.26 over_16_67_ms=218 raster_max_ms=81.58 acquire_max_ms=0.18 submit_max_ms=7.39
+slowest_1pct_mean_ms n=784 gap=16.882 ui=1.013 multiline=0.075 tessellate=0.374 raster=15.087 acquire=0.000 present=0.322 submit=0.056 query=0.261 outside=0.087
+slow_frame index=76212 elapsed_ms=393689.50 gap_ms=140.261 ui=53.275 tessellate=0.035 raster=17.119 acquire=0.000 present=25.571 submit=0.026 query=25.510 outside=44.261
+slow_frame index=62934 elapsed_ms=309796.11 gap_ms=122.805 ui=0.554 tessellate=0.334 raster=73.787 acquire=0.000 present=48.117 submit=0.264 query=47.849 outside=0.013
+slow_frame index=62937 elapsed_ms=309988.63 gap_ms=118.299 ui=0.711 tessellate=0.283 raster=81.582 acquire=0.000 present=35.702 submit=0.065 query=35.632 outside=0.021
+multiline_ms p50=0.002 p95=0.099 p99=0.121
+ui=0.35/0.66 tessellate=0.20/0.36 raster=4.18/8.45 composite=0.00/0.00 present=0.04/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.08 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 78375 frames in 394.40s size=2160x1350 fps=198.7 p50_ms=4.84 p95_ms=9.47 p99_ms=13.12
+samples=78375 peak_local_bytes=0 peak_nonlocal_bytes=0
+checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 16, 'decoder': 1, 'cuda_allocated': 5219219968, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+device=cuda rgb_pixels=1048576 changed=448216 max_delta=29 mean=0.201424
+ValueError: Pixel mismatch
+isolated_upload=byte_match file_bytes=1564412
+api_nodes=10 rgb_sha256=2e6077998dddfcaa0f8fd6517389ea8dce8cc0b8211baecad8f7c9d6d18cfed5 stats={"device": "cuda:0", "unet": 15, "decoder": 1, "cuda_allocated": 5222424576, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+api_nodes=2 rgb_sha256=2e6077998dddfcaa0f8fd6517389ea8dce8cc0b8211baecad8f7c9d6d18cfed5 stats=-
+api_nodes=10 rgb_sha256=384bce2c913990bbb0a1761cf58bb58bcba731791f0e0d97de00f903b00bc80a stats={"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 5219219968, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+result.png SHA256=9B7ADD4C213FF6AC6B42F197214476913761EF44003886DDA8540CA4503EF46E
+workflow.json SHA256=5ADCB051AFA1369CDFE57B6721308B5E83FD43941B4E7153CFFB7AEFD7E7405A
+sequential_copy bytes=6938047466 sha256=match seconds=71.31
+BCUI_INFERENCE {"device": "cuda:0", "unet": 15, "decoder": 1, "cuda_allocated": 5222424576, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[INFO] Prompt executed in 392.17 seconds
+[INFO] Prompt executed in 0.19 seconds
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 5219219968, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[INFO] Prompt executed in 343.94 seconds
+temporary_model=removed backend=stopped
+
+B. Split CFG, reserve_vram=4.0, node ETA enabled
+metrics SHA256=BE1FF66E4B81E963E1C57198CD455B8BE0E8C3DEC6C7E18D9A7845E3D291BD97
+checkpoint_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=6724 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+numbered_steps=8 node_estimates=6
+preview_size=512x512
+exposed_parent=11 live=11:12:3 final=11:5 both_presented=true progress_frames=1147
+backend={"device":"cuda:0","unet":16,"decoder":1,"cuda_allocated":2295740928,"split_cfg":true,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,1024,1024,3]}
+viewer_buffer_pixels=1048576 rgb_mismatches=0
+reuse_branch_nodes=2 submissions=2 reload_rgb_exact=1048576
+exposed_probe depth=0 visible_mesh_frames=2
+retained=2363 partial=3 rows_drawn=9263474 total_rows=12455100
+window_max_ms=21.83 over_16_67_ms=1 raster_max_ms=11.66 acquire_max_ms=0.13 submit_max_ms=6.97
+slowest_1pct_mean_ms n=93 gap=9.174 ui=0.674 multiline=0.026 tessellate=0.254 raster=7.849 acquire=0.000 present=0.177 submit=0.153 query=0.019 outside=0.220
+slow_frame index=6856 elapsed_ms=26005.95 gap_ms=21.834 ui=1.250 tessellate=0.043 raster=2.526 acquire=0.000 present=0.071 submit=0.022 query=0.013 outside=17.944
+multiline_ms p50=0.002 p95=0.075 p99=0.111
+ui=0.31/0.58 tessellate=0.19/0.32 raster=1.98/5.50 composite=0.00/0.00 present=0.04/0.09 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 9226 frames in 26.48s size=2160x1350 fps=348.4 p50_ms=2.59 p95_ms=6.21 p99_ms=7.88
+samples=9226 peak_local_bytes=0 peak_nonlocal_bytes=0
+checkpoint-1024-native-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-rust-pack nodes=10 source=match browser_resaved=match
+checkpoint-1024-fixed nodes=10 source=match browser_resaved=match
+native_preview=stale source=11:3 repaired=11:12:3 undo=match browser_reopened=match
+exposed_browser source=11:12:3,11:5 rust_reopened=match independent_api=match
+nested_png workflow=match execution=match full_resolution=decoded
+reference backend {'device': 'cuda:0', 'unet': 16, 'decoder': 1, 'cuda_allocated': 2250522624, 'split_cfg': True, 'unet_device': 'cuda:0', 'decoder_device': 'cuda:0', 'shape': [1, 1024, 1024, 3]}
+device=cuda rgb_pixels=1048576 changed=0 max_delta=0 mean=0.000000
+isolated_upload=byte_match file_bytes=1563692
+api_nodes=10 rgb_sha256=384bce2c913990bbb0a1761cf58bb58bcba731791f0e0d97de00f903b00bc80a stats={"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2295740928, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+api_nodes=2 rgb_sha256=384bce2c913990bbb0a1761cf58bb58bcba731791f0e0d97de00f903b00bc80a stats=-
+api_nodes=10 rgb_sha256=384bce2c913990bbb0a1761cf58bb58bcba731791f0e0d97de00f903b00bc80a stats={"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2250522624, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+result.png SHA256=CC4859B4FD35E60FBB4EB20585FADCC869D1D51A2457ED0E3288FC8FADFAE611
+workflow.json SHA256=EF572AE775F0CF4F0B819A76D463DF7F2CCE51FE8FB87DC8790AA169206E54F3
+sequential_copy bytes=6938047466 sha256=match seconds=71.88
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2295740928, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[INFO] Prompt executed in 25.42 seconds
+[INFO] Prompt executed in 0.13 seconds
+BCUI_INFERENCE {"device": "cuda:0", "unet": 16, "decoder": 1, "cuda_allocated": 2250522624, "split_cfg": true, "unet_device": "cuda:0", "decoder_device": "cuda:0", "shape": [1, 1024, 1024, 3]}
+[INFO] Prompt executed in 31.35 seconds
+temporary_model=removed backend=stopped
+
+Rust release checks (metrics enabled)
+test result: ok. 603 passed; 0 failed; 88 ignored; 0 measured; 0 filtered out; finished in 48.28s
+running 6 tests
+test app::execution::tests::progress_instance_click_and_back ... ok
+test app::reuse_probe::tests::reuse_branch_rejects_extra_model_or_wrong_source ... ok
+test app::reuse_probe::tests::reuse_buffer_checks_origin_clip_and_rgb ... ok
+test backend::steps::tests::node_eta_routes_explicit_id_and_keeps_fractional_fallback ... ok
+test backend::steps::tests::node_eta_skips_startup_handles_duplicate_jump_and_restart ... ok
+test native::checks::progress_pixels_reset_on_finish ... progress_pixels=[90, 270, 90, 0]
+ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 685 filtered out; finished in 0.09s
+timeline_audit invalid=1 distinct_drafts=1
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+output_index_audit repaired_copies=2 ports=4
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+Expected invalid configuration errors
+Error: 仅 checkpoint-1024 可附加 --reuse-input
+Error: 推理测量需要 Windows 和 --features metrics
+checkpoint_local.py: error: --split-cfg requires --megapixel
+checkpoint_local.py: error: --reuse-input requires --megapixel
+checkpoint_local.py: error: --reserve-vram requires a non-negative finite value
+checkpoint_local.py: error: --reserve-vram requires a non-negative finite value
+
+Python fixture checks
+test_backend_fingerprint_is_not_an_input (__main__.StagingTests.test_backend_fingerprint_is_not_an_input) ... ok
+test_bad_copy_does_not_publish_config (__main__.StagingTests.test_bad_copy_does_not_publish_config) ... ok
+test_empty_or_no_space (__main__.StagingTests.test_empty_or_no_space) ... ok
+test_reuse_requires_exactly_one_original_file (__main__.StagingTests.test_reuse_requires_exactly_one_original_file) ... ok
+test_single_file_and_no_replacement (__main__.StagingTests.test_single_file_and_no_replacement) ... ok
+test_split_requires_two_reports_and_the_expected_batch_count (__main__.StagingTests.test_split_requires_two_reports_and_the_expected_batch_count) ... ok
+test_unrelated_png_even_with_identical_pixels (__main__.StagingTests.test_unrelated_png_even_with_identical_pixels) ... ok
+Ran 7 tests in 0.112s
+OK

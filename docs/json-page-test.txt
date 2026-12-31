@@ -1,0 +1,45 @@
+--- 当前发行版，合成图和本机只读测试 ---
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=150 connected=7 paste_and_undo=387
+test app::tests::json_page_body_history_and_ports ... ok
+test multiline::tests::json_page_schema_and_parse_limits ... ok
+test result: ok. 210 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 61.31s
+catalog_audit blocked=6 no_output=1 other_errors=0 incompatible=1 required_types=27 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=9/17 missing=38
+--- 新版无窗口 CPU 对照 ---
+raster_graphs=28 exact_rgba_frames=504
+camera_stage=ui path=retained p50_us=723 p95_us=4578
+camera_stage=tessellate path=retained p50_us=221 p95_us=432
+camera_stage=raster_pack path=retained p50_us=1746 p95_us=3391
+camera_stage=composite path=retained p50_us=0 p95_us=0
+retained_workflow_exact=644 pixels=1877904000
+phase=camera path=retained frames=168 p50_us=3001 p95_us=7366 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 11.18s
+--- 离线示例 ---
+ui=0.16/0.30 tessellate=0.06/0.10 raster=0.77/1.31 composite=0.00/0.00 present=0.76/1.49 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.75/1.48 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 5644 frames in 12.00s size=2160x1350 fps=470.3 p50_ms=1.95 p95_ms=3.26 p99_ms=4.31
+samples=5644 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 本机工作流主图，仅绘制 ---
+ui=2.25/3.89 tessellate=0.36/0.78 raster=2.46/3.62 composite=0.00/0.00 present=0.92/1.74 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.91/1.72 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 1735 frames in 12.00s size=2160x1350 fps=144.6 p50_ms=6.35 p95_ms=9.34 p99_ms=16.86
+samples=1735 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 独立 CUDA，合成模型 ---
+sampling_frames=594 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.29/0.66 tessellate=0.13/0.23 raster=3.59/5.94 composite=0.00/0.00 present=0.84/1.70 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.83/1.68 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 2299 frames in 12.01s size=2160x1350 fps=191.5 p50_ms=5.13 p95_ms=8.03 p99_ms=9.52
+samples=2299 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 210 filtered out; finished in 0.80s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理后复核 ---
+exe_sha256=707ED941D35D0A2CC8BA268BD92A0F74323E6DE5B2A043C188B080111C1DB223
+before_after_png=match sha256=4FE12886B34CA113BD92D3D6A050280E256DD5A90C8F17381E656342A4AE3E16

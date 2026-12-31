@@ -1,0 +1,150 @@
+"""仅供隔离服务加载。上游类处理参数和加载，自建的微型模型只用于检查数值。"""
+from typing import Any, List, Dict, Optional
+import folder_paths
+from PIL import Image, ImageDraw
+from server import PromptServer
+from aiohttp import web
+from types import SimpleNamespace
+from pathlib import Path
+import logging
+import inspect
+import os
+import json
+import re
+import torch
+import comfy.sd
+import comfy.utils
+import comfy.model_patcher
+import safetensors.torch
+from comfy_api.latest import io
+
+logger = logging.getLogger(__name__)
+
+icons = {"Comfyroll/Utils/Logic": "Comfyroll/Utils/Logic"}
+note = "Split text for compatibility tests"
+# UPSTREAM
+
+any_type = AnyType("*")
+device = torch.device("cpu")
+# 每份文件都只含两个 1×1 的秩一因子。不同的乘数让同尺寸的错误选项也能被前向测试发现。
+library = Path(__file__).with_name("fixture_library")
+files = {}
+records = []
+for i, (name, words) in enumerate([
+    ("unit", ["calibration"]),
+    ("Studio/蓝色 #2", ["blue, sky", "mist"]),
+    ("Studio/Amber", ["warm"]),
+    ("Paper/Ink", ["ink"]),
+    ("Paper/Soft light", ["paper"]),
+    ("Paper/Graphite", ["graphite"]),
+    ("Studio/Sage", ["sage"]),
+    ("No preview", []),
+]):
+    file = library / (name + ".safetensors")
+    file.parent.mkdir(parents=True, exist_ok=True)
+    safetensors.torch.save_file({
+        "lora_unet_proj.lora_up.weight": torch.ones(1, 1) * (i + 1),
+        "lora_unet_proj.lora_down.weight": torch.ones(1, 1)
+    }, str(file))
+    if words:
+        # 完全合成的色卡，可验证路径转义、WebP 解码和缩略图裁切。
+        rgb = [(100, 93, 201), (32, 114, 200), (195, 102, 42), (40, 63, 98),
+               (168, 91, 129), (65, 76, 96), (33, 121, 103)][i]
+        img = Image.new("RGB", (240, 180), rgb)
+        draw = ImageDraw.Draw(img)
+        for j in range(6):
+            c = tuple(round(v * (0.42 + j * 0.09)) for v in rgb)
+            draw.polygon([(0, 55+j*19), (240, 135-j*18), (240, 180), (0, 180)], fill=c)
+        draw.ellipse((28+i*19, 21, 76+i*19, 69), fill=(254, 222, 170))
+        img.save(file.with_suffix(".preview.png"))
+    # 旧版标签在加载时移除目录；夹具使用唯一的文件名，同时覆盖两种解析方式。
+    files[name] = files[file.stem] = (str(file), words)
+    # 推荐值故意包含字符串、负数、独立 CLIP 和空响应。索引只指向这里生成的权重。
+    tips = {"Paper/Ink": {"strength": "0.625", "clip_strength": -0.25},
+            "Studio/蓝色 #2": {"strength": -0.5, "clipStrength": "0.35"}}
+    records.append({"file_name": file.stem, "file_path": str(file),
+                    "usage_tips": json.dumps(tips[name]) if name in tips else "",
+                    "civitai": {"trainedWords": words}})
+folder_paths.add_model_folder_path("loras", str(library))
+
+
+class FixtureScanner:
+    def get_model_roots(self):
+        return [str(library)]
+
+    async def get_cached_data(self):
+        return SimpleNamespace(raw_data=records)
+
+
+service = LoraService()
+service.scanner = FixtureScanner()
+controller = LoraRoutes()
+controller.service = service
+PromptServer.instance.routes.get("/api/lm/loras/get-trigger-words")(controller.get_lora_trigger_words)
+PromptServer.instance.routes.get("/api/lm/loras/usage-tips-by-path")(controller.get_lora_usage_tips_by_path)
+
+# 只验证不带管理页面状态的原版查询。管理页筛选等依赖完整插件的分支另测。
+query = ModelQueryHandler()
+query._service = BaseModelService()
+query._service.scanner = service.scanner
+query._logger = logger
+PromptServer.instance.routes.get("/api/lm/loras/relative-paths")(query.get_relative_paths)
+
+
+def _find_missing_loras(names):
+    return [name for name in names if name not in files]
+
+
+def get_lora_info_absolute(name):
+    return files[name]
+
+
+def get_lora_info(name):
+    # Stacker 对外传库内相对路径，Loader 再按服务配置解析绝对路径。
+    absolute, words = files[name]
+    return str(Path(absolute).relative_to(library)), words
+
+
+class UnitModel:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {}}
+
+    RETURN_TYPES = ("MODEL",)
+    FUNCTION = "create"
+
+    def create(self):
+        m = torch.nn.Module()
+        m.diffusion_model = torch.nn.Module()
+        m.diffusion_model.proj = torch.nn.Linear(1, 1, bias=False, device=device)
+        m.diffusion_model.proj.weight.data.fill_(1.0)
+        m.model_config = SimpleNamespace(unet_config={})
+        return (comfy.model_patcher.ModelPatcher(m, device, device),)
+
+
+class UnitRead:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"model": ("MODEL",)}}
+
+    RETURN_TYPES = ("STRING",)
+    FUNCTION = "read"
+
+    def read(self, model):
+        # 走 ComfyUI 的真实权重合并和 torch 前向路径，末尾移除补丁以便重复执行。
+        try:
+            m = model.patch_model(device_to=device)
+            y = m.diffusion_model.proj(torch.ones(1, 1, device=device)).item()
+            return (f"{y:.4f}",)
+        finally:
+            model.unpatch_model(device_to=device)
+
+
+NODE_CLASS_MAPPINGS = {
+    "TextToList": TextToList, "CR Text Input Switch": CR_TextInputSwitch,
+    "easy promptList": promptList, "ShowText|pysssss": ShowText,
+    LoraStackerLM.NAME: LoraStackerLM, LoraStackCombinerLM.NAME: LoraStackCombinerLM,
+    LoraLoaderLM.NAME: LoraLoaderLM, TriggerWordToggleLM.NAME: TriggerWordToggleLM,
+    "BCUI_UnitModel": UnitModel, "BCUI_UnitRead": UnitRead,
+}
+

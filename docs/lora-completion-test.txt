@@ -1,0 +1,91 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / LoRA Manager 6d3f82976fd140499bcb000a3c078dbd31d98898
+cargo.build-dir=G:/Cache/Better-CUI/cargo
+release SHA256=11c4f2000482d79216ab6552925de15fb73e93baf8eb50c6fd52a228504fbcb3
+meter SHA256=4d905113ad7b83ce5158e236100ab9bf4e9eaef01ec9fc23935399f1b941b6cd
+release and meter PNG SHA256=68874697af3024068e9607b633e2b3a2979ab69c757573e6c262eeca86b78036
+
+lora_manager_original cases=9 query=match inserts=match caret=match
+lora_manager_merge order=b,a,c retained_precision=true muted_preserved=true
+Isolated CPU fixture + local read-only tests final build:
+test app::completion_tests::lora_completion_background_window ... ok
+test app::completion_tests::lora_completion_controlled_forward ... lora_completion_forward expected=15.7500 observed=15.7500 muted_active=false enabled_delta=7
+test app::completion_tests::lora_completion_escape_click_and_refresh ... ok
+test app::completion_tests::lora_completion_keyboard_accept_apply_undo ... ok
+test app::completion_tests::lora_completion_local_graphs ... local_lora_completion files=17 loaders=12 original_rows=66 unchanged=true undo=match submitted=0
+test app::completion_tests::lora_completion_popup_focus_and_linked_input ... ok
+test app::trigger_tests::compat_upstream_fixture_lora_list ... lora_list_backend model=9.7800 loaded=<lora:蓝色 #2:1.0> <lora:Amber:1.0> <lora:蓝色 #2:1.0> <lora:Amber:0.28> <lora:unit:0.94:0.44>
+test app::trigger_tests::compat_upstream_fixture_lora_stack ... lora_stack model=8.7500 words=blue, sky, mist, warm, blue, sky, mist, (calibration:1.25) loaded=<lora:蓝色 #2:1.0> <lora:Amber:1.0> <lora:蓝色 #2:1.0> <lora:unit:0.75:0.5>
+test extensions::tests::lora_completion_preserves_loaded_order ... ok
+test extensions::tests::lora_text_roundtrip_and_invalid_drafts ... ok
+test extensions::tests::lora_weight_local_workflows ... lora_weight_local files=6 nodes=12 reordered=3 rows=66
+test models::completion::tests::lora_completion_limits_collisions_and_duplicates ... large_catalog=20000 visible_limit=100 first=exact
+test models::completion::tests::lora_completion_original_insertion ... rust_lora_completion cases=9 queries=match inserts=match caret=match
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 694 filtered out; finished in 4.27s
+Before focus fix: hidden window closed the menu; first probe rejected, no samples retained.
+After focus fix:
+PASS files=77 graphs=88 nodes=456 links=406
+test result: ok. 625 passed; 0 failed; 94 ignored; 0 measured; 0 filtered out; finished in 35.05s
+clippy release all-targets all-features -D warnings:     Finished `release` profile [optimized] target(s) in 1m 27s
+cargo fmt --all -- --check OK
+offline catalog=1176 audit unchanged before/after, original workflow hashes unchanged
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+compiled=12/17
+PASS files=17 graphs=28 nodes=495 links=541
+
+loader
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4028 unchanged=true submitted=0
+lora_suggestions=6 suggestion_paints=4028
+window_max_ms=8.79 over_16_67_ms=0 raster_max_ms=6.20 acquire_max_ms=0.15 submit_max_ms=1.86
+probe: 4028 frames in 12.00s size=2160x1350 fps=335.7 p50_ms=2.71 p95_ms=4.30 p99_ms=5.27
+samples=4028 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+stacker
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3920 unchanged=true submitted=0
+lora_suggestions=2 suggestion_paints=3920
+window_max_ms=8.79 over_16_67_ms=0 raster_max_ms=6.50 acquire_max_ms=0.07 submit_max_ms=1.51
+probe: 3920 frames in 12.00s size=2160x1350 fps=326.6 p50_ms=2.90 p95_ms=4.28 p99_ms=6.02
+samples=3920 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+startup
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3817 unchanged=true submitted=0
+lora_suggestions=3 suggestion_paints=3817
+window_max_ms=10.61 over_16_67_ms=0 raster_max_ms=7.05 acquire_max_ms=0.15 submit_max_ms=1.59
+probe: 3817 frames in 12.00s size=2160x1350 fps=318.0 p50_ms=2.89 p95_ms=4.73 p99_ms=6.68
+samples=3817 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+nine
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4374 unchanged=true submitted=0
+lora_suggestions=3 suggestion_paints=4374
+window_max_ms=12.57 over_16_67_ms=0 raster_max_ms=8.59 acquire_max_ms=0.14 submit_max_ms=3.04
+probe: 4374 frames in 12.00s size=2160x1350 fps=364.4 p50_ms=2.63 p95_ms=4.17 p99_ms=5.90
+samples=4374 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+reordered
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3143 unchanged=true submitted=0
+lora_suggestions=3 suggestion_paints=3143
+window_max_ms=12.45 over_16_67_ms=0 raster_max_ms=9.39 acquire_max_ms=0.09 submit_max_ms=5.36
+probe: 3143 frames in 12.00s size=2160x1350 fps=261.9 p50_ms=3.48 p95_ms=5.98 p99_ms=7.71
+samples=3143 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+windows=5 samples=19282 peak_local_bytes=0 peak_nonlocal_bytes=0 over_16_67_ms=0 submitted=0

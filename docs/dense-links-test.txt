@@ -1,0 +1,125 @@
+2026-12-30 Windows x64 / optimized CPU renderer / 2160 x 1350, 150% DPI
+1,000 nodes / 966 long crossings fixture SHA256 A615091AD6EFB20E75FE6E9CFABAADD37EDB7C87B54940DB83F368707A2D7240
+
+cargo test --release --locked --features metrics -- dense_links long_crossings minimap --test-threads=1 --nocapture
+test canvas::dense::tests::dense_links_alpha_order ... ok
+test canvas::dense::tests::dense_links_scan_matches_distance ... dense_links distance_samples=251940 max_alpha_error=1
+test native::checks::dense_links_against_vector ... dense_check dpi=1 t=0 pixels=128778 blue_error=0.469 lost=0 extra=0
+dense_check dpi=1 t=0.7 pixels=153782 blue_error=0.576 lost=0 extra=0
+dense_check dpi=1 t=1.7 pixels=181279 blue_error=0.480 lost=0 extra=0
+dense_check dpi=1 t=1.7 pixels=181279 blue_error=0.480 lost=0 extra=0
+dense_check dpi=1.25 t=0 pixels=130681 blue_error=0.381 lost=0 extra=0
+dense_check dpi=1.25 t=0.7 pixels=154819 blue_error=0.501 lost=0 extra=0
+dense_check dpi=1.25 t=1.7 pixels=191410 blue_error=0.494 lost=0 extra=0
+dense_check dpi=1.25 t=1.7 pixels=191410 blue_error=0.494 lost=0 extra=0
+dense_check dpi=1.5 t=0 pixels=138154 blue_error=0.326 lost=0 extra=0
+dense_check dpi=1.5 t=0.7 pixels=158161 blue_error=0.372 lost=0 extra=0
+dense_check dpi=1.5 t=1.7 pixels=200217 blue_error=0.345 lost=0 extra=0
+dense_check dpi=1.5 t=1.7 pixels=200217 blue_error=0.345 lost=0 extra=0
+dense_check dpi=2 t=0 pixels=127092 blue_error=0.234 lost=0 extra=0
+dense_check dpi=2 t=0.7 pixels=149184 blue_error=0.250 lost=0 extra=0
+dense_check dpi=2 t=1.7 pixels=199799 blue_error=0.254 lost=0 extra=0
+dense_check dpi=2 t=1.7 pixels=199799 blue_error=0.254 lost=0 extra=0
+dense_check dpi=2.5 t=0 pixels=123284 blue_error=0.171 lost=0 extra=0
+dense_check dpi=2.5 t=0.7 pixels=143070 blue_error=0.174 lost=0 extra=0
+dense_check dpi=2.5 t=1.7 pixels=191803 blue_error=0.226 lost=0 extra=0
+dense_check dpi=2.5 t=1.7 pixels=191803 blue_error=0.226 lost=0 extra=0
+dense_links vector_frames=20 color_samples=3336021
+dense_links texture_reused=true hidden_release=true sparse_release=true
+test native::checks::dense_links_minimap ... minimap_compare dpi=1 frame=1 mean=0.1093 peak=12 above_12=0 samples=51359
+minimap_compare dpi=1 frame=2 mean=0.1092 peak=13 above_12=1 samples=51359
+minimap_compare dpi=1 frame=3 mean=0.1100 peak=13 above_12=1 samples=51359
+minimap_compare dpi=1.25 frame=1 mean=0.0814 peak=3 above_12=0 samples=79695
+minimap_compare dpi=1.25 frame=2 mean=0.0811 peak=3 above_12=0 samples=79695
+minimap_compare dpi=1.25 frame=3 mean=0.0808 peak=3 above_12=0 samples=79695
+minimap_compare dpi=1.5 frame=1 mean=0.0660 peak=65 above_12=6 samples=114534
+minimap_compare dpi=1.5 frame=2 mean=0.0656 peak=65 above_12=6 samples=114534
+minimap_compare dpi=1.5 frame=3 mean=0.0659 peak=73 above_12=6 samples=114534
+minimap_compare dpi=2 frame=1 mean=0.0356 peak=18 above_12=3 samples=204525
+minimap_compare dpi=2 frame=2 mean=0.0353 peak=18 above_12=3 samples=204525
+minimap_compare dpi=2 frame=3 mean=0.0357 peak=20 above_12=3 samples=204525
+dense_links minimap_samples=1350339 minimap_release=true
+test native::checks::long_crossings_full_and_retained ... long_crossings registry_rgba=match motion_frames=8 endpoint_frames=6 tiles=0 restored=match
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 619 filtered out; finished in 6.11s
+
+Same scene, minimap enabled, hidden native window. --probe-dir <synthetic> --scene 3 root --hidden
+Before metrics SHA256 1DEE2126E46668862376C8A1BE39D16D687A478397963721DAAC8BE4B534E950
+After metrics SHA256 E36FB8C5A5B6868471E89B05C2AA995BD6A90C654EF26B20975369A5CADA8557
+
+1 before
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=31.87 over_16_67_ms=272 raster_max_ms=25.83 acquire_max_ms=0.09 submit_max_ms=1.11
+ui=2.01/2.34 tessellate=3.66/4.43 raster=19.65/22.79 composite=0.00/0.00 present=0.04/0.24 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 273 frames in 7.02s size=2160x1350 fps=38.9 p50_ms=25.41 p95_ms=28.92 p99_ms=30.99
+samples=273 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+2 after
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=20.50 over_16_67_ms=6 raster_max_ms=10.88 acquire_max_ms=0.07 submit_max_ms=1.26
+ui=5.94/7.76 tessellate=0.30/0.68 raster=4.71/5.80 composite=0.00/0.00 present=0.04/0.19 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 609 frames in 7.01s size=2160x1350 fps=86.9 p50_ms=11.18 p95_ms=13.90 p99_ms=16.64
+samples=609 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+3 after
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=17.94 over_16_67_ms=1 raster_max_ms=8.33 acquire_max_ms=0.08 submit_max_ms=0.92
+ui=5.89/7.36 tessellate=0.30/0.71 raster=4.89/5.67 composite=0.00/0.00 present=0.04/0.16 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 608 frames in 7.00s size=2160x1350 fps=86.8 p50_ms=11.28 p95_ms=13.27 p99_ms=14.22
+samples=608 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+4 before
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=109.42 over_16_67_ms=248 raster_max_ms=30.18 acquire_max_ms=0.07 submit_max_ms=3.84
+ui=2.19/2.54 tessellate=4.00/4.72 raster=20.97/26.37 composite=0.00/0.00 present=0.04/0.21 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 249 frames in 7.02s size=2160x1350 fps=35.5 p50_ms=27.32 p95_ms=33.77 p99_ms=36.90
+samples=249 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+5 after
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=26.20 over_16_67_ms=199 raster_max_ms=11.48 acquire_max_ms=0.10 submit_max_ms=8.11
+ui=8.86/11.37 tessellate=0.45/1.11 raster=6.80/10.02 composite=0.00/0.00 present=0.06/0.72 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 408 frames in 7.01s size=2160x1350 fps=58.2 p50_ms=16.60 p95_ms=22.03 p99_ms=24.02
+samples=408 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+6 before
+workflow=3 scope=root nodes=1000 links=966 groups=0
+window_max_ms=113.55 over_16_67_ms=222 raster_max_ms=77.74 acquire_max_ms=0.13 submit_max_ms=0.68
+ui=2.27/3.88 tessellate=4.24/5.28 raster=22.12/33.52 composite=0.00/0.00 present=0.04/0.25 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 223 frames in 7.02s size=2160x1350 fps=31.7 p50_ms=28.61 p95_ms=42.88 p99_ms=47.07
+samples=223 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Median of three runs [fps, p50_ms, p95_ms, p99_ms]
+before [35.5, 27.32, 33.77, 36.9]
+after [86.8, 11.28, 13.9, 16.64]
+
+Final metrics build on local subgraph, minimap enabled. --probe-dir <local> --hidden --scene 6 0
+
+workflow=6 scope=0 nodes=23 links=54 groups=4
+window_max_ms=30.09 over_16_67_ms=10 raster_max_ms=27.86 acquire_max_ms=0.08 submit_max_ms=4.89
+ui=0.62/1.15 tessellate=0.57/1.12 raster=3.11/5.86 composite=0.00/0.00 present=0.04/0.29 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1361 frames in 7.01s size=2160x1350 fps=194.2 p50_ms=4.49 p95_ms=8.03 p99_ms=14.04
+samples=1361 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Final metrics build on synthetic graph, minimap off. --stress 1000 --long-crossings --hidden
+
+synthetic nodes=1000 edges=966
+window_max_ms=21.06 over_16_67_ms=26 raster_max_ms=10.05 acquire_max_ms=0.07 submit_max_ms=2.12
+ui=6.26/8.63 tessellate=0.14/0.40 raster=4.54/7.29 composite=0.00/0.00 present=0.04/0.32 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1027 frames in 12.01s size=2160x1350 fps=85.5 p50_ms=11.13 p95_ms=15.59 p99_ms=17.97
+samples=1027 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+DXGI frontend process only. Final measured runs 4013 samples, peaks zero bytes. No GPU model loaded.
+
+cargo fmt --check, cargo clippy --release --locked --all-features --all-targets -- -D warnings, cargo build --release --locked passed
+Ordinary release SHA256 AF462F7C45E9A4E9B8032F2DD4A63BFAABB6A0FC62D3CC5A0635F62A7C5B3F4C
+1440 x 900 offscreen --stress 1000 --long-crossings --render PNG SHA256 BF0A3B6878F09C8C5871FE7DA9A797E35593C63FFD832A28ADF28BBA8738D876 matches metrics build.
+
+test result: ok. 554 passed; 0 failed; 79 ignored; 0 measured; 0 filtered out; finished in 66.88s
+
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.32s
+
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+Input hashes matched before and after offline audit. No user workflow executed.

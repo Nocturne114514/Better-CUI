@@ -1,0 +1,65 @@
+从节点端口向分线点拖线、相向手柄命中    Windows x64    2026-12-30
+普通发行版 SHA-256    D3C18758908A6877C5F52BB7CDD9A0A1AFD0D0812A94A66F2A8A4DE6D14B5ED7
+examples/reroute-branches.json 无指针 PNG    D1B71CE4F3A289A47044CB30AEEBFEE2C7FD4082348EF9FA0B6DC3F33F7A7389
+64 份操作前后文档集合 SHA-256    F8D3377D0ABA01C2DE757D60999CAD8C14B1F6BB75367AD3B652FFA7BDBBC6AD
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一个 PowerShell 中将 BETTER_CUI_TEXT_WORKFLOWS 设为实际工作流目录。
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  脚本包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings。
+  test result: ok. 402 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 85.09s
+  本轮未执行单独使用 18190 服务的 tiny_live_inference_roundtrip。
+
+合成工作流
+  复测命令与使用方法见 reroute-branches.md。
+  test app::tests::reroute::reroute_handles ... reroute_handles cases=64 undo=match redo=match siblings=match
+  reroute_browser cases=64 from_node=27 hover_drop=match pointer=match topology=match reopen=match api=match
+  opposing_browser cases=42 bodies=12 wires=30 zooms=3 submitted=0
+  test app::tests::reroute::reroute_opposing_tips ... opposing_rust cases=42 bodies=12 wires=30 zooms=3 undo=match redo=match
+  原版 ComfyUI 前端 1.58.5 和 Rust 分别执行鼠标操作。以原版加载保存副本，
+  对照普通连线、控制点、悬空线、路径和执行图。浏览器没有向后端排队。
+  反向拖线比较 3 个分线点、2 个输出和 1 个空闲输入，缩放 55%、100%、150%。
+  Alt 加已连接输入由 Rust 另测。相向线头比较两种浮线顺序下实际发生的移动或接线，
+  原版有时会点亮两枚手柄。Rust 只点亮最终目标，不模拟额外高亮。
+  浏览器对照所用的 64 份输入输出文档与最终 Rust 测试构建重新导出的文件哈希相同。
+  对照期间调用原有发行版的 API 导出命令。最终发行版另复核 32 份不同文档的全部端口连线。
+  release_api cases=64 unique=32 edges=match submitted=0
+
+隔离后端执行两轮合成图
+  reroute_preview independent_source=1 node=6 pixels=393216 max_channel_delta=1
+  reroute_preview independent_source=1 node=7 pixels=393216 max_channel_delta=0
+  reroute_preview independent_source=1 node=8 pixels=393216 max_channel_delta=0
+  reroute_preview independent_source=2 node=6 pixels=393216 max_channel_delta=1
+  reroute_preview independent_source=2 node=7 pixels=393216 max_channel_delta=0
+  reroute_preview independent_source=2 node=8 pixels=393216 max_channel_delta=0
+  三张 768×512 图像先换源再增添预览分支。按像素核对，合成允许 1 级量化差异。
+
+本机样本
+  PASS files=17 graphs=28 nodes=495 links=541
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  api_exportable=13/17 drafts=1
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  17 份工作流的源文件 SHA-256 集合未改变。仅在本机检查，没有提交至后端。
+  10 个旧版 Reroute 节点中 7 个输出 STRING，3 个输出 IMAGE。
+  这些文档没有现成的新版几何分线点，不能用于证明手柄交互已在实际样本上复现。
+
+渲染与显存
+  $env:BETTER_CUI_INTERNAL_ONLY = '1'
+  $env:BETTER_CUI_WORKFLOW_TRACE = $env:BETTER_CUI_TEXT_WORKFLOWS
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 382 filtered out; finished in 13.29s
+  retained_workflow_exact=644 pixels=1877904000
+  reroute_exact=132 partial=112
+  test native::checks::reroute_opposing_pixels ... opposing_pixels orders=2 active=single
+  cargo run --release --locked --features metrics -- --reroute-probe --hidden
+  reroute_cycles=353 left=177 right=176 from_node=176 undo=match
+  retained=3002 partial=6969 rows_drawn=3648694 total_rows=15257700
+  probe: 11302 frames in 12.00s size=2160x1350 fps=941.8 p50_ms=1.04 p95_ms=1.94 p99_ms=2.53
+  samples=11302 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 分配正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+
+原生隐藏窗口使用相同的像素提交路径。帧率不代表屏幕刷新率。计时期间同机也在回归。
+DXGI 仅覆盖采样时刻的前端进程，不含桌面合成器、模型和后端。
+清理 release 编译缓存后重新启动，程序哈希不变，示例 PNG 与本轮改动前一致。

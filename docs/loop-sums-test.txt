@@ -1,0 +1,76 @@
+Windows x64, 2026-12-31. CPU frontend. Isolated ComfyUI on loopback.
+release_sha256=39365EF52A2878D1D5863BAC96A5DDD969E30649FE1817EFC86175EBDE691CCB
+metrics_sha256=4A31F5A938FBB135B0DBB40393A2A7481C70BC7B25141578F1F547C6FEFE2917
+sample_sha256=3E9D48E5150C850523D10B46F85204EC5E8412606DAD2F1787579FA1BD8E0C95
+Normal release has no direct DXGI, D3D or MFPlat import.
+
+Rust tests
+test result: ok. 588 passed; 0 failed; 84 ignored; 0 measured; 0 filtered out; finished in 82.47s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 671 filtered out; finished in 0.30s
+test app::partial_tests::loop_ports_native_history_and_partial ... loop_native full=2,5,8/2,7,15 partial=2,7,15 retained=2,5,8 document=unchanged
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 3.53s
+
+Read-only local audit
+PASS files=17 graphs=28 nodes=495 links=541
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+
+Isolated execution and original frontend comparison
+loop mode=simple accumulate=True ports=match resave=match values=['0', '1', '2']
+loop mode=simple accumulate=False ports=match resave=match values=['2']
+loop mode=For accumulate=True ports=match resave=match values=['2', '5', '8']
+loop mode=For accumulate=False ports=match resave=match values=['8']
+loop mode=List accumulate=True ports=match resave=match values=['one', 'two', 'three']
+loop mode=List accumulate=False ports=match resave=match values=['three']
+loop_chain nodes=8 links=9 resave=match steps=2,5,8 sums=2,7,15
+
+Hidden native window with catalog and --inspect 3, synthetic TextToList input
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3828 unchanged=true submitted=0
+retained=0 partial=0 rows_drawn=5167800 total_rows=5167800
+window_max_ms=39.42 over_16_67_ms=3 raster_max_ms=20.98 acquire_max_ms=0.11 submit_max_ms=7.66
+slowest_1pct_mean_ms n=39 gap=9.836 ui=4.095 multiline=1.889 tessellate=0.726 raster=4.688 acquire=0.000 present=0.278 submit=0.247 query=0.022 outside=0.050
+multiline_ms p50=0.326 p95=0.489 p99=0.835
+ui=0.84/1.21 tessellate=0.21/0.33 raster=1.81/2.31 composite=0.00/0.00 present=0.06/0.14 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.12 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 3828 frames in 12.01s size=2160x1350 fps=318.8 p50_ms=2.99 p95_ms=3.92 p99_ms=6.48
+samples=3828 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Hidden native window with catalog and --inspect 4, examples/loop-sums.json during other builds and tests
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=1719 unchanged=true submitted=0
+retained=0 partial=0 rows_drawn=2320650 total_rows=2320650
+window_max_ms=120.33 over_16_67_ms=37 raster_max_ms=58.23 acquire_max_ms=0.18 submit_max_ms=3.03
+slowest_1pct_mean_ms n=18 gap=36.694 ui=2.801 multiline=1.188 tessellate=1.126 raster=29.035 acquire=0.000 present=3.713 submit=0.052 query=3.657 outside=0.018
+multiline_ms p50=0.388 p95=0.559 p99=1.988
+ui=1.16/1.62 tessellate=0.47/0.67 raster=4.12/10.08 composite=0.00/0.00 present=0.06/0.18 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.13 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 1719 frames in 12.01s size=2160x1350 fps=143.2 p50_ms=5.87 p95_ms=13.23 p99_ms=19.22
+samples=1719 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Hidden native window with catalog and --inspect 4, examples/loop-sums.json after builds and tests stopped
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3763 unchanged=true submitted=0
+retained=0 partial=0 rows_drawn=5080050 total_rows=5080050
+window_max_ms=16.90 over_16_67_ms=1 raster_max_ms=10.53 acquire_max_ms=0.07 submit_max_ms=1.19
+slowest_1pct_mean_ms n=38 gap=9.057 ui=2.897 multiline=1.032 tessellate=1.157 raster=4.856 acquire=0.000 present=0.121 submit=0.067 query=0.049 outside=0.026
+multiline_ms p50=0.191 p95=0.306 p99=0.664
+ui=0.57/0.91 tessellate=0.24/0.36 raster=2.09/3.12 composite=0.00/0.00 present=0.04/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.09 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 3763 frames in 12.00s size=2160x1350 fps=313.6 p50_ms=3.01 p95_ms=4.44 p99_ms=6.91
+samples=3763 peak_local_bytes=0 peak_nonlocal_bytes=0

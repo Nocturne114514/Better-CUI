@@ -1,0 +1,72 @@
+2026-12-30   Windows x64   工作流模型路径核对
+Rust 1.95.0，隔离 ComfyUI v0.45.0，前端 1.58.5。
+  .\scripts\serve-compat.ps1 -ShotDetect -MMAudio
+  设置 BETTER_CUI_COMPAT_SERVER 和 BETTER_CUI_TEST_SERVER 为 http://127.0.0.1:18189
+  BETTER_CUI_TEST_LORA_NAMES 和 BETTER_CUI_TEXT_WORKFLOWS 用于只读检查。
+  用户图只在内存检查，不提交队列或浏览器。未读取用户权重内容。
+
+路径检查与真实文件名
+  cargo test --release --locked model_paths -- model_library_local_names --include-ignored --test-threads=1 --nocapture
+  在内存中将归档目录里的 LoRA 相对路径放入原生加载器的文件选项，测试建议、替换、连线和原件。
+  数量按保存控件计算，提升参数在父节点统计。未将归档目录推断为当前运行的后端目录。
+  model_paths_local files=17 review_native_lora=41 candidates=8 bypass=8 saved=0 submitted=0
+  real_lora_names=31 original_ambiguous=0 native_paths=match injected_collision=detected weights_read=0
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 465 filtered out; finished in 2.29s
+
+原版对照与隔离推理
+  .\target\test-venv\Scripts\python.exe -B -X utf8 scripts/compat/model_paths.py
+  合成 LoRA 名称含中文、空格和井号。加载 1×1 测试模型，基础值 1，增量 2。
+  两次分别应用到主图和子图的父实例，检查真实输出及撤销。原版页面不排队。
+  model_paths_live promoted=false output=3.0000 undo=match
+  model_paths_live promoted=true output=3.0000 undo=match
+  paths-direct nodes=4 source=match browser_resaved=match
+  paths-promoted nodes=4 source=match browser_resaved=match
+  model_paths_browser scope=direct name=match strength=match
+  model_paths_browser scope=promoted name=match strength=match
+
+隔离回归与目录
+  cargo test --release --locked --no-run
+  测试二进制 --include-ignored --test-threads=1 --nocapture --skip tiny_live_inference_roundtrip
+  启用 BETTER_CUI_SHOT_DETECT=1、BETTER_CUI_PAINT_BROWSER=1 和 BETTER_CUI_INTERNAL_ONLY=1。
+  在最后的隐藏窗口入口与列表可用高度调整之前运行，未启用独立 CUDA 模型推理。
+  test result: ok. 470 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 198.77s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  model_audit files=13 bindings=91 changed=67 unavailable=24 rejected=0 via_parent=6
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+  compiled=12/17 missing=15 {"DLSS5NeuralRender", "DenoMiniMaxH3AccLoader", "H3ConcatManifest", "LayerUtility: ImageReel", "LayerUtility: ImageReelComposit", "MMAudioMuxToSource", "MMAudioTimelineSampler", "MaskPreview+", "MiniMaxH3LoRACompatibilityLoaderT8Advanced", "MiniMaxH3MemoryEfficientSageAttentionPatch", "MossJSONPage", "PathchSageAttentionKJ", "llama_cpp_instruct_adv", "llama_cpp_model_loader", "llama_cpp_parameters"}
+  PASS files=17 graphs=28 nodes=495 links=541
+
+调整后复测
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  cargo test --release --locked --features metrics model_paths -- model_library_local_names native::checks --test-threads=1 --nocapture
+  BETTER_CUI_WORKFLOW_TRACE 指向本机工作流目录，BETTER_CUI_RASTER_GROUPS=1。
+  model_paths_click_apply_and_undo ... ok
+  model_paths_choose_ambiguous_cancel_and_commit ... ok
+  model_paths_local files=17 review_native_lora=41 candidates=8 bypass=8 saved=0 submitted=0
+  retained_workflow_exact=644 pixels=1877904000
+  test result: ok. 35 passed; 0 failed; 1 ignored; 0 measured; 441 filtered out; finished in 25.96s
+
+窗口与显存
+  仅前端进程，系统桌面、Python 及两次采样之间的临时分配不在测量范围。
+  cargo build --release --locked --features metrics
+  examples/model-paths.json --catalog scripts/compat/model-paths-catalog.json --check-models --probe --hidden
+  两次真实工作流回放均使用同一份含 15 个原生 LoRA 加载器的文档。
+  目录取自隔离服务的 /object_info，保存到临时快照后离线打开。结束时删除临时快照。
+  示例
+  model_paths matched=0 review=6 connected=0 skipped=0 frames=3501 submitted=0
+  probe: 3501 frames in 12.01s size=2160x1350 fps=291.6 p50_ms=2.99 p95_ms=5.01 p99_ms=6.61
+  samples=3501 peak_local_bytes=0 peak_nonlocal_bytes=0
+  实际图，与编译并行
+  model_paths matched=0 review=18 connected=0 skipped=3 frames=2161 submitted=0
+  probe: 2161 frames in 12.01s size=2160x1350 fps=180.0 p50_ms=2.78 p95_ms=19.67 p99_ms=27.21
+  samples=2161 peak_local_bytes=0 peak_nonlocal_bytes=0
+  实际图，编译完成后
+  model_paths matched=0 review=18 connected=0 skipped=3 frames=3450 submitted=0
+  probe: 3450 frames in 12.00s size=2160x1350 fps=287.5 p50_ms=3.40 p95_ms=6.59 p99_ms=7.25
+  samples=3450 peak_local_bytes=0 peak_nonlocal_bytes=0
+  samples_total=9112 local=0 nonlocal=0
+
+17 份用户文档的 SHA-256 集合未变。普通版、计量版和缓存清理后的示例截图相同。
+  Better-CUI.exe SHA-256 3bc05367ace1fe4a0e3ce3d88ebb8f75911b0d41519a5c8f8a6e7f1a34c9112c
+  docs/model-paths.png SHA-256 bfde260b2ac69ac53db3d116d1c3b9909d9a565acb35b2ea04c35aa994bf5735

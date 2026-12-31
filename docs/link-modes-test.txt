@@ -1,0 +1,68 @@
+2026-12-30 · Windows x64 · 本机隔离 ComfyUI 0.45.0 · 前端包 1.58.5
+普通发行版 SHA-256    2AF7F46DF1BD4E1E2DE931E53C327CB897FA439A74F134F953054100A699D4CA
+
+一、独立原版对照
+用 scripts/compat/wire_modes.py 重新读取原版 Canvas2D 绘制前的点列，核对 wire-modes.json。
+Edge 限制为隔离站点，阻止排队。三份内置图为 floating、floating-input、stacked-reroutes。
+在 0.55、1、1.5 倍下核对投影后每个折点，误差小于 0.001，并拾取每个短段的中点。
+wire_modes_browser fixtures=3 linear=27 straight=27 hidden=0
+
+二、实际菜单、插点与 CPU 截图
+cargo test --release --locked --features metrics -- wire_modes stacked_curves_match_browser --test-threads=1 --nocapture
+可指定 BETTER_CUI_TEXT_WORKFLOWS 读取本机工作流，在内存中切换四种显示状态。
+核对右键菜单、切换标签、隐藏圆点后平移、Alt 插点与撤销。菜单测试单独连续重复十次通过。
+samples=24 peak_local_bytes=0 peak_nonlocal_bytes=0
+wire_modes_cpu samples=24 unchanged=true
+test app::link_tests::wire_modes_local_scopes ... wire_modes_local files=17 scopes=28 edges=541 submitted=0 written=0
+test route_view::tests::stacked_curves_match_browser ... wire_modes paths=54 scales=3 subsegment_hits=519
+stacked_curves segments=27 scales=3 controls=match opacity=match hit=match
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.49s
+
+三、本机主图只读巡检
+Windows metrics 构建，使用 --probe-dir 加 --scene 12 root --hidden --link-mode 模式。
+四个独立原生窗口各平移缩放七秒，小地图开启。只记录数字与结构统计，不写入或提交。
+spline
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+single_scene=complete
+samples=2937 peak_local_bytes=0 peak_nonlocal_bytes=0
+linear
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+single_scene=complete
+samples=2914 peak_local_bytes=0 peak_nonlocal_bytes=0
+straight
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+single_scene=complete
+samples=1933 peak_local_bytes=0 peak_nonlocal_bytes=0
+hidden
+workflow=12 scope=root nodes=59 links=58 groups=8
+tour_hidden=true minimap=true
+single_scene=complete
+samples=1997 peak_local_bytes=0 peak_nonlocal_bytes=0
+离屏截图与上述四次巡检合计 9,805 次显存采样。测量前端进程在每个适配器节点 0
+的本地和非本地显存。桌面合成器、后端和其他进程另计，不能排除采样间隔内的瞬时变化。
+
+普通发行版另用 --link-mode 的四个值逐次渲染 stacked-reroutes.json。
+对每个可见模式和同组隐藏模式做逐通道 RGB 绝对差，再对比两组差图，差图逐像素相同。
+曲线、斜折线、直角线分别改变 10,528、10,435、11,376 像素。两组全帧 PNG 并不相同。
+非法选项 x 返回错误，没有生成 PNG。
+
+四、常规回归与本机目录快照
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+release + metrics，常规用例单线程运行。按需用例另选目录快照和分支检查，未启动用户工作流。
+test result: ok. 497 passed; 0 failed; 73 ignored; 0 measured; 0 filtered out; finished in 115.78s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.47s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.44s
+api_local files=17 exported=13 drafts=1 draft_nodes=3 submitted=0 written=0
+runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+
+仅在隔离服务目录检查原图。3 份缺必需节点，1 份图库节点不兼容，1 份是无输出草稿。
+12 份通过整图编译，另有 1 份可以单独编译部分输出。后者未计入整图数。

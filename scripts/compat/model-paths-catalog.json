@@ -1,0 +1,83 @@
+{
+  "CheckpointLoaderSimple": {
+    "name": "CheckpointLoaderSimple",
+    "input": {
+      "required": {
+        "ckpt_name": [
+          [
+            "Studio\\风景.safetensors"
+          ]
+        ]
+      }
+    },
+    "output": [
+      "MODEL",
+      "CLIP",
+      "VAE"
+    ],
+    "output_name": [
+      "MODEL",
+      "CLIP",
+      "VAE"
+    ],
+    "output_node": false,
+    "category": "loaders"
+  },
+  "LoraLoaderModelOnly": {
+    "name": "LoraLoaderModelOnly",
+    "input": {
+      "required": {
+        "model": [
+          "MODEL"
+        ],
+        "lora_name": [
+          "COMBO",
+          {
+            "options": [
+              "Paper\\Ink.safetensors",
+              "A\\Light.safetensors",
+              "B\\Light.safetensors",
+              "Studio\\Lake.safetensors",
+              "Paper\\Chalk.safetensors"
+            ]
+          }
+        ],
+        "strength_model": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": -20,
+            "max": 20,
+            "step": 0.01
+          }
+        ]
+      }
+    },
+    "output": [
+      "MODEL"
+    ],
+    "output_name": [
+      "MODEL"
+    ],
+    "output_node": false,
+    "category": "loaders"
+  },
+  "VAELoader": {
+    "name": "VAELoader",
+    "input": {
+      "required": {
+        "vae_name": [
+          []
+        ]
+      }
+    },
+    "output": [
+      "VAE"
+    ],
+    "output_name": [
+      "VAE"
+    ],
+    "output_node": false,
+    "category": "loaders"
+  }
+}

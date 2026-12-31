@@ -1,0 +1,83 @@
+视频轨显示方向与全片回放    Windows x64    2026-12-30
+普通发行版 SHA-256    7440A81F26F0500586016A0366B89611788BDA20E4807FC1F9484C242EB712EF
+docs/portrait.png    88B638C1570566921EE36B311A20625C4F46396215025FDF34834CA881ADF243
+
+样例和命令见 portrait.md。30 秒 4K 测试片由 FFmpeg 8.1.1 testsrc2 生成，没有使用个人视频。
+  横屏 SHA-256    0A1D3939FA0A9C53FB14D76CD20EFDE9AE43BC7744CFE57597D75F62B9DDBA6B
+  竖屏 SHA-256    7A000E0954543F48BD3410D54D1E653B134184B412FC47BC5663099C64E4A7FE
+  旧版在仅进程内模式下打开竖屏变帧率样片
+  Error: 已禁用外部解码器 · 画面尺寸或旋转需要兼容路径
+  OpenH264 CPU assembly enabled.
+  FFmpeg display_rotation=90 reference=transpose_cclock frames=21 raw_yuv=match
+
+正确性
+  BETTER_CUI_INTERNAL_ONLY=1 BETTER_CUI_PORTRAIT_TEST=1
+  cargo test --release --locked media::avc::orientation_tests -- --nocapture --test-threads=1
+  test media::avc::orientation_tests::orientation_orthogonal_and_unsupported ... ok
+  test media::avc::orientation_tests::orientation_uhd_portrait ... orientation_uhd frames=900 timestamps=match display=2160x3840 preview=1080x1920 pixels=1866240000 changed=0
+  test media::avc::orientation_tests::orientation_vfr_paths ... orientation_vfr frames=21 scan=match timestamps=match seeks=7 poster=match export=identical audio=present
+  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 425 filtered out; finished in 37.78s
+  横向参考和纵向双路预读使用同一编码流。900 个时间戳和 900 帧缩小后的 RGB 预览全部逐个比较。
+  另用原始变帧率片只改矩阵，21 帧检查包含分镜扫描和封面。无声卡输出测试。
+
+带旋转标记的变帧率视频，窗口 2160×1350
+  video_complete=true display=176x320 preview=176x320 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=27.0 max_gap_ms=290.2 gaps_over_1_5_frames=4 max_loop_gap_ms=0.0
+  indexed_frames=21 variable=true
+  media_frames=21 loops=0 duration=2.510s muted=true
+  video_buffering_ms=0.0 max_expired_ms=0.0
+  ui=0.07/0.11 tessellate=0.02/0.03 raster=0.53/0.70 composite=0.00/0.00 present=0.02/0.45 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 3083 frames in 2.58s size=2160x1350 fps=1197.2 p50_ms=0.67 p95_ms=1.54 p99_ms=3.09
+  samples=3083 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+4K 全片播放，窗口 2160×1350
+  video_complete=true display=2160x3840 preview=1080x1920 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=102.9 max_gap_ms=42.4 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=14.0 max_expired_ms=1.4
+  ui=0.08/0.19 tessellate=0.03/0.05 raster=0.75/1.23 composite=0.00/0.00 present=0.03/0.16 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 30260 frames in 30.15s size=2160x1350 fps=1003.7 p50_ms=0.94 p95_ms=1.60 p99_ms=2.10
+  samples=30260 peak_local_bytes=0 peak_nonlocal_bytes=0
+横屏对照和复测
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=102.8 max_gap_ms=152.3 gaps_over_1_5_frames=8 max_loop_gap_ms=0.0
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=371.6 max_expired_ms=18.5
+  ui=0.09/0.22 tessellate=0.03/0.05 raster=0.89/1.55 composite=0.00/0.00 present=0.03/0.29 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 24594 frames in 30.51s size=2160x1350 fps=806.1 p50_ms=1.08 p95_ms=2.15 p99_ms=3.74
+  samples=24594 peak_local_bytes=0 peak_nonlocal_bytes=0
+  video_complete=true display=3840x2160 preview=1920x1080 tail=match skipped=0
+  decoder=in_process_openh264
+  video_first_ms=119.1 max_gap_ms=41.4 gaps_over_1_5_frames=0 max_loop_gap_ms=0.0
+  indexed_frames=900 variable=false
+  media_frames=900 loops=0 duration=30.000s muted=true
+  video_buffering_ms=23.0 max_expired_ms=1.5
+  ui=0.09/0.23 tessellate=0.02/0.05 raster=0.90/1.57 composite=0.00/0.00 present=0.03/0.28 pack_after_blit=0.00/0.00 ms (p50/p95)
+  probe: 23984 frames in 30.17s size=2160x1350 fps=794.9 p50_ms=1.09 p95_ms=2.19 p99_ms=3.38
+  samples=23984 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+  DXGI 只统计当前 Rust 前端进程。未覆盖 Windows 桌面合成器、两次采样间的瞬态分配或其它进程。
+  计时从窗口测量开始，排除文件复制、封面和独立定位末帧所用的时间。播放器计数与窗口重绘次数分别记录。
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  在另一窗口将 BETTER_CUI_TEXT_WORKFLOWS 设为工作流目录，BETTER_CUI_SHOT_DETECT 设为 1。
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 427 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 101.62s
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  PASS files=17 graphs=28 nodes=495 links=541
+  17 份工作流原件 SHA-256 集合未变，未提交用户文档。未运行独立推理用例 tiny_live_inference_roundtrip。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 405 filtered out; finished in 18.56s
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  上述全量测试二进制在增加 --full 计量入口前编译。之后重跑媒体测试和 Clippy，窗口测量使用带 --full 的构建。
+  cargo test --release --locked media:: -- --test-threads=1 --nocapture
+  test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 412 filtered out; finished in 1.02s
+  cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings 通过。
+  清理 release 缓存后复查普通发行版和重新渲染的查看器截图，两个文件的 SHA-256 与清理前一致。

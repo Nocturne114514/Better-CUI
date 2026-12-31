@@ -1,0 +1,115 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MMAudioTimelineSampler",
+      "title": "音频时间线 · 两份草稿",
+      "pos": [
+        72,
+        102
+      ],
+      "size": [
+        485,
+        408
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mmaudio_model",
+          "type": "MMAUDIO_MODEL",
+          "link": null
+        },
+        {
+          "name": "feature_utils",
+          "type": "MMAUDIO_FEATUREUTILS",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "timeline",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "timeline"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "0-2: 车站响起钟声\r\n2.2-5: 列车渐近\r\n5-8: 车门打开",
+        "0-1: 雨落在站台上\n1-4: 远处响起汽笛\n4-7: 车轮压过接缝\n7.5-10: 刹车，雨声渐弱",
+        42,
+        4.5,
+        20,
+        4.5
+      ],
+      "widgets_values_named": {
+        "fps": "0-2: 车站响起钟声\r\n2.2-5: 列车渐近\r\n5-8: 车门打开",
+        "timeline": "0-1: 雨落在站台上\n1-4: 远处响起汽笛\n4-7: 车轮压过接缝\n7.5-10: 刹车，雨声渐弱",
+        "seed": 42,
+        "control_after_generate": 4.5,
+        "steps": 20,
+        "cfg": 4.5
+      }
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

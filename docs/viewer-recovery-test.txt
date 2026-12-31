@@ -1,0 +1,50 @@
+分支预览恢复、旧图释放与 CUDA 子图    Windows x64    2026-12-30
+普通发行版 SHA-256   8806787C386E98F367726A57F88B4465E90FE255214D45043E0F75F46ED1E71C
+
+复现与修复
+  基线 10540CF56796EE3501D4A525CBEBB72F80ED1429DA1F3B54388A64563107A164 对应代码
+  新增回归用例后先在原有图库上运行 viewer_reopens_after_text_only_branch。
+  thread 'gallery::tests::viewer_reopens_after_text_only_branch' (35260) panicked at src\gallery.rs:500:32:
+  no entry found for key
+  原因是只返回文字的分支删除旧图片后仍按旧节点号和批次下标绘制。
+  修复后以输出和接收顺序为依据选择仍存在的节点，校验批次下标。
+  切到实时帧后模拟旧图解码完成，验证临时文件被释放、当前帧与缩放保持不变。
+  cargo test --release --locked -- gallery:: partial_preserves_other_results tabs_clear_all_caches --test-threads=1
+  test gallery::tests::viewer_reopens_after_text_only_branch ... ok
+  test gallery::tests::viewer_reaps_obsolete_decode_on_live_frame ... ok
+  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 383 filtered out; finished in 0.02s
+
+隔离 CUDA 后端，运行方式见 docs/inference.md
+  .\scripts\inference.ps1 -Device cuda-subgraph
+  sampling_frames=1108 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+  preview_size=512x384
+  exposed_parent=7 live=7:3 final=7:5 both_presented=true progress_frames=17
+  backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+  probe: 2470 frames in 12.01s size=2160x1350 fps=205.7 p50_ms=5.42 p95_ms=7.89 p99_ms=8.93
+  samples=2470 peak_local_bytes=0 peak_nonlocal_bytes=0
+  test app::tests::tiny_live_inference_roundtrip ... ok
+  tiny-cuda-subgraph-native-pack nodes=6 source=match browser_resaved=match
+  tiny-cuda-subgraph-rust-pack nodes=6 source=match browser_resaved=match
+  exposed_browser source=7:3,7:5 rust_reopened=match independent_api=match
+  device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+  只使用合成权重与固定的六节点工作流。三个任务分别是原生窗口提交、独立回放、
+  原版前端打包后重新提交。对比两次独立运行最终解码后的 RGB。
+  DXGI 仅测前端进程，不包含 ComfyUI 服务、模型和桌面合成器。
+  采样不能排除帧间瞬时分配。后端 cuda_allocated 是前向计算时观察的张量分配量。
+
+隔离 CPU 后端回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test app::partial_tests::partial_real_queue ... partial_text_viewer old=2 retained=9 reopened=9
+  test gallery::tests::viewer_reopens_after_text_only_branch ... ok
+  test gallery::tests::viewer_reaps_obsolete_decode_on_live_frame ... ok
+  test result: ok. 389 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 79.86s
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  api_exportable=13/17 drafts=1
+  PASS files=17 graphs=28 nodes=495 links=541
+  上述套件排除的 tiny_live_inference_roundtrip 已在独立 CUDA 服务上运行。
+  测试文字分支时先放入两张模拟的旧图，随后接收隔离服务的真实文字输出再打开查看器。
+  用户工作流只在本地读取。17 份文件的 SHA-256 集合未变，未发送到后端。
+  清理构建缓存后复查发行版哈希，分支示例截图逐字节一致。
+  examples/branches.json --render 生成的 PNG SHA-256   43EC56298043E2500D9B296F25849A9A5659027C0F9EAFDB64D2D68D6347B645

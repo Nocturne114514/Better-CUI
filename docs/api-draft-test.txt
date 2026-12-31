@@ -1,0 +1,52 @@
+--- 旧版基线与无输出合成图导出 ---
+compiled=12/17
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+required_missing=0 {}
+missing=0 {}
+Error: 没有可执行的输出节点
+--- 原版导出命令，下载 JSON 对比，无提交 ---
+api_download graph=draft nodes=4 runnable=0 fields=match source=unchanged
+api_download graph=switch-0 nodes=3 runnable=0 fields=match source=unchanged
+api_download graph=switch-1 nodes=3 runnable=0 fields=match source=unchanged
+api_download graph=gradient nodes=6 runnable=1 fields=match source=unchanged
+api_download graph=gradient-muted nodes=5 runnable=0 fields=match source=unchanged
+api_download graph=subgraph nodes=4 runnable=1 fields=match source=unchanged
+api_download graph=subgraph-muted nodes=3 runnable=0 fields=match source=unchanged
+api_download graph=all-muted nodes=0 runnable=0 fields=match source=unchanged
+--- 文件、菜单与本机工作流内存对照 ---
+test app::output_tests::api_draft_file_and_validation ... ok
+test app::output_tests::api_draft_menu_copy_and_cancel ... ok
+test app::output_tests::runpath_local_preview_candidates ... api_preview nodes=3 outputs=0 paints=1 submitted=0 unchanged=true
+api_local files=17 exported=13 drafts=1 draft_nodes=3 submitted=0 written=0
+runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 331 filtered out; finished in 0.26s
+--- 真实三节点文本草稿，离线导出对话框 ---
+api_hidden=true
+api_preview nodes=3 outputs=0 paints=8444 submitted=0 unchanged=true
+retained=0 partial=0 rows_drawn=11399400 total_rows=11399400
+ui=0.14/0.23 tessellate=0.07/0.11 raster=1.06/1.71 composite=0.00/0.00 present=0.02/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 8444 frames in 12.00s size=2160x1350 fps=703.6 p50_ms=1.32 p95_ms=2.13 p99_ms=2.73
+samples=8444 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 通过运行检查的最大真实主图，离线导出对话框 ---
+api_hidden=true
+api_preview nodes=48 outputs=5 paints=5371 submitted=0 unchanged=true
+retained=0 partial=0 rows_drawn=7250850 total_rows=7250850
+ui=0.25/0.46 tessellate=0.15/0.25 raster=1.58/2.61 composite=0.00/0.00 present=0.02/0.10 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 5371 frames in 12.00s size=2160x1350 fps=447.5 p50_ms=2.07 p95_ms=3.37 p99_ms=4.11
+samples=5371 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 独立进程阳性对照 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 333 filtered out; finished in 1.81s
+--- 原生绘制对照 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 311 filtered out; finished in 13.47s
+--- 隔离服务回归、工作流结构及编译 ---
+test result: ok. 329 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 79.91s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17 submitted_user_workflows=0 source_digests=unchanged
+--- 清理缓存前后普通发行版 ---
+exe_sha256=03A8956C235298CEB6A528299BE00AFDDE835269297239E5B532B4BF6171800A
+before_after_png=match sha256=2BD8C0524C2D485DD44852514BEB8B475A7E9E982C8E87608D3A97FF4FE18F4A

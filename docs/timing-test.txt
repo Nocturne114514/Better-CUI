@@ -1,0 +1,66 @@
+--- FFmpeg 独立核对 ---
+reference file=timing.mp4 frames=21 b_frames=True duration=2.490 tail_ms=10 markers=match pcm48000=[14410, 48010, 79210, 107530]
+reference file=timing-plain.mp4 frames=21 b_frames=False duration=2.490 tail_ms=10 markers=match pcm48000=[14410, 48010, 79210, 107530]
+reference file=timing-lag.mp4 frames=21 b_frames=True duration=2.490 tail_ms=10 markers=match pcm48000=[23978, 57578, 88778, 117098]
+--- 常规测试及只读审计，未提交用户工作流 ---
+test media::audio::vfr_callback_counts_only_submitted_frames ... ok
+test media::timeline::vfr_trim_and_unsafe_anchors ... ok
+test media::timing_tests::vfr_aac_offsets_and_seek ... vfr_pcm source=reorder rate=48000 length=120000 onsets=[14410, 48010, 79210, 107530]
+vfr_pcm source=reorder rate=44100 length=110250 onsets=[13239, 44109, 72774, 98793]
+vfr_pcm source=lag rate=48000 length=129568 onsets=[23978, 57578, 88778, 117098]
+vfr_pcm source=lag rate=44100 length=119041 onsets=[22030, 52900, 81565, 107584]
+test media::timing_tests::vfr_keyboard_step_preserves_gallery_navigation ... ok
+test media::timing_tests::vfr_ordered_presentation_and_stalls ... vfr_stream source=plain order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+vfr_stream source=reorder order=match holds=21 flash_cs=[30, 100, 165, 224] catchup=16
+test media::timing_tests::vfr_variable_durations_seek_step_and_short_tail ... vfr_seek source=plain exact=21 seeks=9 steps=41 tail_ms=10
+vfr_seek source=reorder exact=21 seeks=9 steps=41 tail_ms=10
+vfr_seek source=lag exact=21 seeks=9 steps=41 tail_ms=10
+test result: ok. 235 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 65.90s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=12 inactive_only_types=11
+compiled=12/17 missing=23
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 224 filtered out; finished in 11.90s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 239 filtered out; finished in 2.02s
+--- H.264 变帧率 ---
+decoder=in_process_openh264
+indexed_frames=21 variable=true
+media_frames=97 loops=4 duration=2.490s muted=true
+ui=0.14/0.24 tessellate=0.03/0.06 raster=0.61/0.84 composite=0.98/2.47 present=1.40/3.03 pack_after_blit=0.43/1.15 ms (p50/p95)
+probe: 3101 frames in 12.00s size=2160x1350 fps=258.4 p50_ms=3.46 p95_ms=6.49 p99_ms=7.32
+samples=3101 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- H.264 含音轨延迟，静音 ---
+decoder=in_process_openh264
+indexed_frames=21 variable=true
+media_frames=97 loops=4 duration=2.490s muted=true
+ui=0.09/0.14 tessellate=0.03/0.04 raster=0.41/0.62 composite=0.86/1.06 present=0.88/1.73 pack_after_blit=0.31/0.43 ms (p50/p95)
+probe: 4640 frames in 12.00s size=2160x1350 fps=386.7 p50_ms=2.46 p95_ms=3.39 p99_ms=3.93
+samples=4640 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- VP9 软件兼容解码 ---
+decoder=ffmpeg_cpu
+media_frames=291 loops=4 duration=2.520s muted=true
+ui=0.12/0.25 tessellate=0.03/0.06 raster=0.48/0.74 composite=0.88/1.40 present=0.99/2.24 pack_after_blit=0.34/0.69 ms (p50/p95)
+probe: 3896 frames in 12.00s size=2160x1350 fps=324.6 p50_ms=2.76 p95_ms=4.73 p99_ms=6.47
+samples=3896 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_streams=5 terminating_skipped=6 starting_unavailable=24
+decoder_samples=3659 missing=0 decoder_peak_local_bytes=Some(0) decoder_peak_nonlocal_bytes=Some(0)
+--- CUDA 合成扩散模型 ---
+sampling_frames=566 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.26/0.70 tessellate=0.13/0.20 raster=3.19/4.18 composite=0.00/0.00 present=0.94/1.81 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2508 frames in 12.00s size=2160x1350 fps=208.9 p50_ms=4.81 p95_ms=6.16 p99_ms=7.29
+samples=2508 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.80s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=4 samples_total=14145
+--- 清理后复核 ---
+exe_sha256=840ECEF135D5D06085F535705B9A0587E82398B91907B05D2F9E0A1B4AD880F7
+before_after_png=match sha256=F51F6FD9945BCC572E5ECA4275B1521BD1FABEE1E9B3C1D6B37CF70F8D944054

@@ -1,0 +1,58 @@
+Better-CUI / Windows x64 / 2026-12-31 / ComfyUI 0.45.0 / frontend 1.58.5
+标准 MMAudio 试听副本。仅使用经过校验的节点声明和合成素材进行浏览器测试。
+本机用户工作流只读，未保存用户副本、未提交。模型音效、淡入淡出和混流未验证。
+
+standard_exe_sha256=88A489E5E5EBA61851ABDD58FC6C3C8C6BCEF07CD9C7F8CC1BEADB069A9777D5
+metrics_exe_sha256=6B637710582825F8682E63D1549F606DF6E21BE45FA14126D7A3A466DA790E4D
+cargo fmt --all -- --check PASS
+cargo clippy --offline --locked --release --all-features --all-targets -- -D warnings PASS
+cargo test --release --locked --offline --features metrics -- --test-threads=1
+test result: ok. 695 passed; 0 failed; 112 ignored; 0 measured; 0 filtered out; finished in 32.38s
+cargo test --release --locked --offline --features metrics standard_timing -- --include-ignored --nocapture --test-threads=1
+test app::timing::portable::tests::standard_timing_copy_ui ... standard_timing_ui nodes=13 source=unchanged preview=1 submitted=0
+test app::timing::portable::tests::standard_timing_frames_and_selection ... ok
+test app::timing::portable::tests::standard_timing_private ... standard_timing_private single=false cues=5 samplers=9 frames=1500 compiled=true submitted=0
+standard_timing_private single=true cues=5 samplers=2 frames=300 compiled=true submitted=0
+test app::timing::portable::tests::standard_timing_reject_mismatch ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 803 filtered out; finished in 0.38s
+
+scripts/compat/audio_standard.py
+offline_catalog=8 live_catalog=match
+standard-audio nodes=13 source=match browser_resaved=match
+cpu image_batches=[4, 8, 12] concat_order=verified silent_flac=264600 samples rate=44100 duration=6s model_runs=0
+
+17 份本机原图检查结果与之前一致。末行单独审计项目示例。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+compiled=12/17
+PASS files=17 graphs=28 nodes=495 links=541
+PASS files=80 graphs=91 nodes=471 links=417
+
+测量版与普通版使用同一隔离目录，确认页及第 2 段采样器属性截图分别逐字节相同。
+dialog_png_sha256=801BDA9A29974D77B6A40E3E41A2D4108A8674916A80096983C0083F1D7F9648
+copy_png_sha256=4446C8F6366F811A8C9D0C0218953DA463AB4A6D4540EAB4017BF43714B62AC2
+
+NVIDIA GeForce RTX 5060 Laptop GPU / Intel(R) UHD Graphics
+
+
+合成样例确认页 --probe --hidden
+timing_frames=4033 unchanged=true
+window_max_ms=13.29 over_16_67_ms=0 raster_max_ms=12.06 acquire_max_ms=0.15 submit_max_ms=1.05
+probe: 4033 frames in 12.00s size=2160x1350 fps=336.0 p50_ms=2.85 p95_ms=4.27 p99_ms=5.20
+samples=4033 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+合成副本节点属性 --probe --hidden
+offline_inspector paints=5287 unchanged=true submitted=0
+window_max_ms=5.84 over_16_67_ms=0 raster_max_ms=3.94 acquire_max_ms=0.09 submit_max_ms=1.23
+probe: 5287 frames in 12.00s size=2160x1350 fps=440.6 p50_ms=2.18 p95_ms=2.98 p99_ms=3.54
+samples=5287 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+本机定制时间线确认页 --probe --hidden
+timing_frames=3434 unchanged=true
+window_max_ms=9.41 over_16_67_ms=0 raster_max_ms=3.84 acquire_max_ms=0.07 submit_max_ms=1.25
+probe: 3434 frames in 12.00s size=2160x1350 fps=286.1 p50_ms=3.36 p95_ms=4.53 p99_ms=5.23
+samples=3434 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+三个隐藏窗口合计 12,754 次 DXGI 前端进程采样，两项峰值均为 0 字节。
+仅涵盖采样时刻，不计桌面合成、浏览器和后端。同期有构建负载。
+帧率为窗口提交速度，非显示器刷新率。

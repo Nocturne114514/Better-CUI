@@ -1,0 +1,48 @@
+2026-12-30 · Windows x64 · 隔离 ComfyUI 0.45.0 · 原版前端 1.58.5
+普通发行版 SHA-256    8ABAD8C49161268EAA60FA9108A8003F3EE86CB17EA4A56D12F545B07B07B17A
+docs/link-badges.png    188D496E382A05F639F613D764A175E0475C9442542D5BD7B89026CCBA928992
+
+一、Rust 写出、原版浏览器重开
+打开 examples/link-badges.json，或由下面的测试用内置 stacked-reroutes.json 生成。
+将 BETTER_CUI_BADGE_PREFIX 设为尚不存在的文件名前缀，测试写出同名 .json 和 .png。
+cargo test --release --locked --features metrics -- link_badges wire_modes clipboard_link_labels --test-threads=1 --nocapture
+测试环境的 Python 运行 scripts/compat/link_badges.py 后接生成的 JSON 路径。
+浏览器仅允许回环测试站点并阻止排队。对比添加标签前后的完整 graphToPrompt().output，
+核对原版重存的 extra.linkPresentation，捕获 11 px 字体在 Canvas2D 的 fillText 锚点。
+link_badges [['Base', 241, 15, 'left', 24.31494140625], ['Base', 585.68505859375, 155, 'left', 24.31494140625], ['IMAGE', 241, 232, 'left', 35.79296875], ['IMAGE', 574.20703125, 175, 'left', 35.79296875], ['Branch', 241, 37, 'left', 36.24951171875], ['Branch', 573.75048828125, -142, 'left', 36.24951171875]]
+link_badges_browser labels=6 hidden=3 presentation=match output=match
+浏览器与 Rust 对同一端口的第二条标签均向下移动 22 单位。
+复用浏览器实测字宽时，六个标签起点横向差不超过 2 个画布单位，纵向差 1 或 3。
+实际渲染还受各自字体的字宽影响。测试没有断言整帧像素或悬停曲线控制柄相同。
+
+二、菜单、剪贴板、转换及本机文件
+实际右键菜单隐藏、命名、Enter 提交、恢复和撤销。另测旧版数组边、v1 对象边、
+错误扩展表、复制粘贴重新分配 ID、断线、子图打包后展开。每个有边的本机画布
+在内存切换第一条边，绘制、序列化、回读并撤销。28 个画布中有 1 个没有连线。
+test app::link_tests::link_badges_local_scopes ... link_badges_local files=17 scopes=27 modern=11 submitted=0 written=0
+samples=10 peak_local_bytes=0 peak_nonlocal_bytes=0
+link_badges_cpu frames=10 clipboard=6 unchanged=true
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.56s
+
+普通发行版离屏渲染 1440×900 的 examples/link-badges.json。
+对每个标签左侧取宽 6、高 10 的区域，中心依次为 (388,293)、(389,315)、
+(714,138)、(725,431)、(714,453)、(389,507)。spline、linear、straight
+三组中 RGB (111,173,235) 的像素数均为 58、52、52、57、58、52，hidden 组全部为零。
+
+三、原生隐藏窗口
+使用 metrics 版本在加入标签绘制后以 --probe-dir examples --scene 33 root --hidden 巡检。
+该序号取决于测试时按路径排序的文件列表。此轮未操作剪贴板或打包子图。
+workflow=33 scope=root nodes=9 links=6 groups=0
+probe: 1863 frames in 7.00s size=2160x1350 fps=266.1 p50_ms=3.52 p95_ms=4.92 p99_ms=7.03
+single_scene=complete
+samples=1863 peak_local_bytes=0 peak_nonlocal_bytes=0
+仅测前端进程、各适配器节点 0 的本地及非本地显存。独立后端与桌面合成不计入。
+结合单线离屏截图的 10 次采样，共 1,873 次。其他连线模式的 24 次采样未计入。
+
+四、完整常规回归与目录快照
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+release + metrics，单线程。按需测试中另跑本机目录快照，未提交用户任务。
+test result: ok. 503 passed; 0 failed; 73 ignored; 0 measured; 0 filtered out; finished in 111.28s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 575 filtered out; finished in 0.42s

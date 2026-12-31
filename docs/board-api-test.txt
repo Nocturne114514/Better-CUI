@@ -1,0 +1,115 @@
+2026-12-31 Windows x64 / Rust 1.95 / ComfyUI v0.45.0 / frontend 1.58.5
+Sample examples/api/board-random.json SHA256 7BEE79BA78969489CABFD227329DF27EFF694429F7D798F38F2C5D49C369C287
+Window metrics SHA256 9341E2070786FCCA0604048760C7F9D2512FBBE5E2813AAA4367FBA40ACB8736
+Release SHA256 81FB99412B2279B3E30EFF69A10F0AFBBD9FD20836C5D3FA80BA8600386251DD
+Cold and warm ordinary release before assembly SHA256 8D737E2B8B2D6C1FBB4FF495EBB96C77EAF64F2157C7E4AB5A17B610F6174436
+Cargo build-dir split, second build offline, Finished `release` profile [optimized] target(s) in 5.25s
+OpenH264 CPU assembly enabled. examples/timing.mp4 --viewer --render identical PNG SHA256 B171117B46D0B582BDB8BF26AFA85234D994D95F849B293472371002D22B5856
+
+Before / offline --import-api (prior release 8DEAFCF63C8DBED5A94682948937C8A0ACF229733551FA2683F9D39770E96669)
+Fixed catalog: unknown random_mode / simulated extended catalog: unknown selection_data
+
+After / fixed isolated node metadata and simulated 3 required inputs (BOOLEAN, INT, INT). No real random extension installed.
+gallery_api_ boardfix_local_compile api_import_local_roundtrip boardfix_saved_and_undo boardfix_reject_unsafe
+test api_import::tests::api_import_local_roundtrip ... api_import_local files=17 exportable=13 restored=13 same=13 nodes=224 links=257 overlaps=0 submitted=0 written=0
+test app::board_tests::boardfix_local_compile ... boardfix_local eligible=1 query_roundtrip=1 compiled=1 list_draw_compiled=1 temporary=1 submitted=0 files_written=0
+test app::board_tests::boardfix_reject_unsafe ... ok
+test app::board_tests::boardfix_saved_and_undo ... ok
+test app::board_tests::gallery_api_offline_confirm_and_undo ... ok
+test board::conversion::tests::gallery_api_extended_creation_and_history ... ok
+test board::conversion::tests::gallery_api_legacy_selection_overrides_random_defaults ... ok
+test board::conversion::tests::gallery_api_linked_seed_retains_ports ... ok
+test board::conversion::tests::gallery_api_local_shape_roundtrip ... gallery_api_local cases=1 simulated_schema=true restore_catalogs=2 submitted=0 written=0
+test board::conversion::tests::gallery_api_unknown_layout_is_not_downgraded ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 646 filtered out; finished in 2.47s
+
+Additional isolated jobs / synthetic fixture images, prior to offline conversion UI
+test app::board_tests::board_draw_batch ... board_draw_batch submitted=2 sampled=2,1 seeds=42,43 next=44 rgb=match text=match history=match candidates=unchanged
+test app::board_tests::gallery_run_temporary_batch ... gallery_run_batch cold=offered paused=ok front=true submitted=2 seed=42,43 next=44 selected=102,101 rgb=match prompts=match original=seed_only histories=2
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 639 filtered out; finished in 14.46s
+
+Final regression with isolated service
+test result: ok. 575 passed; 0 failed; 81 ignored; 0 measured; 0 filtered out; finished in 130.80s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 655 filtered out; finished in 1.21s
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0
+
+scripts/compat/board_api.py --probe / background compilation active, hidden window
+catalog=fixed restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+catalog=extended restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=1225 unchanged=true submitted=0
+retained=0 partial=0 rows_drawn=1653750 total_rows=1653750
+window_max_ms=241.81 over_16_67_ms=106 raster_max_ms=95.31 acquire_max_ms=0.22 submit_max_ms=7.95
+slowest_1pct_mean_ms n=13 gap=65.811 ui=23.679 multiline=0.000 tessellate=0.761 raster=34.667 acquire=0.000 present=6.376 submit=0.319 query=6.047 outside=0.328
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=2.17/3.65 tessellate=0.33/0.89 raster=4.07/17.28 composite=0.00/0.00 present=0.07/0.62 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.04/0.57 gpu_query=0.02/0.05 ms (p50/p95)
+probe: 1225 frames in 12.01s size=2160x1350 fps=102.0 p50_ms=7.18 p95_ms=22.27 p99_ms=33.64
+samples=1225 peak_local_bytes=0 peak_nonlocal_bytes=0
+api_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+api_preview nodes=1 outputs=1 paints=2110 submitted=0 unchanged=true templates=0 revealed=false
+retained=0 partial=0 rows_drawn=2848500 total_rows=2848500
+window_max_ms=124.18 over_16_67_ms=33 raster_max_ms=49.48 acquire_max_ms=0.18 submit_max_ms=9.57
+slowest_1pct_mean_ms n=22 gap=41.522 ui=9.517 multiline=0.000 tessellate=0.408 raster=27.626 acquire=0.000 present=3.835 submit=0.169 query=3.661 outside=0.136
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=1.77/2.69 tessellate=0.22/0.74 raster=2.29/7.12 composite=0.00/0.00 present=0.07/0.94 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.04/0.90 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 2110 frames in 12.02s size=2160x1350 fps=175.5 p50_ms=4.83 p95_ms=11.04 p99_ms=21.85
+samples=2110 peak_local_bytes=0 peak_nonlocal_bytes=0
+simulated_extended_schema=true submitted=0
+
+Repeated without recompilation (Cargo cache verification in background) / hidden window
+catalog=fixed restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+catalog=extended restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=2314 unchanged=true submitted=0
+retained=0 partial=0 rows_drawn=3123900 total_rows=3123900
+window_max_ms=129.33 over_16_67_ms=12 raster_max_ms=54.79 acquire_max_ms=0.17 submit_max_ms=11.85
+slowest_1pct_mean_ms n=24 gap=27.011 ui=8.444 multiline=0.000 tessellate=0.599 raster=12.311 acquire=0.000 present=4.906 submit=1.957 query=2.945 outside=0.750
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=1.82/2.45 tessellate=0.28/0.68 raster=2.25/3.80 composite=0.00/0.00 present=0.06/1.01 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.04/0.98 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 2314 frames in 12.00s size=2160x1350 fps=192.8 p50_ms=4.70 p95_ms=7.90 p99_ms=12.34
+samples=2314 peak_local_bytes=0 peak_nonlocal_bytes=0
+api_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+api_preview nodes=1 outputs=1 paints=2917 submitted=0 unchanged=true templates=0 revealed=false
+retained=0 partial=0 rows_drawn=3937950 total_rows=3937950
+window_max_ms=110.39 over_16_67_ms=7 raster_max_ms=36.51 acquire_max_ms=0.16 submit_max_ms=4.52
+slowest_1pct_mean_ms n=30 gap=18.152 ui=7.230 multiline=0.000 tessellate=0.320 raster=7.131 acquire=0.000 present=3.159 submit=0.656 query=2.499 outside=0.313
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=1.56/2.12 tessellate=0.21/0.51 raster=2.01/2.52 composite=0.00/0.00 present=0.06/0.33 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.03/0.30 gpu_query=0.02/0.03 ms (p50/p95)
+probe: 2917 frames in 12.00s size=2160x1350 fps=243.0 p50_ms=3.95 p95_ms=5.10 p99_ms=6.05
+samples=2917 peak_local_bytes=0 peak_nonlocal_bytes=0
+simulated_extended_schema=true submitted=0
+
+Final offline build with assembly
+Finished `release` profile [optimized] target(s) in 2.76s
+catalog=fixed restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+catalog=extended restored=11 ports=5 fixed_rejected=1 inputs_identical=1 renders=2
+simulated_extended_schema=true submitted=0

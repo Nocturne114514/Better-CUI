@@ -1,0 +1,54 @@
+--- cuda ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=3852 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+retained=0 partial=0 rows_drawn=5256900 total_rows=5256900
+ui=0.63/1.00 tessellate=0.27/0.44 raster=1.79/2.47 composite=0.00/0.00 present=1.23/3.88 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3894 frames in 18.41s size=2160x1350 fps=211.5 p50_ms=4.33 p95_ms=7.34 p99_ms=9.81
+samples=3894 peak_local_bytes=0 peak_nonlocal_bytes=0
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- cpu ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=328 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cpu","unet":8,"decoder":1,"cuda_allocated":0,"unet_device":"cpu","decoder_device":"cpu","shape":[1,192,256,3]}
+retained=0 partial=0 rows_drawn=1567350 total_rows=1567350
+ui=0.54/1.35 tessellate=0.42/0.79 raster=7.24/8.79 composite=0.00/0.00 present=1.58/3.43 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1161 frames in 12.01s size=2160x1350 fps=96.7 p50_ms=10.26 p95_ms=12.63 p99_ms=14.39
+samples=1161 peak_local_bytes=0 peak_nonlocal_bytes=0
+tiny nodes=6 source=match browser_resaved=match
+device=cpu rgb_pixels=49152 changed=0 max_delta=0
+--- CUDA repeat (inference.ps1) ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+sampling_frames=3210 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+retained=0 partial=0 rows_drawn=4413150 total_rows=4413150
+ui=0.73/1.19 tessellate=0.32/0.52 raster=2.27/3.15 composite=0.00/0.00 present=1.47/4.68 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3269 frames in 18.76s size=2160x1350 fps=174.2 p50_ms=5.30 p95_ms=9.11 p99_ms=11.37
+samples=3269 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 1.11s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- regression (verify.ps1) ---
+test backend::preview_tests::protocol_selects_task_and_display_node ... ok
+test gallery::live_frame_preserves_viewer_transform ... ok
+test native::checks::live_sampler_repaint_changes_cached_pixels ... ok
+test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 51.71s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541

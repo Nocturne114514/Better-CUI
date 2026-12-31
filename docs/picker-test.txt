@@ -1,0 +1,36 @@
+--- verify ---
+test app::tests::picker_backend_pixels ... picker_pixels=393216 invert_max_delta=1
+test app::tests::picker_bad_slot_does_not_change_history ... ok
+test app::tests::picker_chinese_composition_and_no_match ... ok
+test app::tests::picker_drag_keyboard_undo ... ok
+test app::tests::picker_full_catalog_and_background_cancel ... ok
+test app::tests::picker_reverse_cancel_refresh_and_redo ... ok
+test app::tests::picker_subgraph_and_branch ... ok
+test result: ok. 136 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 51.77s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=47 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- browser ---
+forward links=6 endpoints=match reopened=match
+picker-browser nodes=7 source=match browser_resaved=match
+picker-forward nodes=7 source=match browser_resaved=match
+reverse links=5 endpoints=match reopened=match
+picker-run nodes=7 source=match browser_resaved=match
+--- trace ---
+retained_workflow_exact=644 pixels=1877904000
+phase=steady path=full frames=168 p50_us=3147 p95_us=5455 kept=0 partial=0 drawn=226800 total=226800
+phase=steady path=retained frames=168 p50_us=1306 p95_us=2505 kept=162 partial=0 drawn=8100 total=226800
+phase=pointer path=full frames=196 p50_us=3378 p95_us=5616 kept=0 partial=0 drawn=264600 total=264600
+phase=pointer path=retained frames=196 p50_us=1562 p95_us=3331 kept=116 partial=73 drawn=18490 total=264600
+phase=camera path=full frames=168 p50_us=4364 p95_us=11745 kept=0 partial=0 drawn=226800 total=226800
+phase=camera path=retained frames=168 p50_us=4461 p95_us=11848 kept=0 partial=0 drawn=226800 total=226800
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 139 filtered out; finished in 5.85s
+--- meter ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+picker_entries=436 row=413 unmodified=true
+retained=0 partial=0 rows_drawn=2656800 total_rows=2656800
+ui=0.66/1.13 tessellate=0.27/0.44 raster=2.19/3.14 composite=0.00/0.00 present=1.14/6.41 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1968 frames in 12.00s size=2160x1350 fps=164.0 p50_ms=4.86 p95_ms=10.25 p99_ms=13.16
+samples=1968 peak_local_bytes=0 peak_nonlocal_bytes=0

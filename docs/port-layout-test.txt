@@ -1,0 +1,60 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / headless Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=9eb66472d3cdc3a89b82f3a40a6ac05f549c5dea5613b25e936d5d6b520938e5
+metrics sha256=244e329d4fb1b1181566f9d60161414660f7b4a29459792026376285911e88a6
+reference sha256=65697542893ee55dcf280816110d68626d63f33c151f6deeab5db3253bba7ffd
+stacked-reroutes PNG, release and metrics sha256=411dd244e8a0e93f4f464e5c8fb0a3d67caab1bf3a68883e709a59e9e3b5ce63
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 631 passed; 0 failed; 97 ignored; 0 measured; 0 filtered out; finished in 33.99s
+PASS files=77 graphs=88 nodes=456 links=406
+
+First regression found an obsolete badge offset assertion. Removed the correction and verified six raw anchors.
+port_layout_original nodes=27 inputs=88 outputs=32 submitted=0
+link_badges [['Base', 241, 15, 'left', 24.31494140625], ['Base', 585.68505859375, 155, 'left', 24.31494140625], ['IMAGE', 241, 232, 'left', 35.79296875], ['IMAGE', 574.20703125, 175, 'left', 35.79296875], ['Branch', 241, 37, 'left', 36.24951171875], ['Branch', 573.75048828125, -142, 'left', 36.24951171875]]
+link_badges_browser labels=6 hidden=3 presentation=match output=match
+samples=450 peak_local_bytes=0 peak_nonlocal_bytes=0
+touch_stacked cases=75 blocked=6 pan=30 undo=match redo=match submitted=0
+test canvas::badges::tests::link_badges_browser_layout ... ok
+test canvas::slots::tests::port_layout_catalog ... port_layout_rust catalog=true nodes=27 ports=120 positions=match
+test canvas::slots::tests::port_layout_explicit_slots_and_collapse ... ok
+test canvas::slots::tests::port_layout_original ... port_layout_rust catalog=false nodes=27 ports=120 positions=match
+pinch_exact=68 partial=38
+stacked_exact=132 partial=123
+test route_view::tests::badge_reveal_browser_geometry ... badge_reveal_geometry scenes=6 scaled_segments=48 markers=match max_error=0.000061
+test route_view::tests::stacked_curves_match_browser ... wire_modes paths=54 scales=3 subsegment_hits=519
+stacked_curves segments=27 scales=3 controls=match opacity=match hit=match
+test route_view::tests::stacked_input_piece_order ... ok
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 710 filtered out; finished in 5.79s
+
+Headless Edge with actual port positions on each side, no motion override
+touch_browser cases=75 tap_first=2 hover_first=2 submitted=0
+touch_motion identical=0 max_axis_error=0.000031
+touch_compare cases=75 pan=30 blocked=6 topology=match submitted=0
+stacked_paths fixtures=3 segments=27 alpha=match controls=match
+stacked_browser cases=75 blocked=6 hover_vs_drop=30 topology=match reopen=match submitted=0
+
+Local read-only audit before and after identical, files unchanged
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+test app::catalog_tests::order::panel_catalog_rebuilds_widget_positions ... ok
+test app::link_tests::link_badges_local_scopes ... link_badges_local files=17 scopes=27 modern=11 submitted=0 written=0
+test app::link_tests::wire_modes_local_scopes ... wire_modes_local files=17 scopes=28 edges=541 submitted=0 written=0
+test canvas::badges::tests::badge_reveal_local_graphs ... badge_reveal_local files=17 scopes=27 links=541 pairs=541 routed=0 dots=0 inserted_copies=27 submitted=0 written=0
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 724 filtered out; finished in 0.19s
+
+DXGI process samples only, node 0 of each adapter, 2160x1350 hidden windows
+stacked_cycles=329 tips=3 connected=1 directions=4 undo=match submitted=0
+window_max_ms=4.79 over_16_67_ms=0 raster_max_ms=3.36 acquire_max_ms=0.14 submit_max_ms=3.28
+probe: 10553 frames in 12.00s size=2160x1350 fps=879.4 p50_ms=1.22 p95_ms=1.96 p99_ms=2.34
+samples=10553 peak_local_bytes=0 peak_nonlocal_bytes=0
+primitive_cycles=627 double_click=match downstream=769 undo=match redo=match submitted=0
+window_max_ms=4.62 over_16_67_ms=0 raster_max_ms=2.35 acquire_max_ms=0.08 submit_max_ms=1.12
+probe: 20074 frames in 12.00s size=2160x1350 fps=1672.7 p50_ms=0.40 p95_ms=1.52 p99_ms=1.78
+samples=20074 peak_local_bytes=0 peak_nonlocal_bytes=0
+badge_cycles=661 ends=6 blank=2 segments=match markers=match unchanged=true submitted=0
+window_max_ms=3.04 over_16_67_ms=0 raster_max_ms=2.42 acquire_max_ms=0.07 submit_max_ms=0.97
+probe: 21172 frames in 12.00s size=2160x1350 fps=1764.3 p50_ms=0.41 p95_ms=1.53 p99_ms=1.77
+samples=21172 peak_local_bytes=0 peak_nonlocal_bytes=0

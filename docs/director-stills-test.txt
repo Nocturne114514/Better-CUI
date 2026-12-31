@@ -1,0 +1,60 @@
+H3 首尾帧工作区     Windows x64     2026-12-30
+普通发行版 SHA-256   8B0399FA61FF9000FE9C206742226BD7DE4824C31D4811CC600EA1A744B80413
+docs/director-stills.png   8F3595AF342E4701DA770B84A23231502C6A39D080EC3B0AA822D11FEE5DC5CC
+
+常规检查和隔离后端
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  test result: ok. 375 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 77.20s
+  单独的 tiny_live_inference_roundtrip 未在本轮执行。
+
+真实工作流只读
+  PASS files=17 graphs=28 nodes=495 links=541
+  choice_local graphs=28 available=261 edited_undone=179 missing=81 guarded=1 linked_widgets_excluded=112 submitted=0
+  本地编译通过 12/17。17 份 JSON 的 SHA-256 集合未变。
+  实际导演台在内存中依次切换 fl2v、v2v、rv2v、fl2v、v2v、r2v、i2v、mixed、t2v、r2v。
+  回到原任务后执行分段与原图一致。没有提交或上传外部工作流、图片和用户模型。
+
+首尾帧和原版回放
+  .\scripts\director.ps1
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 0.39s
+  test app::tests::director_stills_pointer_swap_undo ... ok
+  test director::pictures::director_stills_async_identity_and_eviction ... ok
+  test director::pictures::director_stills_upload_and_fetch ... director_stills_upload width=256 height=128 preview=[256, 128] rgba=match
+  test director::stills::tests::director_stills_roundtrip ... ok
+  director_stills t2v_to_fl2v=match widgets=22
+  director_stills original_only_remount selection=[0,1]->[] other_fields=match
+  director-stills-0 nodes=3 source=match browser_resaved=match
+  director_stills flush 0 shots 2 keyframes 2 full_timeline=match
+  director-stills-1 nodes=3 source=match browser_resaved=match
+  director_stills remount 1 selection_reset=original_behavior restored=1
+  director_stills flush 1 shots 3 keyframes 4 full_timeline=match
+  director-stills-2 nodes=3 source=match browser_resaved=match
+  director_stills remount 2 selection_reset=original_behavior restored=1
+  director_stills flush 2 shots 3 keyframes 4 full_timeline=match
+  director-stills-3 nodes=3 source=match browser_resaved=match
+  director_stills remount 3 selection_reset=original_behavior restored=1
+  director_stills flush 3 shots 3 keyframes 4 full_timeline=match
+  director-stills-4 nodes=3 source=match browser_resaved=match
+  director_stills remount 4 selection_reset=original_behavior restored=1
+  director_stills flush 4 shots 3 keyframes 4 full_timeline=match
+  仅使用内置图和本机 18189 端口的隔离服务，浏览器不提交任务。
+  纯原版保存后重新挂载时会清除选择。Rust 保留运行范围。对照先确认原版清除的
+  仅为 runSelectEnabled 和 runSelection，再恢复相同选择，比较完整时间线。
+  5 组均比较原版执行图、Rust 执行图及原版重存后再次编译的结果。
+  图片回读使用 examples/alpha-check.png。鼠标回放验证交换首尾图、提交和撤销。
+  模拟后台结果验证镜头移动、清空槽位及 8 张预览缓存上限和断开服务时的释放。
+
+渲染
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 356 filtered out; finished in 12.88s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/director-stills.json --director --server http://127.0.0.1:18189 --probe --hidden
+  retained=74503 partial=0 rows_drawn=1350 total_rows=100580400
+  probe: 74504 frames in 12.00s size=2160x1350 fps=6208.6 p50_ms=0.14 p95_ms=0.24 p99_ms=0.47
+  samples=74504 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照   positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  仅覆盖带预览的静态导演台隐藏窗口，绝大多数帧使用保留画面，不代表播放帧率。
+  采样结果不包含浏览器、模型、系统桌面合成，也不能排除瞬时分配。
+  未在本轮执行 H3 模型推理。清理构建缓存后再次启动，发行版与截图哈希一致。

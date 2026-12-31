@@ -1,0 +1,345 @@
+{
+  "nodes": [
+    {
+      "type": "PrimitiveString",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        285,
+        74
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [
+            1,
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "晨雾"
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 1,
+      "order": 0
+    },
+    {
+      "type": "PrimitiveString",
+      "pos": [
+        0.0,
+        225.0
+      ],
+      "size": [
+        285,
+        74
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "群山"
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 2,
+      "order": 1
+    },
+    {
+      "type": "PrimitiveString",
+      "pos": [
+        0.0,
+        450.0
+      ],
+      "size": [
+        285,
+        74
+      ],
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "海岸"
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 3,
+      "order": 2
+    },
+    {
+      "type": "JoinStringMulti",
+      "pos": [
+        365.0,
+        170.0
+      ],
+      "size": [
+        285,
+        170
+      ],
+      "inputs": [
+        {
+          "name": "string_1",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "name": "string_2",
+          "type": "STRING",
+          "link": 2
+        },
+        {
+          "name": "inputcount",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "inputcount"
+          }
+        },
+        {
+          "name": "delimiter",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "delimiter"
+          }
+        },
+        {
+          "name": "return_list",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "return_list"
+          }
+        },
+        {
+          "name": "string_3",
+          "type": "STRING",
+          "link": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "string",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        3,
+        " · ",
+        false,
+        null
+      ],
+      "properties": {
+        "Node name for S&R": "JoinStringMulti"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 4,
+      "order": 3
+    },
+    {
+      "type": "JoinStrings",
+      "pos": [
+        705.0,
+        170.0
+      ],
+      "size": [
+        285,
+        122
+      ],
+      "inputs": [
+        {
+          "name": "string1",
+          "type": "STRING",
+          "link": 4
+        },
+        {
+          "name": "string2",
+          "type": "STRING",
+          "link": 5
+        },
+        {
+          "name": "delimiter",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "delimiter"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        " / "
+      ],
+      "properties": {
+        "Node name for S&R": "JoinStrings"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 5,
+      "order": 4
+    },
+    {
+      "type": "ShowText|pysssss",
+      "pos": [
+        1050.0,
+        170.0
+      ],
+      "size": [
+        285,
+        268
+      ],
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "type": "STRING",
+          "name": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "mode": 0,
+      "flags": {},
+      "id": 6,
+      "order": 5
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      5,
+      "STRING"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      1,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "STRING"
+    ]
+  ],
+  "version": 0.4,
+  "last_node_id": 6,
+  "last_link_id": 6,
+  "groups": [],
+  "extra": {},
+  "config": {}
+}

@@ -1,0 +1,59 @@
+--- 扩充插件目录后的旧程序 ---
+catalog_audit blocked=6 no_output=1 other_errors=0 incompatible=1 required_types=27 inactive_only_types=11
+compiled=9/17 missing=38
+PASS files=17 graphs=28 nodes=495 links=541
+--- 新程序，相同目录，本机工作流只读 ---
+test app::batch_tests::batch_io_local_bindings ... batch_local nodes=8 named=32 linked_file_fields=3 submitted=0
+test app::batch_tests::batch_io_upstream_color_and_latent ... batch_color method=mkl strength=0 changed=0
+batch_color method=mkl strength=0.8 changed=12288
+batch_color method=hm strength=0.8 changed=12288
+batch_color method=reinhard_lab_gpu strength=0.8 changed=12288
+batch_latent format=SDXL output=[1, 4, 18, 24] ce671bd1b217abbc9ae39004cfa4b871a612510b0b73d20ec59f85942d972d19
+batch_latent format=Flux2 output=[1, 128, 9, 12] f9d24ffb0d5b4c7f4dd34939a45e0c6b9b0cb4e0308f0f2faff0079ba3ed1d92
+test app::batch_tests::batch_io_upstream_files ... batch_files incremental=1,2,1 random=1,2 single=2 utf8=match numbered=001,002
+test app::tests::batch_io_source_jump_and_offline_switches ... ok
+test result: ok. 208 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 59.55s
+catalog_audit blocked=6 no_output=1 other_errors=0 incompatible=1 required_types=27 inactive_only_types=11
+compiled=9/17 missing=38
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 浏览器重存、独立调色与放大 ---
+batch-single_image nodes=8 source=match browser_resaved=match
+batch-incremental_image nodes=8 source=match browser_resaved=match
+batch-random nodes=8 source=match browser_resaved=match
+color-mkl nodes=6 source=match browser_resaved=match
+pixels-mkl rgb_pixels=12288 changed=0
+color-hm nodes=6 source=match browser_resaved=match
+pixels-hm rgb_pixels=12288 changed=0
+color-reinhard_lab_gpu nodes=6 source=match browser_resaved=match
+pixels-reinhard_lab_gpu rgb_pixels=12288 changed=0
+latent-SDXL nodes=3 source=match browser_resaved=match
+tensor-SDXL shape_and_hash=match
+latent-Flux2 nodes=3 source=match browser_resaved=match
+tensor-Flux2 shape_and_hash=match
+--- 本机批量读图离线窗口 ---
+probe: 3383 frames in 12.00s size=2160x1350 fps=281.9 p50_ms=3.31 p95_ms=5.01 p99_ms=6.57
+samples=3383 peak_local_bytes=0 peak_nonlocal_bytes=0
+local_workflow_sha256=unchanged submission=0
+--- 合成读图与保存窗口 ---
+batch_images=1 concatenated=match
+probe: 2719 frames in 12.00s size=2160x1350 fps=226.5 p50_ms=4.12 p95_ms=6.33 p99_ms=8.12
+samples=2719 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 合成调色窗口 ---
+color_images=3 mkl=changed
+probe: 1951 frames in 12.00s size=2160x1350 fps=162.5 p50_ms=5.97 p95_ms=7.88 p99_ms=9.26
+samples=1951 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- 独立 CUDA 推理，合成权重 ---
+sampling_frames=588 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2247 frames in 12.00s size=2160x1350 fps=187.2 p50_ms=5.25 p95_ms=7.80 p99_ms=9.84
+samples=2247 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 208 filtered out; finished in 0.85s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- 清理前后的发行版 ---
+exe_sha256=613F1C0A74B6136ECA223AC3E073A2EDC4778DFA8B913A00CE327B4A3244E338
+before_after_png=match sha256=51777660DAA060CF91BCF86C6130CCFA2A30A33F834F877715AA36D34DFB7E81

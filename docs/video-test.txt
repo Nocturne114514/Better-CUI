@@ -1,0 +1,127 @@
+Better-CUI · Windows x64 · release · BETTER_CUI_INTERNAL_ONLY=1
+scripts/verify.ps1 -WorkflowDir <local> -TestServer http://127.0.0.1:18189 -Measure
+仅摘录测试及性能数据。省略私有目录、文件名和缺失节点清单。
+
+running 38 tests
+test app::tests::acknowledged_seed_and_edit_during_submission ... ok
+test app::tests::asynchronous_run_and_preview ... ok
+test app::tests::audio_waveform_and_export ... ok
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test app::tests::cancel_second_keeps_first_output ... ok
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::group_drag_undo_keeps_other_nodes_in_place ... ok
+test app::tests::mask_editor_server_pixel_roundtrip ... ok
+test app::tests::mask_input_is_modal_and_respects_image_coordinates ... ok
+test app::tests::native_audio_seek_without_device ... ok
+test app::tests::pointer_rewire_and_open_widget ... ok
+test app::tests::pointer_select_drag_undo_and_redo ... ok
+test app::tests::save_video_dynamic_format ... ok
+test app::tests::stale_packets_cannot_repopulate_a_different_document ... ok
+test app::tests::submission_failure_does_not_hide_the_running_job ... ok
+test app::tests::text_output_does_not_modify_document ... ok
+test app::tests::video_seek_upload_and_history ... ok
+test blit::tests::alpha_is_applied_once ... ok
+test blit::tests::clip_pan_and_dpi ... ok
+test canvas::tests::cursor_anchor ... ok
+test clipboard::tests::clone_only_internal_wires ... ok
+test gallery::tests::original_bytes_survive_and_cache_is_released ... ok
+test gallery::tests::replacement_during_detail_decode ... ok
+test graph::tests::replace_and_delete_links ... ok
+test graph::tests::round_trip ... ok
+test jobs::tests::legacy_list_is_read_only_and_newest_first ... ok
+test jobs::tests::task_paths_are_single_segments ... ok
+test mask::tests::alpha_roundtrip_preserves_hidden_rgb_and_nonmultiple_edges ... ok
+test mask::tests::annotated_paths_use_the_backend_view_endpoint ... ok
+test mask::tests::fill_respects_barriers_and_uses_rgb_under_alpha ... ok
+test mask::tests::soft_stroke_is_continuous_and_independent_of_sampling_rate ... ok
+test mask::ui::tests::demo_selects_visible_sun_without_foreground ... ok
+test probe::tests::stress_links_stay_in_sync ... ok
+test prompt::tests::named_link_and_ambiguity ... ok
+test prompt::tests::nested_bypass ... ok
+test prompt::tests::seed_control_is_not_an_input ... ok
+test prompt::tests::seed_policy_wraps_and_respects_links ... ok
+test upload::tests::local_upload ... ok
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.01s
+
+Better-CUI.exe --check --server http://127.0.0.1:18189
+compiled=6 · no submission
+
+Better-CUI.exe --audit <local> --check --server http://127.0.0.1:18189
+compiled=0/17 missing=70
+PASS files=17 graphs=28 nodes=495 links=541
+
+Better-CUI.exe --probe --smoke --server http://127.0.0.1:18189
+完成 · 1 张图像 · 0.52 s · 768×512 OK
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 333 frames in 12.00s size=2160x1350 fps=27.7 p50_ms=34.93 p95_ms=46.68 p99_ms=49.27
+samples=333 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Better-CUI.exe --mask-demo --probe
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mask_segments=462 width=1120 height=700
+probe: 462 frames in 12.02s size=2160x1350 fps=38.4 p50_ms=25.53 p95_ms=30.16 p99_ms=32.67
+samples=462 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Better-CUI.exe --batch-smoke --viewer --probe --server http://127.0.0.1:18189
+完成 · 4 张图像 · 0.48 s · 768×512 OK
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+probe: 657 frames in 12.01s size=2160x1350 fps=54.7 p50_ms=18.12 p95_ms=21.86 p99_ms=26.68
+samples=657 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Better-CUI.exe --video-smoke --probe --server http://127.0.0.1:18189
+完成 · 1 个音视频 · 0.36 s · 视频   00:02.67   ·   1.50 fps · 768×512 OK
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+inline_video_frames=17
+probe: 484 frames in 12.00s size=2160x1350 fps=40.3 p50_ms=23.94 p95_ms=32.06 p99_ms=36.12
+samples=484 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Better-CUI.exe --video-smoke --viewer --probe --server http://127.0.0.1:18189
+完成 · 1 个音视频 · 0.22 s · 视频   00:02.67   ·   1.50 fps · 768×512 OK
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+decoder=in_process_openh264
+media_frames=18 loops=4 duration=2.667s muted=true
+probe: 539 frames in 12.01s size=2160x1350 fps=44.9 p50_ms=21.35 p95_ms=28.32 p99_ms=31.14
+samples=539 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Better-CUI.exe --queue-probe --server http://127.0.0.1:18189
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+queue_completed=3 latest_images=4 history_thumbnails=10
+probe: 573 frames in 12.02s size=2160x1350 fps=47.7 p50_ms=19.62 p95_ms=29.66 p99_ms=33.67
+samples=573 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+进程内静音 FLAC 预览 · 1 秒校准脉冲 · 计量前生成波形
+decoder=in_process_symphonia
+media_frames=0 loops=11 duration=1.000s muted=true
+probe: 626 frames in 12.02s size=2160x1350 fps=52.1 p50_ms=19.55 p95_ms=23.41 p99_ms=25.31
+samples=626 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+进程内 12 fps 视频预览 · 36 帧测试图案
+decoder=in_process_openh264
+media_frames=141 loops=3 duration=3.000s muted=true
+probe: 562 frames in 12.02s size=2160x1350 fps=46.7 p50_ms=20.59 p95_ms=26.53 p99_ms=28.76
+samples=562 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+外部 FFmpeg 子进程测量失败 · 仅保留诊断结果
+media_frames=139 loops=3 duration=3.000s muted=true
+probe: 517 frames in 12.01s size=2160x1350 fps=43.1 p50_ms=22.51 p95_ms=28.10 p99_ms=31.80
+samples=517 peak_local_bytes=0 peak_nonlocal_bytes=0
+decoder_samples=0 missing=471 decoder_peak_committed_bytes=None
+Error: FFmpeg 显存未通过验收

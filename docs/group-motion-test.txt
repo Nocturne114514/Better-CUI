@@ -1,0 +1,42 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=60bf6d85e44dbfd3ae0adb5a0aa5b58fb54ca82e67eb9e447cb3066885b35a21
+metrics sha256=9476d1c78c4699e4983d161cffd68f0263a5c859289e9a6d8986b7776cb1492d
+reference group_motion.json sha256=3a52076cd15896a701feb6ae45e1e95799c6b6d95a693df8e8e0731c5bc95d83
+gradient offline PNG, release and metrics sha256=22604bddab1c681b35e587e692d892750f09e1adb4c9ff9f7c45a4f7a597b51c
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 650 passed; 0 failed; 101 ignored; 0 measured; 0 filtered out; finished in 33.84s
+PASS files=78 graphs=89 nodes=460 links=409
+local files (read only) audit compared with previous release, bytewise equal
+PASS files=17 graphs=28 nodes=495 links=541
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+
+browser repeats=3 group_motion_original cases=11 frames=55 submitted=0
+fit_layout_local_workflows ... fit_local files=17 graphs=28 nodes=495 resized=287 groups=54 adjusted=53 submitted=0
+fit_layout_menu_and_history ... fit_menu nodes=match group=match undo=match submitted=0
+fit_layout_mixed_nodes ... fit_mixed nodes=8 undo=match redo=match repeated=noop
+fit_layout_nested_group_drag ... fit_nested original_drags=2 frames=6 nodes=5 motion=match release=match undo=match redo=match submitted=0
+fit_layout_original_groups ... fit_groups source=original cases=15 members=match bounds=match
+group_motion_local_workflows ... group_motion_local files=17 graphs=28 groups=54 nested_moves=8 node_moves=368 point_moves=0 undo=match redo=match submitted=0
+group_motion_original_pointer_steps ... group_motion versions=2 cases=11 frames=110 pin=20 positions=match selection=match undo=match redo=match submitted=0
+node_resize_minimum classes=46 fit_command=92 geometry=match
+layout_cycles=10 align=1 snap=1 resize=4 fit_nodes=1 fit_groups=1 drag=1 drag_ctrl=1 undo=match redo=match submitted=0
+layout_exact=324 partial=305
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 739 filtered out; finished in 1.62s
+
+--layout-probe-hidden (metrics, DXGI CurrentUsage for front end only)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+layout_cycles=583 align=59 snap=59 resize=233 fit_nodes=58 fit_groups=58 drag=58 drag_ctrl=58 undo=match redo=match submitted=0
+retained=15106 partial=2740 rows_drawn=3936747 total_rows=25203150
+window_max_ms=3.11 over_16_67_ms=0 raster_max_ms=2.31 acquire_max_ms=0.08 submit_max_ms=1.31
+slowest_1pct_mean_ms n=187 gap=2.222 ui=0.343 multiline=0.000 tessellate=0.203 raster=1.526 acquire=0.000 present=0.116 submit=0.053 query=0.010 outside=0.034
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.14/0.29 tessellate=0.11/0.20 raster=0.10/1.31 composite=0.00/0.00 present=0.01/0.12 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.00/0.03 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 18669 frames in 12.00s size=2160x1350 fps=1555.7 p50_ms=0.39 p95_ms=1.80 p99_ms=2.06
+samples=18669 peak_local_bytes=0 peak_nonlocal_bytes=0

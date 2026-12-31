@@ -1,0 +1,55 @@
+Better-CUI 分组框剪贴板与删除验证
+2026-12-31  Windows x64  release  CPU 画布
+
+验证边界
+原版 ComfyUI v0.45.0，前端 1.58.5，隔离服务 127.0.0.1:18189，禁用自定义节点。
+无头 Edge 禁用 GPU，使用合成图、内存 ClipboardEvent 和 DataTransfer。
+没有读取或覆盖系统剪贴板，没有提交用户工作流。原版对照覆盖复制、粘贴和删除，
+剪切和 Ctrl+D 另在 Rust 输入事件测试中验证。系统剪贴板锁与实际桌面窗口仍需另测。
+
+scripts/compat/group_clipboard.py
+纯合成外框、内框、空框、嵌套、混合固定与全固定
+PASS cases=6 groups=10 browser_to_rust=match rust_to_browser=match selection=match delete=match
+增加本地 19 张带分组的画布，仅复用 54 个框的几何与固定状态
+PASS cases=25 groups=64 browser_to_rust=match rust_to_browser=match selection=match delete=match
+落点 (50, 100)，忽略重新分配的框编号，核对其余属性和坐标，几何容差 <0.01。
+删除新框后原框和内部合成节点仍在。每张图的框编号唯一。
+
+cargo fmt --all -- --check  PASS
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings  PASS
+cargo test --release --offline --locked --features metrics -- --test-threads=1
+passed=656 failed=0 ignored=102
+聚焦回归 clipboard_ group_motion_original_pointer_steps
+passed=20 failed=0
+group_motion versions=2 cases=11 frames=110 pin=20 positions=match selection=match undo=match redo=match submitted=0
+clipboard_local files=17 root_nodes=340 defs=11 formats=2 submitted=0
+clipboard_connected files=16 inputs=71 formats=2 submitted=0
+clipboard_exact=68 partial=52
+
+正式版审计，使用本地离线节点目录
+examples PASS files=79 graphs=90 nodes=465 links=412
+local PASS files=17 graphs=28 nodes=495 links=541
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+before_after_audit=match
+before_after_local_sha256=93c5fecaf5ece68120f1724dc6645603af083c020a03e1266b919f386a4f5baa
+release_sha256=298B05D258999FE8E71C070E6F744F1E2354A4A8041F8A7F4EF31ADF7B82B7F1
+metrics_sha256=E4D2BA5EF401942FA5BB23AC622EE91B02D916A2DCDF9E9585413873BCF2AC31
+gradient_png_release_metrics=match sha256=22604BDDAB1C681B35E587E692D892750F09E1ADB4C9FF9F7C45A4F7A597B51C
+
+metrics --clipboard-probe --hidden
+本轮只测前端进程。隐藏窗口回放包含静止帧，帧率不代表可见桌面实际刷新率。
+clipboard_hidden=true
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+clipboard_cycles=947 group_cycles=473 nodes=5 definitions=1 points=6 undo=match redo=match
+retained=22736 partial=1420 rows_drawn=8687274 total_rows=40929300
+window_max_ms=5.14 over_16_67_ms=0 raster_max_ms=3.50 acquire_max_ms=0.08 submit_max_ms=1.57
+slowest_1pct_mean_ms n=304 gap=2.721 ui=1.023 multiline=0.000 tessellate=0.296 raster=1.335 acquire=0.000 present=0.060 submit=0.041 query=0.012 outside=0.007
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.09/0.29 tessellate=0.03/0.16 raster=0.04/1.07 composite=0.00/0.00 present=0.01/0.06 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.00/0.03 gpu_query=0.00/0.01 ms (p50/p95)
+probe: 30318 frames in 12.00s size=2160x1350 fps=2526.4 p50_ms=0.20 p95_ms=1.54 p99_ms=2.39
+samples=30318 peak_local_bytes=0 peak_nonlocal_bytes=0

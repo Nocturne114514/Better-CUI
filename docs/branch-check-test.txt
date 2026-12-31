@@ -1,0 +1,64 @@
+输出分支检查    Windows x64    2026-12-30
+普通发行版 SHA-256    17860CFDEE9F1F811E2306DCEFBC535A139DC82A59F09F5862ED1A9FE59C00C7
+docs/branch-check.png    A453FB7F1C0A3DAAA1B06A696C6AE4BB99CA0323B6ABD6BDA63E80730CA1E4AC
+
+隔离回归
+  .\scripts\serve-compat.ps1 -ShotDetect
+  另一窗口将 BETTER_CUI_TEXT_WORKFLOWS 指向工作流目录。
+  $env:BETTER_CUI_SHOT_DETECT = '1'
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  包含 cargo fmt --check 和 cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  test result: ok. 412 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 87.56s
+  独立推理服务的 tiny_live_inference_roundtrip 本轮未运行。
+
+合成双路图
+  .\target\release\Better-CUI.exe examples/branch-check.json --catalog scripts/compat/branch-catalog.json --check-branches --render target/branch-view.png
+  同时指定 --check、--missing、--api-preview、--preview-ports 中的任一项，均在渲染前拒绝。
+  离线模式下用鼠标勾选、点禁用的运行按钮、清空、查找缺失节点。文档、撤销栈与队列均无变化。
+  在线模式下点击全选和运行。先令镜像上游缺失，再恢复。核对后端历史的全部目标、输出和执行图。
+  服务端通过集合收集实际输出，历史中列表顺序不固定。先排序再比较编号，保留重复项。
+  branch_check_queue targets=["6"] outputs=match
+  branch_check_queue targets=["6", "9"] outputs=match
+
+本机工作流只读检查
+  PASS files=17 graphs=28 nodes=495 links=541
+  partial_local files=17 full=12 root_outputs=39 compilable=28 additional_files=1 preview_copy=1 submitted=0
+  branch_groups files=17 compiled=13 multiple=7 partial_multiple=1 submitted=0
+  runpath_local files=17 compiled=12 no_output=1 choices=4 single_compiles=4 multi_compiles=1 submitted=0
+  catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+  17 份原件 SHA-256 集合未变。统计限于隔离后端目录。组合检查只计算根画布已识别的可编译输出，
+  不含缺失类型本身，不能推断原图所有处理均已完成。没有提交用户文档或运行用户模型。
+
+渲染与前端进程显存
+  $env:BETTER_CUI_INTERNAL_ONLY = '1'
+  $env:BETTER_CUI_WORKFLOW_TRACE = $env:BETTER_CUI_TEXT_WORKFLOWS
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 391 filtered out; finished in 15.43s
+  retained_workflow_exact=644 pixels=1877904000
+  cargo run --release --locked --features metrics -- examples/branch-check.json --catalog scripts/compat/branch-catalog.json --check-branches --probe --hidden
+  branch_check outputs=2 compilable=1 selected=0 frames=3371
+  probe: 3371 frames in 12.00s size=2160x1350 fps=280.9 p50_ms=3.33 p95_ms=4.99 p99_ms=6.23
+  samples=3371 peak_local_bytes=0 peak_nonlocal_bytes=0
+  相同的隐藏窗口参数，分别替换为本机实际文档及隔离服务的完整离线节点目录。
+  H3ConcatManifest
+  branch_check outputs=3 compilable=3 selected=0 frames=2826
+  probe: 2826 frames in 12.01s size=2160x1350 fps=235.4 p50_ms=3.12 p95_ms=8.65 p99_ms=9.71
+  samples=2826 peak_local_bytes=0 peak_nonlocal_bytes=0
+  MMAudioTimelineSampler
+  branch_check outputs=4 compilable=0 selected=0 frames=2867
+  probe: 2867 frames in 12.00s size=2160x1350 fps=238.8 p50_ms=3.59 p95_ms=6.61 p99_ms=7.48
+  samples=2867 peak_local_bytes=0 peak_nonlocal_bytes=0
+  MossJSONPage
+  branch_check outputs=2 compilable=0 selected=0 frames=1150
+  probe: 1150 frames in 12.01s size=2160x1350 fps=95.8 p50_ms=8.66 p95_ms=30.93 p99_ms=44.00
+  samples=1150 peak_local_bytes=0 peak_nonlocal_bytes=0
+  单独复测 MossJSONPage，在其他回归、构建和隔离服务都结束之后。
+  retained=0 partial=0 rows_drawn=3171150 total_rows=3171150
+  ui=2.04/2.96 tessellate=0.33/0.44 raster=2.37/2.91 composite=0.00/0.00 present=0.03/0.08 pack_after_blit=0.00/0.00 ms (p50/p95)
+  buffer_acquire=0.00/0.00 submit=0.02/0.06 gpu_query=0.01/0.02 ms (p50/p95)
+  branch_check outputs=2 compilable=0 selected=0 frames=2349
+  probe: 2349 frames in 12.01s size=2160x1350 fps=195.6 p50_ms=4.83 p95_ms=6.13 p99_ms=15.40
+  samples=2349 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 正对照    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  合计 12563 次 DXGI 采样，前端进程本地与非本地显存峰值均为 0 B。未计桌面合成器、模型与后端。
+  部分测量与编译、回归同期运行，帧率不代表屏幕刷新率。清理 release 缓存后重新渲染，程序与 PNG 的哈希一致。

@@ -1,0 +1,47 @@
+2026-12-30  Better-CUI | 动态提示词
+Windows x64，隔离 ComfyUI 0.45.0 CPU，前端 1.58.5，本机端口 18189。未加载用户模型。
+命令与边界见 dynamic-prompts.md。合成示例由 CreateBoundingBoxes、Flux3LayoutPrompt、PreviewAny 构成。
+
+原版 graphToPrompt 与 Rust 对照。26 组文本 × 4 个分位点。额外比较五份执行图。
+dynamic_browser cases=104 fields=match template=match submitted=0
+dynamic_graph mode=direct api=match submitted=0
+dynamic_graph mode=primitive api=match submitted=0
+dynamic_graph mode=link api=match submitted=0
+dynamic_graph mode=boxes api=match submitted=0
+dynamic_graph mode=sdxl api=match submitted=0
+
+整图和分支各四次，抽取次数独立，结果可能相同。后端历史的执行参数中数组已解包，
+预览与本次执行参数一致，历史中的工作流保留原文。仅向隔离服务提交仓库示例。
+在可导出的 13 份本机文档、20 张画布内识别声明，在内存中替换可编辑字段，
+检查执行图中实际变化的实例。未输出文件名、正文或路径。
+test app::api_export::dynamic_prompt_dialog ... api_preview nodes=3 outputs=2 paints=24 submitted=0 unchanged=true templates=1 revealed=true
+test app::partial_tests::dynamic_prompt_queue ... dynamic_queue full=4 partial=4 distinct=6 preview=match history=template changed=false
+test dynamic_prompt::tests::dynamic_prompt_local ... dynamic_local files=17 exported=13 graphs=20 fields=16 instances=10 submitted=0 files_written=0
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 601 filtered out; finished in 2.55s
+
+常规回归和单独的目录快照复测。忽略项没有计入常规通过数。
+test result: ok. 532 passed; 0 failed; 75 ignored; 0 measured; 0 filtered out; finished in 56.96s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 0.27s
+
+普通发行版审计前后 17 份文件的 SHA-256 集合一致。
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+cargo fmt --check、全功能全目标 Clippy -D warnings、cargo build --release --locked 通过。
+Better-CUI.exe SHA-256 B24F887B8CCE1B705146A18BB32BDAC9D961BE1E2D7FF622467F7A88BB5BE133
+dynamic-prompts.png SHA-256 6254085FF27D13F2BD52BDC634BA6071D1AEEEFB07955B2B217E3BDB7B015698
+
+显示抽取文本的 2160 × 1350 隐藏窗口，与其他检查并行
+api_preview nodes=3 outputs=2 paints=5851 submitted=0 unchanged=true templates=1 revealed=true
+window_max_ms=6.31 over_16_67_ms=0 raster_max_ms=5.22 acquire_max_ms=0.08 submit_max_ms=1.57
+probe: 5851 frames in 12.00s size=2160x1350 fps=487.5 p50_ms=2.02 p95_ms=2.57 p99_ms=2.96
+samples=5851 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+单独复测
+api_preview nodes=3 outputs=2 paints=9412 submitted=0 unchanged=true templates=1 revealed=true
+window_max_ms=15.96 over_16_67_ms=0 raster_max_ms=5.02 acquire_max_ms=0.07 submit_max_ms=12.81
+probe: 9412 frames in 12.00s size=2160x1350 fps=784.3 p50_ms=1.23 p95_ms=1.53 p99_ms=2.38
+samples=9412 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+共 15,263 次 DXGI 前端进程采样，两项峰值 0 B。只覆盖所测场景与采样时刻，不含桌面合成与模型进程。
+隐藏窗口的绘制循环不限显示器刷新率，不用于承诺可见帧率。

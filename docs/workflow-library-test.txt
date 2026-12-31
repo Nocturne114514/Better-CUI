@@ -1,0 +1,63 @@
+工作流库回归与前端显存采样
+Windows x64，ComfyUI 0.45.0，前端包 1.58.5。原版使用无头 Edge，只允许访问本机独立服务。
+发布版 SHA-256 55183ef227f906e9f3df922a641987bcda6e040ae161a51f6e72eb69acf1521f
+在同一服务和画布下，发布版与 metrics 版截图文件相同。
+PNG SHA-256 f42f4c5cb1d42ec6bc332c48f8111dbc1962bd5269d120da51ca2e5611c64be9
+
+cargo fmt --check
+cargo clippy --release --locked --all-features --all-targets -- -D warnings
+cargo test --release --locked --features metrics --no-run
+单线程常规回归，未启用的测试另行按需要选择。
+test result: ok. 456 passed; 0 failed; 62 ignored; 0 measured; 0 filtered out; finished in 44.43s
+
+设置测试服务、测试目录和原版回存路径后，单线程执行 library、tabs、catalog 和容器优先级相关测试。
+这是与常规回归有交集的筛选结果，不能直接相加。
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test app::library::tests::library_browser_saved ... library_browser_saved files=18 loaded=match submitted=1 automatic=0 rgb=match pixels=393216
+test app::library::tests::library_local_corpus ... library_local files=17 rendered=17 writes=0 sent=0
+test app::library::tests::library_offline_and_late_response ... ok
+test app::library::tests::library_paths_filtering_and_folder_scope ... ok
+test app::library::tests::library_server_roundtrip ... library_real folders=ok encoded_name=ok dedup=ok save_as=ok save=ok conflict=protected late_edit=dirty local_detach=ok duplicate=protected api=ok close=ok submitted=0
+test app::tabs_tests::tabs_local_history_isolation ... tabs_local pages=17 camera=match undo=match redo=match
+test app::tabs_tests::tabs_queued_roundtrip ... tabs_queued images=4 background=match active=untouched
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 500 filtered out; finished in 3.32s
+
+额外指定的隔离服务测试
+test app::boundary_tests::boundary_execution_and_edit ... ok
+test app::partial_tests::instance_branch_queue ... ok
+test app::partial_tests::partial_checked_queue ... ok
+test app::partial_tests::partial_real_queue ... ok
+test app::picker::tests::picker_async_first_connection ... ok
+test app::proxy_tests::proxy_execution_pixels ... ok
+test app::save_tests::save_upstream_queue_notifications ... ok
+test app::tests::asynchronous_run_and_preview ... ok
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::picker_backend_pixels ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 507 filtered out; finished in 16.84s
+
+18191 使用独立临时用户目录。浏览器先读回 Rust 另存的合成渐变文件，核对节点连接和 API 参数，
+再通过原版 storeUserData 保存副本。Rust 读取后验证内置示例执行参数并显式提交一次。
+真实工作流只在本地内存中加载、切换和绘制，未上传内容、运行或写回。17 份原件 SHA-256 未变化。
+18189 提供另一份隔离节点目录。17 份中 13 份可导出，12 份通过整图编译。
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+
+隐藏窗口 2160×1350，CPU 绘制。目录条目来自合成案例，过程没有写入或运行任务。
+每半秒轮换搜索、目录、最近修改和名称排序，窗口仍在回放画布平移、缩放。
+不同轮次间合成另存文件数量有变化，rows_painted 是每帧绘制的条目累计数。
+library_files=16 rows=11 rows_painted=54175 transitions=23 submitted=0
+window_max_ms=14.86 over_16_67_ms=0 raster_max_ms=7.58 acquire_max_ms=0.09 submit_max_ms=1.52
+probe: 5525 frames in 12.00s size=2160x1350 fps=460.4 p50_ms=1.97 p95_ms=3.30 p99_ms=4.22
+samples=5525 peak_local_bytes=0 peak_nonlocal_bytes=0
+library_files=19 rows=11 rows_painted=59985 transitions=23 submitted=0
+window_max_ms=15.47 over_16_67_ms=0 raster_max_ms=7.70 acquire_max_ms=0.07 submit_max_ms=4.35
+probe: 5913 frames in 12.00s size=2160x1350 fps=492.7 p50_ms=1.93 p95_ms=2.65 p99_ms=3.53
+samples=5913 peak_local_bytes=0 peak_nonlocal_bytes=0
+只计当前进程的离散采样，不包含桌面合成和模型后端，无法排除采样间隙的瞬时分配。
+仅验证默认用户和本机 HTTP 后端。写入前检查无法排除检查与写入之间的并发修改。
+
+单独运行一键脚本，临时用户目录已释放。
+library_browser rust_opened=true nodes=6 links=5 inputs=match saved=true submitted=0
+test app::library::tests::library_browser_saved ... library_browser_saved files=15 loaded=match submitted=1 automatic=0 rgb=match pixels=393216

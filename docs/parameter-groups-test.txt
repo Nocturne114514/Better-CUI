@@ -1,0 +1,133 @@
+Better-CUI / Windows x64 / Original search functions from ComfyUI frontend 1.58.5
+build_directory=G:/Cache/Better-CUI/cargo
+release SHA256=206f00a7f13194198a0ee447939bb25685264b428c0f87782f2ccc8fe58ef8a3
+meter SHA256=2364b9e83ba2424ce568a3bb31fbeef7904490eaaa27c3a5942a9b7af8db71a7
+sample PNG SHA256=d88cb8a294c9e3bcb7f7a7e83acbb85b788fcb3497906473b9edfd8b1c76d376
+
+original_search_widgets cases=17 fields=6 ordered=match
+original_group_search cases=8 groups=3 ordered=match
+running 13 tests
+test app::params::checks::parameter_query_local_workflows ... form=DanbooruGalleryNode before=6 filtered=1
+form=H3ConcatManifest before=8 filtered=1
+form=MMAudioMuxToSource before=3 filtered=1
+form=MMAudioTimelineSampler before=6 filtered=1
+form=MossJSONPage before=3 filtered=1
+local_files=17 filtered_forms=5 unchanged=true submitted=0
+ok
+test app::params::checks::parameter_query_original_frontend_cases ... rust_search_widgets cases=17 fields=6 ordered=match
+ok
+test app::params::checks::parameter_query_threshold_and_scalar_kinds ... ok
+test app::params::checks::parameter_query_title_escape_and_owner ... ok
+test app::params::checks::parameter_query_visible_edit_and_undo ... ok
+test app::sections::tests::section_browser_order_and_fields ... rust_group_search cases=8 groups=3 ordered=match
+ok
+test app::sections::tests::section_edit_number_keeps_focus ... ok
+test app::sections::tests::section_edit_original_index_after_search ... ok
+test app::sections::tests::section_local_all_graphs ... group_audit files=17 graphs=28 nodes=495 slots=1156 queries_per_graph=3 matching_groups=243 unchanged=true submitted=0
+ok
+test app::sections::tests::section_stable_viewport_at_multiple_dpi ... parameter_viewport dpi=4 scenes=3 frames=168 stable=true
+ok
+test app::sections::tests::section_toggle_locate_and_details ... ok
+test app::sections::tests::section_visibility_updates_and_catalog_reload ... ok
+test app::tests::camera::camera_frame_matrix ... adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+camera_frame_matrix cases=9 frames=90 undo=0
+ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 690 filtered out; finished in 1.57s
+
+Release regression + original workflow audit (same output before and after)
+test result: ok. 613 passed; 0 failed; 90 ignored; 0 measured; 0 filtered out; finished in 44.42s
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=12/17
+
+Earlier build: camera regression with the original fixed-width sidebar reservation
+assertion `left == right` failed: sidebar
+  left: [433.0, 234.5, 0.93623024]
+ right: [430.86377, 234.5, 0.93623024]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 701 filtered out; finished in 0.43s
+Current build: stable width and framing
+samples=90 peak_local_bytes=0 peak_nonlocal_bytes=0
+camera_frame_matrix cases=9 frames=90 undo=0
+Expected argument guard
+Error: --inspect 与 --inspect-all 只能选择一个
+
+Native windows, release + metrics, 2160x1350, 12 s per case
+
+demo / 光线变化
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4580 unchanged=true submitted=0
+parameter_groups=2
+filtered_parameters=2
+window_max_ms=11.48 over_16_67_ms=0 raster_max_ms=8.48 acquire_max_ms=0.09 submit_max_ms=1.37
+probe: 4580 frames in 12.00s size=2160x1350 fps=381.6 p50_ms=2.47 p95_ms=3.52 p99_ms=5.09
+samples=4580 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+h3 / seed
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=4312 unchanged=true submitted=0
+parameter_groups=4
+filtered_parameters=4
+window_max_ms=38.22 over_16_67_ms=3 raster_max_ms=36.80 acquire_max_ms=0.13 submit_max_ms=1.83
+slow_frame index=3888 elapsed_ms=10453.97 gap_ms=38.224 ui=0.903 tessellate=0.452 raster=36.803 acquire=0.000 present=0.051 submit=0.027 query=0.020 outside=0.015
+slow_frame index=3933 elapsed_ms=10671.99 gap_ms=21.163 ui=0.675 tessellate=0.235 raster=20.186 acquire=0.000 present=0.054 submit=0.033 query=0.017 outside=0.013
+slow_frame index=3103 elapsed_ms=7251.51 gap_ms=19.269 ui=0.692 tessellate=0.289 raster=18.202 acquire=0.000 present=0.073 submit=0.035 query=0.034 outside=0.013
+probe: 4312 frames in 12.00s size=2160x1350 fps=359.3 p50_ms=2.53 p95_ms=5.59 p99_ms=8.72
+samples=4312 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+sub / number
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=1418 unchanged=true submitted=0
+parameter_groups=4
+filtered_parameters=15
+window_max_ms=40.90 over_16_67_ms=31 raster_max_ms=37.89 acquire_max_ms=0.19 submit_max_ms=1.13
+slow_frame index=1082 elapsed_ms=8470.89 gap_ms=40.904 ui=1.469 tessellate=1.440 raster=37.891 acquire=0.000 present=0.073 submit=0.044 query=0.022 outside=0.030
+slow_frame index=1092 elapsed_ms=8608.27 gap_ms=36.914 ui=1.272 tessellate=0.848 raster=34.704 acquire=0.000 present=0.078 submit=0.056 query=0.017 outside=0.012
+slow_frame index=1100 elapsed_ms=8728.58 gap_ms=25.371 ui=1.563 tessellate=1.077 raster=22.650 acquire=0.000 present=0.068 submit=0.043 query=0.020 outside=0.013
+probe: 1418 frames in 12.00s size=2160x1350 fps=118.2 p50_ms=8.21 p95_ms=13.38 p99_ms=19.66
+samples=1418 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+full / number
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3109 unchanged=true submitted=0
+parameter_groups=13
+filtered_parameters=17
+window_max_ms=46.25 over_16_67_ms=4 raster_max_ms=44.40 acquire_max_ms=0.18 submit_max_ms=6.32
+slow_frame index=639 elapsed_ms=3525.99 gap_ms=46.252 ui=1.201 tessellate=0.584 raster=44.402 acquire=0.000 present=0.052 submit=0.030 query=0.017 outside=0.013
+slow_frame index=697 elapsed_ms=3880.22 gap_ms=36.012 ui=1.132 tessellate=0.371 raster=34.256 acquire=0.000 present=0.061 submit=0.033 query=0.024 outside=0.192
+slow_frame index=2 elapsed_ms=26.42 gap_ms=26.419 ui=2.445 tessellate=0.548 raster=22.249 acquire=0.000 present=0.078 submit=0.053 query=0.020 outside=1.099
+probe: 3109 frames in 12.00s size=2160x1350 fps=259.0 p50_ms=3.48 p95_ms=6.47 p99_ms=10.25
+samples=3109 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+collapsed / 折叠
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+offline_inspector paints=3904 unchanged=true submitted=0
+parameter_groups=59
+window_max_ms=11.44 over_16_67_ms=0 raster_max_ms=7.44 acquire_max_ms=0.10 submit_max_ms=6.97
+probe: 3904 frames in 12.00s size=2160x1350 fps=325.3 p50_ms=2.96 p95_ms=3.93 p99_ms=5.88
+samples=3904 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+windows=5 samples=17323 peak_local_bytes=0 peak_nonlocal_bytes=0 over_16_67_ms=38 submitted=0
+
+Subgraph repeat without parallel compilation
+offline_inspector paints=2388 unchanged=true submitted=0
+parameter_groups=4
+filtered_parameters=15
+window_max_ms=14.43 over_16_67_ms=0 raster_max_ms=11.37 acquire_max_ms=0.09 submit_max_ms=2.82
+probe: 2388 frames in 12.00s size=2160x1350 fps=199.0 p50_ms=4.81 p95_ms=7.02 p99_ms=10.01
+samples=2388 peak_local_bytes=0 peak_nonlocal_bytes=0

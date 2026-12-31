@@ -1,0 +1,133 @@
+"""测试服务仅在项目内生成和使用合成输入。无站点、无用户数据、无全局历史。"""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from types import SimpleNamespace
+import glob
+import hashlib
+import logging
+import os
+import random
+import re
+import socket
+import time
+
+import comfy.model_management
+from comfy import model_management
+from comfy_api.latest import io
+import numpy as np
+from PIL import Image, ImageOps
+import torch
+from .sesqui_nodes import SesquiLatentUpscale
+
+TEXT_TYPE = "STRING"
+ALLOWED_EXT = (".png",)
+any_type = any = "*"
+# WAS 的路径相对服务进程工作目录解析。拒绝在项目目录之外创建测试数据。
+ROOT = Path(__file__).resolve().parents[3]
+assert ROOT == (Path.cwd() / "target").resolve()
+INPUT = ROOT / "batch-in"
+OUTPUT = ROOT / "batch-out"
+for folder in (INPUT, OUTPUT):
+    if folder.resolve().parent != ROOT:
+        raise ValueError("unexpected fixture path")
+    folder.mkdir(exist_ok=True)
+y, x = np.mgrid[:96, :128]
+for name, channels in (("01-sky", [x + 32, y + 90, 192 + ((x+y) % 46)]),
+                       ("02-leaf", [x // 2 + 20, y + 130, 50 + ((x*y) % 80)])):
+    image = np.stack(channels, axis=-1).astype(np.uint8)
+    Image.fromarray(image).save(INPUT / (name + ".png"))
+
+
+class Store(dict):
+    """原版计数器按标签读写；只替换底层持久化，不更改排序、索引和换批规则。"""
+    def get(self, cat, key):
+        return self.getDict(cat).get(key)
+
+    def insert(self, cat, key, value):
+        self.getDict(cat)[key] = value
+
+    def getDict(self, cat):
+        return self.setdefault(cat, {})
+
+    def getDB(self):
+        return self
+
+    def insertCat(self, cat):
+        self.getDict(cat)
+
+
+WDB = Store()
+WAS_HISTORY_DATABASE = None
+WASDatabase = lambda _: WDB
+update_history_images = update_history_text_files = lambda _: None
+
+
+class cstr:
+    color = SimpleNamespace(YELLOW="", END="")
+
+    def __init__(self, value):
+        self.msg = self.warning = self.error = self
+
+    def print(self):
+        pass
+
+
+def isAllowedFilepath(path):
+    return Path(path).resolve().parent == OUTPUT
+
+
+# INSERT_UPSTREAM
+
+
+def check_input(path, pattern):
+    if path != "target/batch-in" or pattern not in ("*", "*.png", "01*.png", "02*.png"):
+        raise ValueError("expected test files")
+
+
+class ReadBatch(WAS_Load_Image_Batch):
+    @classmethod
+    def IS_CHANGED(cls, **kw):
+        # 缓存探测早于外部端口解析。此时没有本地路径可供校验，按需重算。
+        # 真正读图时仍严格检查解析后的路径和匹配规则。
+        if kw.get("path") is None or kw.get("pattern") is None:
+            return float("NaN")
+        check_input(kw["path"], kw["pattern"])
+        return super().IS_CHANGED(**kw)
+
+    def load_batch_images(self, **kw):
+        check_input(kw["path"], kw["pattern"])
+        return super().load_batch_images(**kw)
+
+
+class WriteText(WAS_Text_Save):
+    def save_text_file(self, **kw):
+        if (kw["path"] != "target/batch-out" or not re.fullmatch(r"(0[12]-(sky|leaf)|case-[0-9]+)", kw["filename_prefix"])
+                or kw["file_extension"] != ".txt" or kw["encoding"] != "utf-8"
+                or kw["filename_delimiter"] != "_" or kw["filename_suffix"] not in ("", "-note")):
+            raise ValueError("expected test output")
+        return super().save_text_file(**kw)
+
+
+class LatentProbe:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"latent": ("LATENT",)}}
+
+    OUTPUT_NODE = True
+    RETURN_TYPES = ()
+    FUNCTION = "inspect"
+    CATEGORY = "fixture"
+
+    def inspect(self, latent):
+        t = latent["samples"].cpu().float().contiguous()
+        assert torch.isfinite(t).all()
+        return {"ui": {"text": [f"{list(t.shape)} {hashlib.sha256(t.numpy().tobytes()).hexdigest()}"]}}
+
+
+NODE_CLASS_MAPPINGS = {"Load Image Batch": ReadBatch, "Save Text File": WriteText,
+                       "Text Concatenate": WAS_Text_Concatenate, "ColorMatchV2": ColorMatchV2,
+                       "SesquiLatentUpscale": SesquiLatentUpscale, "easy cleanGpuUsed": cleanGPUUsed,
+                       "LayerUtility: PurgeVRAM V2": PurgeVRAM_V2, "BCUI_LatentProbe": LatentProbe}
+NODE_DISPLAY_NAME_MAPPINGS = {"ColorMatchV2": "Color Match V2", "SesquiLatentUpscale": "Upscale Latent (SesquiLSR)",
+                              "easy cleanGpuUsed": "Clean VRAM Used", "LayerUtility: PurgeVRAM V2": "LayerUtility: Purge VRAM V2"}
+

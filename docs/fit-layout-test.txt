@@ -1,0 +1,40 @@
+Better-CUI / Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5 / Edge
+build_directory=G:/Cache/Better-CUI/cargo
+release sha256=a1e845fc913f842caaa7a2244fd6581406ca64db91a1d7e641dc29efd8ad1964
+metrics sha256=eb0fd116e17689705d275cfd453c105d9a9068985445a0764f9e9bb03ee2bbdf
+reference fit_layout.json sha256=07ede1fcb81be6f8b2bb5f38d7ca3b3c74729f29def95379ad6edc48d09b824e
+gradient offline PNG, release and metrics sha256=22604bddab1c681b35e587e692d892750f09e1adb4c9ff9f7c45a4f7a597b51c
+cargo fmt --all -- --check OK
+cargo clippy --offline --release --locked --all-targets --all-features -- -D warnings OK
+test result: ok. 648 passed; 0 failed; 101 ignored; 0 measured; 0 filtered out; finished in 33.16s
+PASS files=78 graphs=89 nodes=460 links=409
+local files (read only) audit compared with previous release, bytewise equal
+PASS files=17 graphs=28 nodes=495 links=541
+api_exportable=13/17 drafts=1
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=4 inactive_only_types=11
+
+fit_original nodes=100 groups=15 drags=2 submitted=0
+fit_layout_local_workflows ... fit_local files=17 graphs=28 nodes=495 resized=287 groups=54 adjusted=53 submitted=0
+fit_layout_menu_and_history ... fit_menu nodes=match group=match undo=match submitted=0
+fit_layout_mixed_nodes ... fit_mixed nodes=8 undo=match redo=match repeated=noop
+fit_layout_nested_group_drag ... fit_nested original_drags=2 frames=6 nodes=5 motion=match release=match undo=match redo=match submitted=0
+fit_layout_original_groups ... fit_groups source=original cases=15 members=match bounds=match
+node_resize_minimum classes=46 fit_command=92 geometry=match
+layout_cycles=8 align=1 snap=1 resize=4 fit_nodes=1 fit_groups=1 undo=match redo=match submitted=0
+layout_exact=260 partial=245
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 739 filtered out; finished in 1.30s
+
+--layout-probe-hidden (metrics, DXGI CurrentUsage for front end only)
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+layout_cycles=605 align=76 snap=76 resize=303 fit_nodes=75 fit_groups=75 undo=match redo=match submitted=0
+retained=15809 partial=2799 rows_drawn=3865777 total_rows=26153550
+window_max_ms=3.98 over_16_67_ms=0 raster_max_ms=2.38 acquire_max_ms=0.08 submit_max_ms=1.43
+slowest_1pct_mean_ms n=194 gap=2.158 ui=0.326 multiline=0.000 tessellate=0.200 raster=1.481 acquire=0.000 present=0.111 submit=0.047 query=0.008 outside=0.041
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.13/0.28 tessellate=0.11/0.20 raster=0.10/1.27 composite=0.00/0.00 present=0.01/0.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.00/0.03 gpu_query=0.00/0.01 ms (p50/p95)
+probe: 19373 frames in 12.00s size=2160x1350 fps=1614.3 p50_ms=0.38 p95_ms=1.75 p99_ms=2.00
+samples=19373 peak_local_bytes=0 peak_nonlocal_bytes=0

@@ -1,0 +1,61 @@
+--- 浏览器复制、Rust 粘贴及返回原版浏览器 ---
+clipboard_browser case=gradient nodes=6 links=5 defs=0 groups=0
+clipboard_browser case=subgraph nodes=4 links=2 defs=1 groups=0
+clipboard_browser case=reroutes nodes=7 links=6 defs=0 groups=0
+clipboard_browser case=routed-subgraph nodes=5 links=4 defs=1 groups=0
+clipboard_browser case=states nodes=9 links=8 defs=0 groups=2
+clipboard_exchange case=gradient nodes=6 api=match layout=match browser_repaste=match
+clipboard_exchange case=subgraph nodes=4 api=match layout=match browser_repaste=match
+clipboard_exchange case=reroutes nodes=7 api=match layout=match browser_repaste=match
+clipboard_exchange case=routed-subgraph nodes=5 api=match layout=match browser_repaste=match
+clipboard_exchange case=states nodes=9 api=match layout=match browser_repaste=match
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::tests::clipboard_across_tabs_undo_and_reopen ... ok
+test clipboard::exchange_tests::clipboard_browser_payloads ... ok
+test clipboard::exchange_tests::clipboard_default_title_from_definition ... ok
+test clipboard::exchange_tests::clipboard_definitions_are_isolated ... ok
+test clipboard::exchange_tests::clipboard_external_wires_and_malformed_data ... ok
+test clipboard::exchange_tests::clipboard_link_labels_and_group_offset ... ok
+test clipboard::exchange_tests::clipboard_local_documents ... clipboard_local files=17 root_nodes=340 defs=11 formats=2 submitted=0
+test clipboard::exchange_tests::clipboard_nested_instances_and_proxies ... ok
+test native::checks::clipboard_full_and_retained_frames ... clipboard_cycles=2 nodes=5 definitions=1 points=6 undo=match redo=match
+clipboard_cycles=2 nodes=5 definitions=1 points=6 undo=match redo=match
+clipboard_exact=68 partial=57
+test result: ok. 264 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 79.83s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+clipboard_exact=68 partial=57
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 252 filtered out; finished in 14.32s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 268 filtered out; finished in 2.37s
+--- 本地 H3 主图，未执行 ---
+ui=0.53/3.90 tessellate=0.27/0.69 raster=1.69/4.17 composite=0.00/0.00 present=1.41/3.71 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1948 frames in 12.00s size=2160x1350 fps=162.3 p50_ms=4.87 p95_ms=12.83 p99_ms=18.59
+samples=1948 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 内存选区粘贴与撤销重做 ---
+clipboard_cycles=147 nodes=5 definitions=1 points=6 undo=match redo=match
+ui=0.21/0.57 tessellate=0.10/0.32 raster=0.10/1.41 composite=0.00/0.00 present=1.21/2.82 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 4717 frames in 12.00s size=2160x1350 fps=393.0 p50_ms=2.07 p95_ms=5.63 p99_ms=8.11
+samples=4717 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=500 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.27/0.61 tessellate=0.13/0.23 raster=3.38/4.80 composite=0.00/0.00 present=1.01/2.29 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2267 frames in 12.01s size=2160x1350 fps=188.8 p50_ms=5.16 p95_ms=7.91 p99_ms=10.26
+samples=2267 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 264 filtered out; finished in 0.80s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=8932
+--- 清理后复核 ---
+exe_sha256=351AEEAB0DF6BE5C5CC11DBD386DC058E208CFEC7775DB0F334C7A83E4438C9D
+before_after_png=match sha256=22F26E660129843C648FEEA9BA0CE9E77A39C8E3C93AE5AEC4D6D6259058194A

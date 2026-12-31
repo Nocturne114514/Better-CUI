@@ -1,0 +1,91 @@
+2026-12-31 Windows x64 / ComfyUI v0.45.0 / frontend 1.58.5
+Metrics SHA256 7CCF8B8FA3EED99CB4DFD63A4E67A5F9E6B8B713BEDC6904D816D05260623532
+Ordinary release SHA256 8DEAFCF63C8DBED5A94682948937C8A0ACF229733551FA2683F9D39770E96669
+examples/gradient.json SHA256 CDEC804AE1BB2B9A6B00A5A6FB3A60D36D062E8DCA6E8D2AD2F0BAE0B71DD859
+
+Original frontend / scripts/compat/pinch.py (CDP viewport and device scale factor)
+Edge 159.0.4402.78
+open steps= 4 view= [1.5, -67.49999999999983, 180.00000000000017] node= [0, 0]
+header steps= 2 view= [1.5, 114.99999999999999, 247.5] node= [-40, 0]
+tiny steps= 2 view= [2, -300, -50] node= [0, 0]
+snap steps= 2 view= [1.3, 56.14676616915428, 153] node= [0, 0]
+wheel_cases=18 limits=5 anchor=match
+resize_cases=4 dpi_cases=4 viewport=match node=unchanged
+
+Before fix / dpi_pinch_rebases_after_lift / 100% -> 125%, stationary touches, expected zoom=1 offset=[200 240]
+zoom=1.482228 offset=[18.6 147.5]
+
+After fix / cargo test --release --locked --features metrics -- dpi_ pinch_ retained_window_selection --test-threads=1 --nocapture
+test app::relink_probe::pinch::tests::dpi_idle_viewport_matches_browser ... ok
+test app::relink_probe::pinch::tests::dpi_pinch_rebases_after_lift ... ok
+test app::relink_probe::pinch::tests::pinch_cancel_recovery_and_single_finger ... ok
+test app::relink_probe::pinch::tests::pinch_intermediate_and_limits ... ok
+test app::relink_probe::pinch::tests::pinch_local_scopes ... pinch_local files=17 scopes=28 ports=27 written=0 submitted=0
+test app::relink_probe::pinch::tests::pinch_native_zoom_and_guards ... ok
+test app::relink_probe::pinch::tests::pinch_wheel_matrix ... pinch_wheel cases=18 limits=5 reversed_same_frame=true
+test native::checks::grid_dpi_clip_and_subpixels ... ok
+test native::checks::pinch_full_and_retained_frames ... pinch_cycles=2 open=match header=protected tiny=match snap=match wheel=match submitted=0
+pinch_exact=68 partial=38
+test native::checks::retained_window_selection_resize_and_unknown_age ... text_cycles=9 history=1 submissions=0
+retained_window_exact=52 pixels=67486014 partial=41 drawn=18947 total=46854 full_us=2689 incremental_us=2437
+test native::resize::dpi_resize_preserved_matches_full ... pinch_cycles=2 open=match header=protected tiny=match snap=match wheel=match submitted=0
+resize_exact=68 partial=38 full_on_change=7
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 639 filtered out; finished in 12.27s
+
+--resize-probe --hidden / 150% Windows display scale, synthetic contacts, no prompt submission
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+resize_present=2160x1350 dpi=1.5 refreshed=1350
+resize_present=1817x1205 dpi=1.5 refreshed=1205
+resize_present=2034x1181 dpi=1.5 refreshed=1181
+resize_present=1752x1233 dpi=1.5 refreshed=1233
+resize_present=2160x1350 dpi=1.5 refreshed=1350
+pinch_cycles=244 open=match header=protected tiny=match snap=match wheel=match submitted=0
+resize_verified=4 submitted=0
+retained=4398 partial=0 rows_drawn=4345632 total_rows=9916587
+window_max_ms=11.90 over_16_67_ms=0 raster_max_ms=9.03 acquire_max_ms=0.15 submit_max_ms=3.19
+slowest_1pct_mean_ms n=79 gap=6.591 ui=1.588 multiline=0.000 tessellate=0.425 raster=3.880 acquire=0.002 present=0.417 submit=0.378 query=0.031 outside=0.280
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.35/0.79 tessellate=0.17/0.40 raster=0.18/2.30 composite=0.00/0.00 present=0.04/0.26 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.02/0.23 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 7828 frames in 12.00s size=2160x1350 fps=652.2 p50_ms=1.09 p95_ms=3.57 p99_ms=5.02
+samples=7828 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+--resize-probe / 150% Windows display scale, synthetic contacts, no prompt submission
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+resize_present=2160x1350 dpi=1.5 refreshed=1350
+resize_present=1817x1205 dpi=1.5 refreshed=1205
+resize_present=2034x1181 dpi=1.5 refreshed=1181
+resize_present=1752x1233 dpi=1.5 refreshed=1233
+resize_present=2160x1350 dpi=1.5 refreshed=1350
+pinch_cycles=166 open=match header=protected tiny=match snap=match wheel=match submitted=0
+resize_verified=4 submitted=0
+retained=2990 partial=0 rows_drawn=2922301 total_rows=6667475
+window_max_ms=22.02 over_16_67_ms=3 raster_max_ms=4.62 acquire_max_ms=0.15 submit_max_ms=18.71
+slowest_1pct_mean_ms n=54 gap=7.986 ui=1.346 multiline=0.000 tessellate=0.377 raster=1.741 acquire=0.006 present=2.527 submit=2.498 query=0.017 outside=1.989
+multiline_ms p50=0.000 p95=0.000 p99=0.000
+ui=0.31/0.58 tessellate=0.15/0.38 raster=0.14/1.69 composite=0.00/0.00 present=0.81/1.72 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.79/1.70 gpu_query=0.01/0.02 ms (p50/p95)
+probe: 5323 frames in 12.00s size=2160x1350 fps=443.6 p50_ms=2.09 p95_ms=4.07 p99_ms=5.61
+samples=5323 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+Regression / --test-threads=1
+test result: ok. 569 passed; 0 failed; 81 ignored; 0 measured; 0 filtered out; finished in 86.90s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 649 filtered out; finished in 0.95s
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+Edge 159.0.4402.78 catalog=sorted
+EmptyImage ['width', 'height', 'batch_size', 'color']
+gradient nodes=6 original=match resaved=match restored=match pixels=match
+batch nodes=12 original=match resaved=match restored=match pixels=match
+video nodes=13 original=match resaved=match restored=match pixels=match
+subgraph nodes=4 original=match resaved=match restored=match pixels=match
+routed-subgraph nodes=6 original=match resaved=match restored=match pixels=match
+reroutes nodes=6 original=match resaved=match restored=match pixels=match
+catalog_frames files=17 scopes=28 png_identical=28 originals=unchanged submitted=0

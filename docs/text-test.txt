@@ -1,0 +1,173 @@
+Rust 与隔离 ComfyUI 回归
+
+inline_submit latest_match=true lines=10 saved=match
+test app::tests::inline_fifth_prompt_unicode_weight_focus_and_document_history ... ok
+test app::tests::inline_ime_cancel_commit_and_connected_fields ... ok
+test app::tests::inline_linked_text_and_reordered_object ... ok
+test app::tests::inline_local_workflow_controls ... text_workflows=17 nodes=143 connected=7 paste_and_undo=376
+test app::tests::inline_multiline_scroll_switch_and_save_same_frame ... ok
+browser_to_rust pixels=32768 max_error=1 erase=restored
+test app::weight::inline_weight_browser_cases ... ok
+test app::weight::tests::nested_and_numeric_labels ... ok
+test app::weight::tests::unicode_weight_roundtrip ... ok
+test native::checks::inline_text_probe_frame_and_selection ... text_cycles=3 history=1 submissions=0
+test result: ok. 99 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 65.17s
+PASS files=17 graphs=28 nodes=495 links=541
+compiled=1/17 missing=64
+
+原版前端按键
+
+browser_weight_cases=13 shortcuts=16 matched
+
+原版执行图对照
+
+gradient nodes=6 source=match browser_resaved=match
+batch nodes=12 source=match browser_resaved=match
+video nodes=13 source=match browser_resaved=match
+prompts nodes=3 source=match browser_resaved=match
+subgraph nodes=4 source=match browser_resaved=match
+reroutes nodes=6 source=match browser_resaved=match
+routed-subgraph nodes=6 source=match browser_resaved=match
+packed nodes=6 source=match browser_resaved=match
+nested nodes=6 source=match browser_resaved=match
+inner-unpacked nodes=6 source=match browser_resaved=match
+unpacked nodes=6 source=match browser_resaved=match
+route-edited nodes=6 source=match browser_resaved=match
+route-branch nodes=6 source=match browser_resaved=match
+route-child nodes=6 source=match browser_resaved=match
+route_ids parent=1 child=2 independent=match
+route_geometry=matched shared_prefix=matched child=matched
+route-packed nodes=6 source=match browser_resaved=match
+route-unpacked nodes=6 source=match browser_resaved=match
+route_migration layers=match outputs=match active_points=6 browser_floating_flags=2
+promoted nodes=6 source=match browser_resaved=match
+port-label nodes=6 source=match browser_resaved=match
+port-move nodes=6 source=match browser_resaved=match
+port-remove nodes=6 source=match browser_resaved=match
+port-disconnect source=absent rust_preflight=rejected browser_resaved=rejected
+independent_subgraph_edits=4 matched promoted=120
+native-model nodes=4 source=match browser_resaved=match
+instance-model nodes=4 source=match browser_resaved=match
+inline-edit nodes=3 source=match browser_resaved=match
+localized nodes=6 source=match browser_resaved=match
+
+画布输入窗口
+
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+text_cycles=273 history=1 submissions=0
+ui=0.57/1.00 tessellate=0.53/1.03 raster=3.30/6.32 composite=0.00/0.00 present=2.31/5.74 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1374 frames in 12.00s size=2160x1350 fps=114.5 p50_ms=7.50 p95_ms=13.25 p99_ms=25.48
+samples=1374 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+真实工作流窗口
+
+workflow=1 scope=root nodes=21 links=17 groups=3
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+ui=1.31/5.43 tessellate=1.60/7.14 raster=5.37/12.84 composite=0.00/0.00 present=2.34/8.44 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 451 frames in 7.00s size=2160x1350 fps=64.4 p50_ms=12.22 p95_ms=30.67 p99_ms=47.48
+workflow=1 scope=0 nodes=30 links=29 groups=1
+ui=0.80/10.52 tessellate=1.05/16.96 raster=6.30/22.27 composite=0.00/0.00 present=4.77/37.11 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 261 frames in 7.10s size=2160x1350 fps=36.7 p50_ms=16.73 p95_ms=77.80 p99_ms=174.24
+workflow=1 scope=1 nodes=15 links=13 groups=1
+ui=0.73/4.33 tessellate=1.03/4.62 raster=6.62/14.76 composite=0.00/0.00 present=3.29/11.75 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 400 frames in 7.03s size=2160x1350 fps=56.9 p50_ms=13.51 p95_ms=37.65 p99_ms=74.37
+workflow=2 scope=root nodes=16 links=16 groups=3
+ui=0.44/1.76 tessellate=0.59/3.23 raster=9.35/20.86 composite=0.00/0.00 present=2.84/10.33 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 373 frames in 7.01s size=2160x1350 fps=53.2 p50_ms=14.97 p95_ms=35.44 p99_ms=84.55
+workflow=3 scope=root nodes=22 links=26 groups=7
+ui=1.68/7.24 tessellate=1.76/8.53 raster=9.29/14.90 composite=0.00/0.00 present=3.00/14.53 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 322 frames in 7.02s size=2160x1350 fps=45.9 p50_ms=18.65 p95_ms=39.44 p99_ms=84.25
+workflow=4 scope=root nodes=15 links=11 groups=1
+ui=1.06/3.01 tessellate=1.36/3.19 raster=6.08/10.72 composite=0.00/0.00 present=2.35/5.01 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 544 frames in 7.01s size=2160x1350 fps=77.6 p50_ms=11.78 p95_ms=20.43 p99_ms=30.48
+workflow=5 scope=root nodes=20 links=16 groups=0
+ui=2.80/15.95 tessellate=1.58/9.95 raster=7.54/16.53 composite=0.00/0.00 present=2.97/16.40 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 280 frames in 7.02s size=2160x1350 fps=39.9 p50_ms=18.39 p95_ms=58.26 p99_ms=140.83
+workflow=5 scope=0 nodes=3 links=5 groups=0
+ui=0.47/6.95 tessellate=0.37/3.29 raster=3.59/11.24 composite=0.00/0.00 present=4.81/18.32 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 445 frames in 7.01s size=2160x1350 fps=63.5 p50_ms=12.27 p95_ms=33.19 p99_ms=44.86
+workflow=6 scope=root nodes=27 links=19 groups=1
+ui=1.15/4.70 tessellate=1.08/6.04 raster=6.00/11.54 composite=0.00/0.00 present=2.52/8.83 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 480 frames in 7.00s size=2160x1350 fps=68.5 p50_ms=12.56 p95_ms=25.97 p99_ms=35.27
+workflow=6 scope=0 nodes=23 links=54 groups=4
+ui=1.80/13.38 tessellate=3.77/25.73 raster=14.90/27.68 composite=0.00/0.00 present=3.65/48.28 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 186 frames in 7.00s size=2160x1350 fps=26.6 p50_ms=27.29 p95_ms=97.80 p99_ms=252.53
+workflow=7 scope=root nodes=20 links=16 groups=0
+ui=1.44/39.71 tessellate=2.75/50.95 raster=7.69/44.53 composite=0.00/0.00 present=15.19/212.00 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 72 frames in 7.01s size=2160x1350 fps=10.3 p50_ms=53.79 p95_ms=280.22 p99_ms=521.59
+workflow=8 scope=root nodes=5 links=3 groups=3
+ui=35.60/87.80 tessellate=5.84/35.30 raster=8.21/40.94 composite=0.00/0.00 present=64.99/313.44 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 43 frames in 7.23s size=2160x1350 fps=5.9 p50_ms=154.66 p95_ms=401.26 p99_ms=474.08
+workflow=8 scope=0 nodes=16 links=24 groups=2
+ui=1.64/32.48 tessellate=5.12/36.20 raster=11.93/51.19 composite=0.00/0.00 present=13.62/202.86 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 83 frames in 7.05s size=2160x1350 fps=11.8 p50_ms=43.48 p95_ms=256.94 p99_ms=409.08
+workflow=9 scope=root nodes=31 links=24 groups=4
+ui=1.53/16.20 tessellate=1.97/16.83 raster=9.75/26.87 composite=0.00/0.00 present=6.06/86.44 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 183 frames in 7.04s size=2160x1350 fps=26.0 p50_ms=24.43 p95_ms=109.81 p99_ms=215.71
+workflow=9 scope=0 nodes=30 links=29 groups=1
+ui=0.89/24.79 tessellate=1.59/38.71 raster=7.83/48.73 composite=0.00/0.00 present=8.74/143.68 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 113 frames in 7.20s size=2160x1350 fps=15.7 p50_ms=33.87 p95_ms=205.32 p99_ms=300.18
+workflow=9 scope=1 nodes=15 links=13 groups=1
+ui=1.13/22.59 tessellate=2.69/37.45 raster=18.65/48.35 composite=0.00/0.00 present=22.05/250.62 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 61 frames in 7.02s size=2160x1350 fps=8.7 p50_ms=66.11 p95_ms=302.13 p99_ms=353.84
+workflow=10 scope=root nodes=24 links=32 groups=3
+ui=7.77/40.93 tessellate=2.81/21.25 raster=14.03/48.76 composite=0.00/0.00 present=12.67/186.95 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 80 frames in 7.04s size=2160x1350 fps=11.4 p50_ms=49.54 p95_ms=250.11 p99_ms=454.95
+workflow=11 scope=root nodes=19 links=23 groups=3
+ui=40.62/267.73 tessellate=3.44/104.74 raster=12.87/59.75 composite=0.00/0.00 present=58.91/200.67 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 36 frames in 7.09s size=2160x1350 fps=5.1 p50_ms=142.93 p95_ms=515.21 p99_ms=582.24
+workflow=11 scope=0 nodes=5 links=6 groups=0
+ui=0.72/8.83 tessellate=0.72/8.34 raster=5.23/15.11 composite=0.00/0.00 present=3.84/30.72 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 327 frames in 7.01s size=2160x1350 fps=46.6 p50_ms=13.18 p95_ms=55.62 p99_ms=154.95
+workflow=11 scope=1 nodes=5 links=6 groups=0
+ui=0.79/12.07 tessellate=0.94/15.93 raster=6.81/26.00 composite=0.00/0.00 present=6.02/44.67 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 231 frames in 7.01s size=2160x1350 fps=33.0 p50_ms=20.27 p95_ms=81.54 p99_ms=211.27
+workflow=12 scope=root nodes=59 links=58 groups=8
+ui=0.90/4.75 tessellate=1.38/11.31 raster=6.80/21.12 composite=0.00/0.00 present=3.72/24.59 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 264 frames in 7.19s size=2160x1350 fps=36.7 p50_ms=16.22 p95_ms=56.00 p99_ms=344.68
+workflow=13 scope=root nodes=27 links=38 groups=3
+ui=0.78/5.69 tessellate=1.23/10.53 raster=5.42/13.96 composite=0.00/0.00 present=3.42/14.26 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 391 frames in 7.01s size=2160x1350 fps=55.8 p50_ms=13.66 p95_ms=37.41 p99_ms=119.94
+workflow=14 scope=root nodes=8 links=6 groups=0
+ui=1.52/27.53 tessellate=1.00/13.12 raster=5.68/24.81 composite=0.00/0.00 present=3.71/88.07 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 214 frames in 7.10s size=2160x1350 fps=30.1 p50_ms=16.20 p95_ms=144.31 p99_ms=243.80
+workflow=15 scope=root nodes=5 links=6 groups=1
+ui=7.56/84.46 tessellate=0.60/25.48 raster=10.53/50.24 composite=0.00/0.00 present=30.60/427.64 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 51 frames in 7.33s size=2160x1350 fps=7.0 p50_ms=67.88 p95_ms=509.70 p99_ms=1082.26
+workflow=15 scope=0 nodes=11 links=27 groups=0
+ui=42.12/378.30 tessellate=37.54/105.61 raster=18.72/123.78 composite=0.00/0.00 present=92.57/303.70 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 25 frames in 7.09s size=2160x1350 fps=3.5 p50_ms=241.42 p95_ms=570.35 p99_ms=733.10
+workflow=15 scope=1 nodes=2 links=4 groups=0
+ui=0.70/122.40 tessellate=0.38/58.22 raster=6.10/50.31 composite=0.00/0.00 present=26.56/224.21 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 71 frames in 7.04s size=2160x1350 fps=10.1 p50_ms=48.26 p95_ms=335.77 p99_ms=718.82
+workflow=16 scope=root nodes=3 links=0 groups=0
+ui=0.47/14.72 tessellate=0.33/8.95 raster=3.18/19.96 composite=0.00/0.00 present=9.21/59.04 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 236 frames in 7.09s size=2160x1350 fps=33.3 p50_ms=19.54 p95_ms=80.71 p99_ms=190.41
+workflow=17 scope=root nodes=18 links=20 groups=4
+ui=16.12/91.92 tessellate=4.99/32.46 raster=9.48/32.88 composite=0.00/0.00 present=14.25/196.00 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 65 frames in 7.23s size=2160x1350 fps=9.0 p50_ms=57.42 p95_ms=320.59 p99_ms=517.54
+tour files=17 graphs=28
+samples=6288 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digests=unchanged
+
+窗口巡检期间抽样 CPU 占用（整机为 100%，图号按出现次序从 1 起算）
+graph=10 system_pct=100 app_pct=4.2 seconds=1.32
+graph=11 system_pct=100 app_pct=1.1 seconds=1.1
+graph=13 system_pct=100 app_pct=1.6 seconds=1.12
+graph=14 system_pct=100 app_pct=2.3 seconds=1.09
+graph=15 system_pct=100 app_pct=1.4 seconds=1.18
+graph=18 system_pct=100 app_pct=1.9 seconds=1.32
+graph=20 system_pct=100 app_pct=2.3 seconds=1.14
+graph=21 system_pct=100 app_pct=4.8 seconds=1.15
+graph=22 system_pct=100 app_pct=4.9 seconds=1.07
+graph=23 system_pct=100 app_pct=0.9 seconds=1.31
+graph=24 system_pct=100 app_pct=0.3 seconds=1.37
+graph=25 system_pct=100 app_pct=0.1 seconds=1.93
+graph=27 system_pct=100 app_pct=2.9 seconds=1.2
+graph=28 system_pct=100 app_pct=1.8 seconds=1.22

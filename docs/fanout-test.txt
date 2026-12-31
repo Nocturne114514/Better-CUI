@@ -1,0 +1,47 @@
+--- isolated CPU service and offline workflow audit ---
+test app::tests::floating_browser_and_preview ... floating_fanout_pixels=393216 exact=match
+test app::tests::floating_expand_fanout_drag ... ok
+test app::tests::floating_expand_fanout_is_atomic ... ok
+test app::tests::floating_expand_fanout_three_targets ... ok
+test native::checks::fanout_full_and_retained_frames ... fanout_cycles=2 targets=2 independent=8 undo=match redo=match
+fanout_cycles=2 targets=2 independent=8 undo=match redo=match
+fanout_exact=68 partial=58
+test result: ok. 172 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 58.99s
+catalog_audit blocked=15 no_output=1 other_errors=0 required_types=45 inactive_only_types=11
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- original browser frontend 1.58.5, isolated synthetic graphs ---
+floating=fanout-instance stubs=1 links=2 points=2 reload=match
+floating=fanout-native-unpack stubs=0
+floating=fanout-expanded stubs=2 links=3 points=8 reload=match
+fanout-drag nodes=6 source=match browser_resaved=match
+floating=fanout-drag stubs=0 links=5
+floating=fanout-reconnected stubs=0 links=5 points=8 reload=match
+floating-fanout-reconnected nodes=6 source=match browser_resaved=match
+floating=fanout-drag links=match tips=match api=match native_points=2 rust_points=8
+--- native CPU interactive replay ---
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+fanout_cycles=150 targets=2 independent=8 undo=match redo=match
+retained=3915 partial=302 rows_drawn=847714 total_rows=6508350
+ui=0.18/0.38 tessellate=0.13/0.26 raster=0.12/1.50 composite=0.00/0.00 present=1.02/5.67 pack_after_blit=0.00/0.00 ms (p50/p95)
+buffer_acquire=0.00/0.00 submit=0.99/5.65 gpu_query=0.01/0.01 ms (p50/p95)
+probe: 4821 frames in 12.00s size=2160x1350 fps=401.7 p50_ms=1.79 p95_ms=6.49 p99_ms=7.21
+samples=4821 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA synthetic diffusion model and CPU preview ---
+sampling_frames=1393 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+probe: 2598 frames in 12.00s size=2160x1350 fps=216.5 p50_ms=4.54 p95_ms=7.63 p99_ms=9.33
+samples=2598 peak_local_bytes=0 peak_nonlocal_bytes=0
+test app::tests::tiny_live_inference_roundtrip ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.78s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0
+--- release after cargo clean --profile release --locked, 3484 files 1.1 GiB ---
+exe_sha256=CA8E4B14F0CE6D691CF69B284645F9D878C3B996C6D0AAF3412B97859A5D50A3
+before_after_png=match sha256=8C9226C9336F4C0C91336829ABA8F5BA7436038A813C7A7194C37852963AC02A

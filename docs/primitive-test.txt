@@ -1,0 +1,49 @@
+2026-12-30  Better-CUI | 共用参数 PrimitiveNode
+Windows x64，release，隔离 ComfyUI 0.45.0 CPU，端口 18189，启用 ShotDetect 和 MMAudio 声明。
+操作、边界和复测命令见 primitive.md。仅向隔离服务提交合成渐变图，未提交本机工作流。
+
+原版浏览器与 Rust 对照，检查初值、传播、执行参数、重开和排队后的变化。
+primitive_browser width initial=match target=match api=match reopen=match advance=match
+primitive_browser value initial=match target=match api=match reopen=match advance=match
+primitive_browser resize_source initial=match target=match api=match reopen=match advance=match
+primitive_browser upscale_method initial=match target=match api=match reopen=match advance=match
+primitive_browser value initial=match target=match api=match reopen=match advance=match
+primitive_browser seed initial=match target=match api=match reopen=match advance=match
+primitive_shared consumers=3 width=640 independent=0.67 api=match submitted=0
+primitive_gradient bytes= 1179648 changed=true rgb=match
+
+在内存副本中每次只尝试一个控件。提取成功 713 次，其中 522 次原始图可编译并通过执行图比较。
+另 490 个候选被跳过，包括旁路、控件类型或声明不适用。没有把跳过的控件计入通过数。
+窗口逐像素比较共 68 帧，其中 60 帧使用局部绘制。
+test app::primitive_tests::primitive_bypass_untouched ... ok
+test app::primitive_tests::primitive_local_roundtrip ... primitive_local files=17 graphs=28 extracted=713 compared=522 unsupported=490 submitted=0 files_written=0
+primitive_exact=68 partial=60
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 592 filtered out; finished in 1.13s
+
+常规回归。忽略的用例未计入通过数，目录快照另测。
+test result: ok. 527 passed; 0 failed; 74 ignored; 0 measured; 0 filtered out; finished in 57.15s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 600 filtered out; finished in 0.26s
+
+普通发行版只读审计。审计前后 17 个 JSON 的 SHA-256 集合一致。
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+cargo fmt --check、全功能全目标 Clippy -D warnings 和 cargo build --release --locked 通过。
+发行版与测量版渲染 examples/primitive.json 的 PNG 一致。
+Better-CUI.exe SHA-256 AD159A6B947ED419A55C9651C35E7CF9C8DD0A1E47C16F9C44EC3E3C74F2E947
+primitive.png SHA-256 E4FC8BF8A8F3A1EBD9834D052339E9BFF9ED6B7D92F5C4E2881FAA018877B0E7
+
+隐藏窗口回放，双击提取、步进、撤销和重做，2160 × 1350。与编译和回归同时运行。
+primitive_cycles=263 double_click=match downstream=769 undo=match redo=match submitted=0
+window_max_ms=28.00 over_16_67_ms=5 raster_max_ms=27.23 acquire_max_ms=0.15 submit_max_ms=2.97
+probe: 8424 frames in 12.00s size=2160x1350 fps=702.0 p50_ms=0.97 p95_ms=3.40 p99_ms=7.45
+samples=8424 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+单独回放
+primitive_cycles=605 double_click=match downstream=769 undo=match redo=match submitted=0
+window_max_ms=5.03 over_16_67_ms=0 raster_max_ms=2.58 acquire_max_ms=0.07 submit_max_ms=1.27
+probe: 19394 frames in 12.00s size=2160x1350 fps=1616.1 p50_ms=0.41 p95_ms=1.58 p99_ms=1.86
+samples=19394 peak_local_bytes=0 peak_nonlocal_bytes=0
+
+两轮共 27,818 次进程显存采样。仅覆盖这里的前端及测试场景，不含桌面合成和模型进程。
+隐藏窗口不受显示器刷新率限制，报告的循环速度不代表可见窗口帧率。

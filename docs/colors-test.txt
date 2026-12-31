@@ -1,0 +1,38 @@
+节点配色与分组缩放    Windows x64    2026-12-30
+普通发行版 SHA-256  6D3D1B8FF9FBC26A522210425B0350681A4B5E2D12B5DACDFBEEDF6CDA30E940
+docs/colors.png SHA-256  E1A411103E70C4F653293FF0F85423AAD6BD61FA4E409929483CC8C1706D117A
+
+隔离本地服务和内置样例
+  cargo fmt --check
+  cargo clippy --release --locked --all-features --all-targets -- -D warnings
+  .\scripts\verify.ps1 -WorkflowDir $env:BETTER_CUI_TEXT_WORKFLOWS -TestServer http://127.0.0.1:18189 -Compat -Vhs -Kj -Controls -Priority -Moss -SaveNodes -Assist -Board -BatchIO -RgSeed -LoopVideo -H3 -Impact -VideoSR -PaintBrowser
+  357 passed   0 failed   1 filtered out (单独运行 CUDA 对照)
+  examples/colors.json compiled=6 submitted=0
+  python -B -X utf8 scripts/compat/colors.py
+  原版菜单与 Rust 比对，3 个节点一起改色，包含固定和折叠节点。
+  节点 9 组预设和恢复默认值，分组 9 组预设和恢复默认值，分组尺寸 3 组。
+  23/23 序列化字段、原版重开、graphToPrompt 输出一致。没有向后端排队。
+  CSS 颜色独立合成取样    css_samples=7 max_channel_error=1 header_uniform=true
+  同一 1440×900 示例的像素坐标和 RGB 值
+  (300,168) 和 (300,182) 标题上半与下半    原 54 58 68    现 34 58 89
+  (250,306) 半透明背景    原 42 45 53    现 24 25 28
+  (292,373) 预设标题    均为 34 51 51
+  (262,519) 预设背景    均为 51 85 85
+  七个取样点比较颜色叠加，不代表整张原版截图像素相同。
+
+用户工作流只在本机读入和编译，17 份文件的 SHA-256 集合未改变
+  color_local graphs=28 nodes=495 groups=54 fields=487 rgba=16 unknown=0
+  PASS files=17 graphs=28 nodes=495 links=541
+  12 份通过编译。另有 3 份缺类型，1 份没有输出，1 份插件版本不兼容。
+  cargo test --release --locked --features metrics native::checks -- --test-threads=1 --nocapture
+  24 passed   0 failed   retained_workflow_exact=644 pixels=1877904000
+  比对同一个 Rust 程序的增量与整帧输出，覆盖全部主图和子图。
+
+前端进程显存
+  cargo run --release --locked --features metrics -- examples/colors.json --catalog $info --api-preview --probe --hidden
+  api_preview nodes=6 outputs=1 paints=3773 submitted=0 unchanged=true
+  probe: 3773 frames in 12.00s size=2160x1350 fps=314.4 p50_ms=2.99 p95_ms=4.30 p99_ms=5.66
+  samples=3773 peak_local_bytes=0 peak_nonlocal_bytes=0
+  CUDA 独立对照通过    positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+  测量只覆盖示例的隐藏窗口。未计 Windows 桌面合成、浏览器和后端推理，
+  不能排除采样间隙的瞬时分配。清理构建缓存后以普通发行版重绘示例，PNG 字节一致。

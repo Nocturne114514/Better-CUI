@@ -1,0 +1,60 @@
+--- 原版前端对照及独立双图执行 ---
+upgrade_resize input=IMAGE,MASK output=IMAGE->MASK->IMAGE incompatible_link=removed restored=ok
+upgrade_image rules=9 edges=5 migrated=3
+upgrade-original nodes=6 source=match browser_resaved=match
+upgrade-image nodes=6 source=match browser_resaved=match
+upgrade-text-on nodes=4 source=match browser_resaved=match
+upgrade-text-off nodes=4 source=match browser_resaved=match
+upgrade_browser_resize mask=match restored=match
+upgrade_output batch=2 rgb_pixels=24576 changed=0
+--- 常规测试及只读审计，未提交用户工作流 ---
+test app::batch_tests::batch_io_upstream_color_and_latent ... batch_color method=mkl strength=0 changed=0
+batch_color method=mkl strength=0.8 changed=12288
+batch_color method=hm strength=0.8 changed=12288
+batch_color method=reinhard_lab_gpu strength=0.8 changed=12288
+test app::upgrade_tests::upgrades_atomic_conflicts_and_bad_rules ... ok
+test app::upgrade_tests::upgrades_bidirectional_slots_and_history ... ok
+test app::upgrade_tests::upgrades_click_repair_and_undo ... ok
+test app::upgrade_tests::upgrades_local_and_reference ... upgrade_resize input=IMAGE,MASK output=IMAGE->MASK->IMAGE incompatible_link=removed restored=ok
+upgrade_image rules=9 edges=5 migrated=3
+upgrade_local files=17 eligible=2 nodes=3 named=24 subgraphs=1 submitted=0
+test app::upgrade_tests::upgrades_missing_single_widget_and_ambiguous_output ... ok
+test app::upgrade_tests::upgrades_preserves_v1_and_floating ... ok
+test result: ok. 270 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 62.29s
+catalog_audit blocked=3 no_output=1 other_errors=0 incompatible=1 required_types=6 inactive_only_types=11
+compiled=12/17 missing=17
+port_audit total=54 labels=54 removed=54 disconnected=54 move_roundtrip=6/6
+route_audit roundtrips=11 inserted_points=350
+subgraph_audit instances=11 expanded=11 repacked=11
+PASS files=17 graphs=28 nodes=495 links=541
+--- 原生绘制检查 ---
+retained_workflow_exact=644 pixels=1877904000
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 258 filtered out; finished in 14.88s
+--- CUDA 子进程显存非零对照，各逻辑适配器合计不代表物理占用 ---
+positive_control_bytes=33554432 observed=[446693376, 239075328] samples=1 missing=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 274 filtered out; finished in 3.40s
+--- 本地 TextGenerate 工作流的升级窗口，未执行 ---
+upgrade_dialog candidates=2
+ui=1.86/3.33 tessellate=0.39/0.65 raster=2.62/3.55 composite=0.00/0.00 present=0.97/1.80 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 1934 frames in 12.00s size=2160x1350 fps=161.2 p50_ms=6.05 p95_ms=8.54 p99_ms=10.48
+samples=1934 peak_local_bytes=0 peak_nonlocal_bytes=0
+source_digest=unchanged
+--- 双图示例升级窗口 ---
+upgrade_dialog candidates=3
+ui=0.47/0.83 tessellate=0.12/0.17 raster=1.65/2.25 composite=0.00/0.00 present=0.80/1.59 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 3429 frames in 12.00s size=2160x1350 fps=285.7 p50_ms=3.26 p95_ms=4.66 p99_ms=6.18
+samples=3429 peak_local_bytes=0 peak_nonlocal_bytes=0
+--- CUDA 合成扩散模型 ---
+sampling_frames=713 received=8 metadata=8 presented_previews=8 progress=1 final_visible=true
+preview_size=512x384
+backend={"device":"cuda:0","unet":8,"decoder":1,"cuda_allocated":18320896,"unet_device":"cuda:0","decoder_device":"cuda:0","shape":[1,192,256,3]}
+ui=0.24/0.64 tessellate=0.12/0.19 raster=3.07/4.39 composite=0.00/0.00 present=0.82/1.78 pack_after_blit=0.00/0.00 ms (p50/p95)
+probe: 2651 frames in 12.00s size=2160x1350 fps=220.9 p50_ms=4.48 p95_ms=6.30 p99_ms=7.38
+samples=2651 peak_local_bytes=0 peak_nonlocal_bytes=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 270 filtered out; finished in 0.78s
+tiny nodes=6 source=match browser_resaved=match
+device=cuda rgb_pixels=49152 changed=0 max_delta=0 mean=0.000000
+windows=3 samples_total=8014
+--- 清理后复核 ---
+exe_sha256=159DECDC76B9D685753779DA400D426FFABDE8B92AC9BA672FC09B08DC68CEEA
+before_after_png=match sha256=386A7E4A6E304C189CED55A1ADA365498293B489B21E84AC72A2FC6DBA6790A3

@@ -1,0 +1,33 @@
+2026-12-30 · Windows x64 · ComfyUI 0.45.0 CPU · 前端包 1.58.5
+
+一、原件只读和兼容性边界
+一份本机工作流采用 MossJSONPage 的八输出布局，隔离目录没有该类。
+内存中转换、序列化、重新打开并编译，逐条核对原边号、目标、类型和 API 值。
+只从隔离服务获取节点目录，没有提交、保存、打印或向浏览器发送用户文件。
+另外验证具名副本冲突、输入连线、端口错位、种子超限、负面提示词缺失、
+非有限数值、草稿改动、源节点变化和目录缺项。V3 四种生成策略按原字符串初始化。
+test app::story::portable::tests::portable_story_controls ... ok
+test app::story::portable::tests::portable_story_local ... portable_story_local converted=1 compiled=1 submitted=0 files_written=0
+test app::story::portable::tests::portable_story_validation ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 562 filtered out; finished in 1.05s
+
+二、真实鼠标事件与 CPU 测试服务
+内置 examples/storyboard-copy.json 在分镜编辑器打开预览并创建新标签。
+十次离屏快照后测量 Rust 进程显存。结论只适用于该进程的采样点。
+返回原标签检查文档不变，合成副本在隔离服务排队，验证五项 PreviewAny 输出
+和色卡尺寸。没有加载模型。没有验证原插件的报告格式、提示词逻辑或推理画质。
+samples=10 peak_local_bytes=0 peak_nonlocal_bytes=0
+portable_story_run outputs=7 text=5 size=128x64 original=unchanged restored=ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 564 filtered out; finished in 1.40s
+
+三、原版浏览器互通
+用项目测试环境运行 scripts/compat/story_copy.py，重新生成内置合成副本。
+原版 Edge 只加载本机隔离站点，禁止浏览器排队。核对源副本、浏览器重存后
+再次打开、Rust 从两份文件编译得到的完整 API 图和固定整数策略。
+story-copy nodes=14 source=match browser_resaved=match
+story_copy_native integer_controls=4 fixed=4
+
+四、单线程 release + metrics 完整回归与原件目录快照
+test result: ok. 492 passed; 0 failed; 73 ignored; 0 measured; 0 filtered out; finished in 118.00s
+test app::catalog_tests::snapshot_server_roundtrip ... snapshot types=1176 identical=true files=17 compiled=12 exported=13 submitted=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.74s

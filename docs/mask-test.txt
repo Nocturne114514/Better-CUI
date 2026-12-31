@@ -1,0 +1,54 @@
+   Compiling Better-CUI v0.1.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 10.65s
+     Running unittests src\main.rs (target\release\deps\Better_CUI-3dd91905ea712cb6.exe)
+
+running 34 tests
+test blit::tests::alpha_is_applied_once ... ok
+test blit::tests::clip_pan_and_dpi ... ok
+test canvas::tests::cursor_anchor ... ok
+test jobs::tests::task_paths_are_single_segments ... ok
+test graph::tests::replace_and_delete_links ... ok
+test mask::tests::fill_respects_barriers_and_uses_rgb_under_alpha ... ok
+test mask::tests::annotated_paths_use_the_backend_view_endpoint ... ok
+test clipboard::tests::clone_only_internal_wires ... ok
+test prompt::tests::nested_bypass ... ok
+test mask::tests::alpha_roundtrip_preserves_hidden_rgb_and_nonmultiple_edges ... ok
+test app::tests::acknowledged_seed_and_edit_during_submission ... ok
+test app::tests::submission_failure_does_not_hide_the_running_job ... ok
+test prompt::tests::seed_control_is_not_an_input ... ok
+test prompt::tests::named_link_and_ambiguity ... ok
+test app::tests::stale_packets_cannot_repopulate_a_different_document ... ok
+test prompt::tests::seed_policy_wraps_and_respects_links ... ok
+test jobs::tests::legacy_list_is_read_only_and_newest_first ... ok
+test app::tests::pointer_rewire_and_open_widget ... ok
+test mask::tests::soft_stroke_is_continuous_and_independent_of_sampling_rate ... ok
+test app::tests::pointer_select_drag_undo_and_redo ... ok
+test app::tests::group_drag_undo_keeps_other_nodes_in_place ... ok
+test app::tests::mask_input_is_modal_and_respects_image_coordinates ... ok
+test graph::tests::round_trip ... ok
+test probe::tests::stress_links_stay_in_sync ... ok
+test gallery::tests::replacement_during_detail_decode ... ok
+test gallery::tests::original_bytes_survive_and_cache_is_released ... ok
+test mask::ui::tests::demo_selects_visible_sun_without_foreground ... ok
+test upload::tests::local_upload ... ok
+test app::tests::text_output_does_not_modify_document ... ok
+test app::tests::batch_roundtrip_and_keyboard ... ok
+test app::tests::asynchronous_run_and_preview ... ok
+node=2 max_channel_error=0
+node=4 max_channel_error=1
+test app::tests::mask_editor_server_pixel_roundtrip ... ok
+test app::tests::consecutive_prompts_restore_history_and_batch ... ok
+test app::tests::cancel_second_keeps_first_output ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.82s
+
+   Compiling Better-CUI v0.1.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 11.78s
+     Running `target\release\Better-CUI.exe --mask-demo --probe`
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=Intel(R) UHD Graphics
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+mask_segments=337 width=1120 height=700
+probe: 337 frames in 12.03s size=2160x1350 fps=28.0 p50_ms=33.03 p95_ms=43.06 p99_ms=107.63
+samples=337 peak_local_bytes=0 peak_nonlocal_bytes=0
